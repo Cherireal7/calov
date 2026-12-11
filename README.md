@@ -10,7 +10,7 @@ Calov is a personal AI assistant interface for macOS, built with Electron. It br
 | Voice input | Microphone → local whisper.cpp transcription; English by default, optional multilingual model |
 | Activation | “Hey Calov” via local transcription, mic/talk controls, or ⌘⇧Space |
 | Language model | Qwen3 4B served locally by Ollama |
-| Voice output | macOS text-to-speech, converted to playable audio with FFmpeg |
+| Voice output | Optional local VoiceStudio KittenTTS male voice; macOS speech fallback |
 | Visual output | Transcript, response text and audio-reactive botanical form |
 | Actions and memory | Python/FastAPI service and local SQLite storage |
 
@@ -73,3 +73,11 @@ node --test desktop/shutdown.test.js
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp): local speech recognition runtime.
 
 Start with curated command examples, retrieval and measured tests. Fine-tune only after identifying failures that those changes cannot resolve. See [local improvement tools](tooling/README.md) for isolated installation, evaluation and selected-note retrieval.
+
+## VoiceStudio spoken replies
+
+Install and open [VoiceStudio](https://github.com/debpalash/VoiceStudio) separately, install its `KittenML/kitten-tts-mini-0.8` model, and select **VoiceStudio** under Calov Preferences → Spoken replies. Calov calls only `http://127.0.0.1:3900/v1/audio/speech`, requesting the `kittentts` engine, `expr-voice-2-m` preset and WAV output. No VoiceStudio source or model weights are bundled.
+
+The adapter validates WAV output and uses the Mac voice if the service fails, takes longer than 12 seconds, the reply contains Ethiopic script, or exceeds 800 characters. After a failure, a 60-second cooldown prevents repeated timeouts. Preferences shows the provider used for the last reply. Native Amharic speech quality depends on installed macOS voices; this does not add Amharic TTS support.
+
+VoiceStudio is independently managed: open it before using its voice, and quit it separately to release its resources. Calov does not launch or shut down that shared app. Stopping Calov still stops its own services. Transcription remains whisper.cpp; voice cloning, dubbing, cloud services and new model downloads are not part of this integration.

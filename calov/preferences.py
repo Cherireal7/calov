@@ -11,6 +11,7 @@ class Preferences(BaseModel):
     wake_enabled: bool = True
     quiet_manual: bool = False
     speech_language: Literal['en','am','auto'] = 'en'
+    speech_provider: Literal['macos','voicestudio'] = 'macos'
     barge_in: bool = False
 
     @model_validator(mode='after')

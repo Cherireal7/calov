@@ -20,6 +20,8 @@ from typing import Literal
 from .store import Store, now
 from .conversation import Conversation
 from .preferences import Preferences
+from .speech import SpeechOutput
+speech_output=SpeechOutput()
 
 DATA = Path(os.environ.get('CALOV_DATA_DIR', Path.home() / 'Library/Application Support/Calov'))
 DATA.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -276,11 +278,10 @@ class Speech(BaseModel):
 
 @app.post('/api/speech')
 def speech(speech: Speech):
-    with tempfile.TemporaryDirectory(prefix='calov-speech-') as temp:
-        target = Path(temp) / 'speech.aiff'
-        wav = Path(temp) / 'speech.wav'
-        subprocess.run(['say', '-o', str(target), '--', speech.text], check=True, timeout=60, capture_output=True)
-        subprocess.run(['ffmpeg', '-v', 'error', '-i', str(target), str(wav)], check=True, timeout=30, capture_output=True)
-        return Response(wav.read_bytes(), media_type='audio/wav')
+    try:
+        audio,provider,fallback=speech_output.synthesize(speech.text,store.preferences().speech_provider)
+        return Response(audio,media_type='audio/wav',headers={'X-Calov-Speech-Provider':provider,'X-Calov-Speech-Fallback':fallback})
+    except (subprocess.SubprocessError,OSError,ValueError):
+        raise HTTPException(503,'Local speech output is unavailable. Your reply is still shown on screen.')
 
 app.mount('/static', StaticFiles(directory=WEB), name='static')
