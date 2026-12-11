@@ -1,6 +1,20 @@
 # Calov
 
-A local, voice-first personal assistant for macOS. An Electron companion with an audio-reactive botanical form, light/dark/system appearance, and a Python service for tasks, reminders and local conversation.
+Calov is a personal AI assistant interface for macOS, built with Electron. It brings voice input, spoken output and local productivity tools together in a small desktop companion. Calov is not a new foundation model: its language intelligence currently comes from **Qwen3 4B running through Ollama**.
+
+## Input, output and AI stack
+
+| Component | Current implementation |
+| --- | --- |
+| Desktop interface | Electron; botanical audio visualization; light/dark/system themes |
+| Voice input | Microphone → local whisper.cpp transcription; English by default, optional multilingual model |
+| Activation | “Hey Calov” via local transcription, mic/talk controls, or ⌘⇧Space |
+| Language model | Qwen3 4B served locally by Ollama |
+| Voice output | macOS text-to-speech, converted to playable audio with FFmpeg |
+| Visual output | Transcript, response text and audio-reactive botanical form |
+| Actions and memory | Python/FastAPI service and local SQLite storage |
+
+The default AI processing runs locally, with no paid cloud-model fallback. Connected services require internet access and their own authorization. Calov does not automatically train or fine-tune Qwen from conversations.
 
 ## Development setup
 
@@ -30,6 +44,14 @@ Allow microphone permission, enable the microphone icon, and say “Hey Calov”
 - Read-only Google, Telegram bot identity and business KPI adapters require separate credentials. Sending email, publishing posts and whole-account Telegram access are not implemented.
 - Wake recognition uses local transcription; interruption is experimental. The assistant does not learn model weights automatically.
 - The botanical visualization currently uses procedural Canvas2D. Three.js is a possible future renderer, not a current dependency.
+
+## Mac control roadmap
+
+General laptop control is **not implemented yet**. The current Electron bridge handles microphone permission, the voice shortcut and stopping Calov.
+
+Planned Siri-like controls include opening selected apps, volume and media controls, and finding files in user-selected folders. App automation and UI interaction will request the relevant macOS Automation or Accessibility permissions when needed. Screen reading would require separate Screen Recording permission.
+
+System actions should use a small set of validated commands, with per-capability switches and an activity history. Destructive actions such as deleting files or shutting down the Mac should require explicit confirmation. Model responses must not execute arbitrary shell commands. These are planned capabilities, not claims of current access.
 
 ## Privacy
 
