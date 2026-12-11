@@ -69,3 +69,18 @@ def test_diagnostics_reports_offline_model_and_muted_output():
  assert next(c for c in data['checks'] if c['name']=='Local AI')['ok'] is False
  assert next(c for c in data['checks'] if c['name']=='Mac speakers')['ok'] is False
  assert next(c for c in data['checks'] if c['name']=='Local service')['ok'] is True
+
+
+def test_diagnostics_identifies_voicestudio_outage_without_synthesizing():
+ from unittest.mock import patch
+ from calov.app import store
+ original=store.preferences()
+ try:
+  store.save_preferences(original.model_copy(update={'speech_provider':'voicestudio'}))
+  with patch('calov.app.urlopen',side_effect=OSError('offline')) as request,patch('calov.mac_controls.handle',return_value={'action':'mac_control','reply':'output volume:50, output muted:false'}):
+   data=client.get('/api/diagnostics',headers=headers).json()
+  check=next(c for c in data['checks'] if c['name']=='VoiceStudio output')
+  assert not check['ok'] and 'fallback' in check['detail']
+  assert any(call.args[0]=='http://127.0.0.1:3900/health' for call in request.call_args_list)
+  assert not any('audio/speech' in call.args[0] for call in request.call_args_list)
+ finally:store.save_preferences(original)

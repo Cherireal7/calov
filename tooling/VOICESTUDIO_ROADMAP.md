@@ -50,3 +50,10 @@ VoiceStudio's app is open source under AGPL-3.0-only. Downloaded model weights h
 Three full local transcription API calls on one clean synthetic recording took 0.255, 0.248 and 0.246 seconds. An empty-task-list direct planning command took 0.002 seconds; one general model-backed request took 2.299 seconds. These are limited synthetic measurements, not accent/noise or sustained-load benchmarks.
 
 The default silence wait is now 650 ms (previously 950 ms), with 950/1400 ms choices in Preferences. Talk starts recording immediately; another tap submits the recording without waiting for silence. Pending speech requests can be interrupted. Preferences displays last-turn pause/transcription/thinking/voice timings in memory, without storing audio or transcript telemetry. No new models were downloaded for these changes.
+
+
+## Installed candidate update — 2026-12-11
+
+Kokoro MLX and MLX Whisper large-v3 Turbo are now fully downloaded and tested. The required MLX engine packages were already installed and passed dependency checks. KittenTTS remains active in Calov; current whisper.cpp input remains active with Silero VAD. See the [actual outputs, timings, installed revisions and limitations](evaluations/voice-candidates/README.md).
+
+Kokoro was faster on the two warm samples but had a roughly ten-second cold start. Turbo corrected the two observed speech-transcription differences but hallucinated on raw silence, reinforcing the need to preserve Calov's speech detector. Neither download automatically changes the assistant's active engine. Larger production tools remain optional; nothing from the full catalog is silently installed.

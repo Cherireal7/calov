@@ -256,3 +256,8 @@ node --test desktop/*.test.js
 ```
 
 These checks do not replace a real microphone/room/accent trial or certify zero failures. Gmail, Calendar, Telegram and Fida still require their own supported integration setup; email sending, publishing and payments remain unavailable. Desktop approval cannot unlock an unimplemented action.
+
+
+## VoiceStudio candidate checks
+
+Kokoro MLX and MLX Whisper Turbo have been downloaded and benchmarked separately. Calov retains KittenTTS/macOS output and whisper.cpp input with VAD. The new candidates are available in VoiceStudio; downloading them does not switch Calov's engines. Diagnostics now checks VoiceStudio's local service when selected and explains the native fallback if it is unavailable. See [measured results and installed versions](tooling/evaluations/voice-candidates/README.md), including the Turbo silence-hallucination finding and Kokoro cold-start timing.

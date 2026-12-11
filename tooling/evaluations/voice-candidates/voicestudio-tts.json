@@ -1,0 +1,59 @@
+{
+  "scope": "Actual VoiceStudio HTTP output. WAV validity and latency only, not subjective voice quality. First call may include cold loading. No active-engine preferences changed.",
+  "results": [
+    {
+      "engine": "kittentts",
+      "voice": "expr-voice-2-m",
+      "input": "I am listening.",
+      "seconds": 0.718,
+      "audio_seconds": 1.307,
+      "sample_rate": 24000,
+      "passed": true
+    },
+    {
+      "engine": "kittentts",
+      "voice": "expr-voice-2-m",
+      "input": "Your task is saved. What would you like to work on next?",
+      "seconds": 1.724,
+      "audio_seconds": 4.018,
+      "sample_rate": 24000,
+      "passed": true
+    },
+    {
+      "engine": "kittentts",
+      "voice": "expr-voice-2-m",
+      "input": "The confirmation screen should show the booking details clearly. Put the date, location, and next step where people can find them.",
+      "seconds": 2.99,
+      "audio_seconds": 7.831,
+      "sample_rate": 24000,
+      "passed": true
+    },
+    {
+      "engine": "mlx-audio",
+      "voice": "bm_george",
+      "input": "I am listening.",
+      "seconds": 10.387,
+      "audio_seconds": 1.324,
+      "sample_rate": 24000,
+      "passed": true
+    },
+    {
+      "engine": "mlx-audio",
+      "voice": "bm_george",
+      "input": "Your task is saved. What would you like to work on next?",
+      "seconds": 0.67,
+      "audio_seconds": 3.338,
+      "sample_rate": 24000,
+      "passed": true
+    },
+    {
+      "engine": "mlx-audio",
+      "voice": "bm_george",
+      "input": "The confirmation screen should show the booking details clearly. Put the date, location, and next step where people can find them.",
+      "seconds": 1.327,
+      "audio_seconds": 8.046,
+      "sample_rate": 24000,
+      "passed": true
+    }
+  ]
+}

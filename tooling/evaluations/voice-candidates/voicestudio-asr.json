@@ -1,0 +1,168 @@
+{
+  "scope": "Synthetic English speech; includes one cold MLX load. No human accent/noise or Amharic accuracy claim. Calov route includes conversion and VAD; MLX is tested without Calov VAD and timings begin after decoding. Empty input cases are generated silence.",
+  "snapshot_revision": "a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb",
+  "results": [
+    {
+      "voice": "Daniel",
+      "input": "Calov.",
+      "mlx_text": "Calov.",
+      "mlx_seconds": 3.33,
+      "calov_text": "Calov.",
+      "calov_seconds": 0.298,
+      "first_mlx_call": true
+    },
+    {
+      "voice": "Daniel",
+      "input": "Hey Calov, show my tasks.",
+      "mlx_text": "Hey Calov, show my tasks.",
+      "mlx_seconds": 0.355,
+      "calov_text": "Hey Calum, Show My Tasks.",
+      "calov_seconds": 0.251,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Daniel",
+      "input": "Cancel.",
+      "mlx_text": "Cancel.",
+      "mlx_seconds": 0.318,
+      "calov_text": "Pencil.",
+      "calov_seconds": 0.196,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Daniel",
+      "input": "Do not proceed.",
+      "mlx_text": "Do not proceed.",
+      "mlx_seconds": 0.314,
+      "calov_text": "Do not proceed.",
+      "calov_seconds": 0.205,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Daniel",
+      "input": "Add a task to review the design tomorrow.",
+      "mlx_text": "Add a task to review the design tomorrow.",
+      "mlx_seconds": 0.333,
+      "calov_text": "Add a task to review the design tomorrow.",
+      "calov_seconds": 0.209,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Daniel",
+      "input": "I meant the confirmation screen.",
+      "mlx_text": "I meant the confirmation screen.",
+      "mlx_seconds": 0.323,
+      "calov_text": "I meant the confirmation screen.",
+      "calov_seconds": 0.207,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Daniel",
+      "input": "Make it urgent.",
+      "mlx_text": "Make it urgent.",
+      "mlx_seconds": 0.315,
+      "calov_text": "Make it urgent.",
+      "calov_seconds": 0.2,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Daniel",
+      "input": "Stop listening.",
+      "mlx_text": "Stop listening.",
+      "mlx_seconds": 0.318,
+      "calov_text": "Stop listening.",
+      "calov_seconds": 0.196,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Daniel",
+      "input": "",
+      "mlx_text": "Thank you.",
+      "mlx_seconds": 0.311,
+      "calov_text": "",
+      "calov_seconds": 0.027,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "Calov.",
+      "mlx_text": "Calov.",
+      "mlx_seconds": 0.314,
+      "calov_text": "Calov",
+      "calov_seconds": 0.193,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "Hey Calov, show my tasks.",
+      "mlx_text": "Hey Calov, show my tasks.",
+      "mlx_seconds": 0.332,
+      "calov_text": "Hey Calov, show my tasks.",
+      "calov_seconds": 0.209,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "Cancel.",
+      "mlx_text": "Cancel.",
+      "mlx_seconds": 0.315,
+      "calov_text": "Cancel.",
+      "calov_seconds": 0.191,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "Do not proceed.",
+      "mlx_text": "Do not proceed.",
+      "mlx_seconds": 0.319,
+      "calov_text": "Do not proceed.",
+      "calov_seconds": 0.2,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "Add a task to review the design tomorrow.",
+      "mlx_text": "Add a task to review the design tomorrow.",
+      "mlx_seconds": 0.342,
+      "calov_text": "Add a task to review the design tomorrow.",
+      "calov_seconds": 0.219,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "I meant the confirmation screen.",
+      "mlx_text": "I meant the confirmation screen.",
+      "mlx_seconds": 0.333,
+      "calov_text": "I meant the confirmation screen.",
+      "calov_seconds": 0.226,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "Make it urgent.",
+      "mlx_text": "Make it urgent.",
+      "mlx_seconds": 0.321,
+      "calov_text": "Make it urgent.",
+      "calov_seconds": 0.197,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "Stop listening.",
+      "mlx_text": "Stop listening.",
+      "mlx_seconds": 0.323,
+      "calov_text": "Stop listening.",
+      "calov_seconds": 0.197,
+      "first_mlx_call": false
+    },
+    {
+      "voice": "Samantha",
+      "input": "",
+      "mlx_text": "Thank you.",
+      "mlx_seconds": 0.317,
+      "calov_text": "",
+      "calov_seconds": 0.026,
+      "first_mlx_call": false
+    }
+  ]
+}

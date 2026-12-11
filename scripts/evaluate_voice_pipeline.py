@@ -32,7 +32,7 @@ def main():
     thought=time.monotonic()-start-stt
     voice_start=time.monotonic();audio=client.post('/api/speech',headers=headers,json={'text':result['reply']});audio.raise_for_status()
     with wave.open(io.BytesIO(audio.content)) as generated:assert generated.getnframes()>0
-    row={'said':text,'heard':heard,'expected':expected,'action':result['action'],'reply':result['reply'],'passed':passed,'transcription_seconds':round(stt,3),'conversation_seconds':round(thought,3),'speech_generation_seconds':round(time.monotonic()-voice_start,3)};rows.append(row);print(json.dumps(row),flush=True)
+    row={'said':text,'heard':heard,'expected':expected,'action':result['action'],'reply':result['reply'],'passed':passed,'transcription_seconds':round(stt,3),'conversation_seconds':round(thought,3),'speech_provider':audio.headers.get('X-Calov-Speech-Provider'),'speech_fallback':audio.headers.get('X-Calov-Speech-Fallback'),'speech_generation_seconds':round(time.monotonic()-voice_start,3)};rows.append(row);print(json.dumps(row),flush=True)
    state=backend.store.snapshot();integrity=len(state['tasks'])==1 and state['tasks'][0]['priority']=='high' and bool(backend.store.recall('booking'))
   report={'model':args.model,'scope':'Real local speech engines and conversation code, synthetic Daniel voice, disposable database. Not a human accent, physical microphone or speaker test.','passed':sum(r['passed'] for r in rows),'total':len(rows),'task_and_history_integrity':integrity,'results':rows}
   Path(args.output).write_text(json.dumps(report,indent=2)+'\n')

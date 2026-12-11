@@ -216,6 +216,12 @@ def diagnostics():
     model=MODEL_DIR/('ggml-base.en.bin' if language=='en' else 'ggml-small-q5_1.bin')
     ready=bool(shutil.which('whisper-cli') and shutil.which('ffmpeg') and model.exists())
     checks.append({'name':'Speech input','ok':ready,'detail':'Selected transcription engine is installed.' if ready else 'Transcription engine or selected language model is missing. Try English or reinstall the speech dependencies.'})
+    if store.preferences().speech_provider=='voicestudio':
+        try:
+            with urlopen('http://127.0.0.1:3900/health',timeout=2) as response:
+                reachable=response.status==200
+            checks.append({'name':'VoiceStudio output','ok':reachable,'detail':'Local VoiceStudio service reachable; synthesis is checked when speaking.' if reachable else 'VoiceStudio is unavailable. Calov will try the Mac voice.'})
+        except (OSError,ValueError):checks.append({'name':'VoiceStudio output','ok':False,'detail':'VoiceStudio is unavailable. Open VoiceStudio or select the Mac voice; automatic Mac fallback remains available.'})
     from .mac_controls import handle as mac_control
     speaker=mac_control('what is my speaker volume')
     speaker_ok=speaker.get('action')=='mac_control' and not re.search(r'output muted:\s*true|output volume:\s*0(?:,|$)',speaker['reply'])
