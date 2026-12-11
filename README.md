@@ -72,4 +72,4 @@ node --test desktop/shutdown.test.js
 - [LlamaIndex](https://github.com/run-llama/llama_index): document retrieval tools; optional, not a Calov dependency.
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp): local speech recognition runtime.
 
-Start with curated command examples, retrieval and measured tests. Fine-tune only after identifying failures that those changes cannot resolve.
+Start with curated command examples, retrieval and measured tests. Fine-tune only after identifying failures that those changes cannot resolve. See [local improvement tools](tooling/README.md) for isolated installation, evaluation and selected-note retrieval.

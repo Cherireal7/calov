@@ -1,0 +1,110 @@
+{
+  "description": "Calov local intent classification; synthetic inputs; no task execution",
+  "prompts": [
+    "{{request}}"
+  ],
+  "providers": [
+    "file://calov-provider.cjs"
+  ],
+  "tests": [
+    {
+      "vars": {
+        "request": "{\"text\": \"Put reviewing the Doxa proposal on my list.\", \"multi\": false}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"task\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"Could you nudge me in fifteen minutes to check the delivery report?\", \"multi\": false}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"reminder\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"I am moving from design work to Fida operations now.\", \"multi\": false}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"switch\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"How much work have I logged today?\", \"multi\": false}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"recap\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"What is the most important thing on my list?\", \"multi\": false}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"plan\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"Can you check my bank balance?\", \"multi\": false}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"chat\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"Add a task to review the Fida report and remind me in ten minutes to call the designer.\", \"multi\": true}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"task\", \"reminder\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"Put a proposal review on my task list, then start working on the website.\", \"multi\": true}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"task\", \"start\"]"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "request": "{\"text\": \"Create a task to review the report and make that task high priority.\", \"multi\": true}"
+      },
+      "assert": [
+        {
+          "type": "equals",
+          "value": "[\"task\", \"edit\"]"
+        }
+      ]
+    }
+  ]
+}

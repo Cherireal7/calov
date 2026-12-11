@@ -25,3 +25,6 @@ IMPLEMENTATION_PLAN.md
 docs/
 visuals/
 .pytest_cache/
+.venv-tools/
+tooling/results/
+.promptfoo/

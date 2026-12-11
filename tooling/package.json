@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "promptfoo": "0.127.0"
+  },
+  "name": "calov-local-tooling",
+  "private": true,
+  "overrides": {
+    "cross-spawn": "7.1.1",
+    "ws": "8.23.0"
+  }
+}
