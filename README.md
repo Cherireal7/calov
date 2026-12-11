@@ -166,3 +166,23 @@ The first fully offline intent-classifier training run scored **15/26 unseen com
 Calov's conversation instructions now favor specific answers, concrete examples and trade-offs, and at most one useful clarification question. It should answer first and ask a question only when the answer would affect its advice. Try “Why?”, “Say that differently”, “Explain that more simply”, or “That's not what I meant”. These explicit follow-ups are restricted to conversation and cannot replay a prior task action; they also cancel an unconfirmed multi-action plan.
 
 Conversational replies that closely match a recent answer trigger at most one extra local model request. The replacement is accepted only as chat or clarification, never as a tool action. If it remains repetitive or fails, Calov asks which part needs clarification. This is a text similarity heuristic, not a guarantee of insight or factual accuracy, and a retry can add latency. “Repeat your last answer” intentionally repeats the latest in-session conversational response without rerunning the model or an action. Context remains bounded and expires after inactivity. No weights were changed for this behavior update.
+
+## Personal context and access boundaries
+
+Personal facts remain in the local Calov database, outside the repository. The conversation prompt now selects up to eight relevant facts with a 2,400-character budget rather than inserting the 20 most recent facts. Matching is lexical, with a small set of core context fields; this is not semantic retrieval or weight training. Explicit follow-up explanations use recent dialogue instead of loading the full profile. Facts can be inspected, corrected and forgotten by voice:
+
+- “What do you know about me?”
+- “What do you remember about branding?”
+- “Remember that my preferred editor is Zed.”
+- “Correct memory that my preferred editor is VS Code.”
+- “Forget memory about my preferred editor.”
+
+No user-specific seeded profile, private document excerpt, or credentials are included in this public repository. Reading a document does not automatically save its content as a fact, conversation record or training example. Remembered facts do not override application permissions.
+
+File commands now support “What's in my Downloads?”, “Find files named proposal in Documents”, and “Read the first one” after a search. Folder-scoped searches use the same path protections and scan bounds. Say “Disable file access” to revoke reading and clear current file references; “Enable file access” restores the bounded read-only tool. OS permissions still apply. File content is not sent to cloud models by these tools.
+
+“What access do you have?” or “What are your safety rules?” reads the implemented policy. File tools have no write/delete/execute operations; external integrations remain read-only. Model-inferred task mutations are blocked for interrogative or explicitly negated requests, asking for clarification instead. This is an additional conservative heuristic, not a complete intent or prompt-injection defense. The core boundaries remain the restricted executors and file readers. Stored text cannot register new tools or authorize arbitrary shell commands.
+
+Calov has no verified current legal/regulatory reference collection. Its prompt explicitly forbids claiming verified compliance, certification or current law from offline knowledge. A future regulatory reference feature would need authoritative sources, jurisdiction, effective dates and refresh tracking. General safety instructions are not legal certification.
+
+Design reference: [OWASP prompt-injection prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html), particularly separating untrusted content from instructions and enforcing least privilege outside the model. These measures reduce exposure; they do not make local models immune to malicious content.

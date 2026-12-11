@@ -230,6 +230,7 @@ class Store:
         finally:db.close()
 
     def set_fact(self,name,value):
+        if not name.strip() or len(name)>80 or not value.strip() or len(value)>500:raise ValueError('Use a short fact name and a value under 500 characters')
         with self.connect() as db:
             if not db.execute('SELECT 1 FROM facts WHERE name=?',(name,)).fetchone() and db.execute('SELECT count(*) FROM facts').fetchone()[0]>=100:
                 raise ValueError('Personal memory is full; remove a fact first')
@@ -246,3 +247,21 @@ class Store:
 
     def delete_alias(self,phrase):
         with self.connect() as db:return bool(db.execute('DELETE FROM aliases WHERE phrase=?',(phrase.casefold().strip().rstrip('.!?'),)).rowcount)
+
+    def relevant_facts(self,query,limit=8,include_core=True):
+        import re
+        stop={'the','and','for','that','this','with','about','what','your','you','my','me','how','can','is','are','do','does','should','have','remember','know'}
+        words=set(re.findall(r"[^\W_]+",query.casefold()))-stop
+        core={'work roles','primary language','assistant interaction','local processing preference'}
+        ranked=[]
+        for row in self.facts():
+            terms=set(re.findall(r"[^\W_]+",(row['name']+' '+row['value']).casefold()))
+            score=len(words & terms)
+            if score or (include_core and row['name'] in core):ranked.append((score,row))
+        ranked.sort(key=lambda item:(-item[0],item[1]['name']))
+        result=[];budget=2400
+        for _,row in ranked[:limit]:
+            size=len(row['name'])+len(row['value'])
+            if size>budget:continue
+            result.append(row);budget-=size
+        return result
