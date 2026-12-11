@@ -35,9 +35,16 @@ WEB = Path(__file__).parent / 'web'
 MODEL_DIR = Path(os.environ.get('CALOV_MODELS_DIR', DATA / 'models'))
 MODEL = os.environ.get('CALOV_MODEL', 'qwen3:4b')
 conversation = Conversation(store, MODEL)
+from .audio_filter import SpeechFilter
+speech_filter=SpeechFilter(DATA)
 
 @asynccontextmanager
 async def lifespan(app):
+    # Pay optional detector initialization at startup, not on the first voice turn.
+    try:
+        await asyncio.to_thread(speech_filter.prepare)
+    except (OSError,RuntimeError,ImportError):
+        pass
     async def ticker():
         while True:
             await asyncio.to_thread(store.tick)
@@ -266,8 +273,10 @@ async def transcribe(request: WebRequest):
             source, wav, output = Path(temp)/'input', Path(temp)/'audio.wav', Path(temp)/'transcript'
             source.write_bytes(b''.join(chunks))
             subprocess.run(['ffmpeg', '-v', 'error', '-i', str(source), '-ar', '16000', '-ac', '1', str(wav)], check=True, timeout=30, capture_output=True)
+            detection=speech_filter.inspect(wav)
+            if not detection['speech']:return {'text':'','speech_detected':False,'vad_available':True}
             subprocess.run(['whisper-cli', '-m', str(model), '-f', str(wav), '-otxt', '-of', str(output), '-nt', '-t', '4', '-l', language, '--prompt', 'Calov, Fida, Doxa, Addis Ababa.'], check=True, timeout=90, capture_output=True)
-            return {'text': output.with_suffix('.txt').read_text().strip()}
+            return {'text': output.with_suffix('.txt').read_text().strip(),'speech_detected':True,'vad_available':detection['available']}
     try:
         return await asyncio.to_thread(run)
     except (subprocess.SubprocessError, OSError):

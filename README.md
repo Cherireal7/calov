@@ -100,6 +100,20 @@ Text/code files and text-based PDFs up to 5 MB are supported. PDF extraction run
 
 ## Preventing repeated spoken replies
 
-After playback, Calov allows a short 350 ms settling period. A transcript closely matching the preceding reply, captured within 4.5 seconds of playback ending, is ignored as likely echo. Explicit Talk/shortcut requests bypass this filter so intentional repetition works. This is a heuristic, not full acoustic echo cancellation. Model chat instructions also discourage repeating the previous answer unless requested. No model weights were trained.
+After playback, Calov allows a short 650 ms settling period. A transcript closely matching the preceding reply, captured within 4.5 seconds of playback ending, is ignored as likely echo. Explicit Talk/shortcut requests bypass this filter so intentional repetition works. This is a heuristic, not full acoustic echo cancellation. Model chat instructions also discourage repeating the previous answer unless requested. No model weights were trained.
 
 Regression checks include `node --test desktop/echo-guard.test.js` and the synthetic browser `scripts/check_echo.py`. Browser audio checks require Chrome and the local synthetic `/tmp/calov-voice-loop.wav` fixture. Python tests cover protected paths, symlinks, PDF extraction, access-off behavior and unchanged source files.
+
+## FRIDAY reference adaptations
+
+Calov incorporates a small, attributed Apache-2.0 adaptation from FRIDAY commit `a2cf79205430fcc3a823ad4ee6ae8e25064763bd`: its Silero ONNX wrapper and playback-gate design. See [third-party notices](THIRD_PARTY.md). The full FRIDAY app, installer and computer-control stack are not bundled.
+
+After the normal dependency installation, install the optional verified speech detector:
+
+```sh
+.venv/bin/python -m scripts.install_vad
+```
+
+This downloads a pinned 2.3 MB Silero ONNX model and its license into Calov's private model directory. Each recording receives fresh recurrent state. Speech must total at least 96 ms above the detector threshold; detected speech keeps 350 ms of leading and 250 ms of trailing context. Only temporary converted audio is trimmed. Missing or invalid detector files leave the previous Whisper path available.
+
+This first adaptation filters completed recordings before transcription; the browser still uses amplitude-based capture and the selected pause duration. It does not yet provide streaming neural endpointing or recover speech that was never captured. Playback blocks input during audio output and for a 650 ms acoustic tail; explicit Talk resets the gate.

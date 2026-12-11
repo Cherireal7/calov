@@ -7,6 +7,7 @@ charset-normalizer==3.5.3
 click==8.5.1
 cryptography==51.0.1
 fastapi==0.167.0
+flatbuffers==25.12.19
 google-api-core==2.46.1
 google-api-python-client==2.204.1
 google-auth==2.63.5
@@ -25,7 +26,9 @@ jaraco.context==6.1.2
 jaraco.functools==4.6.0
 keyring==25.7.0
 more-itertools==11.2.1
+numpy==2.5.5
 oauthlib==4.0.1
+onnxruntime==1.32.0
 opentelemetry-api==1.46.1
 packaging==26.4
 playwright==1.66.0
@@ -39,6 +42,7 @@ pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0
 pyparsing==3.3.3
+pypdf==7.3.1
 pytest==9.2.0
 requests==2.34.2
 requests-oauthlib==2.0.0
@@ -48,4 +52,3 @@ typing_extensions==4.16.0
 uritemplate==4.2.0
 urllib3==2.8.0
 uvicorn==0.56.0
-pypdf==7.3.1
