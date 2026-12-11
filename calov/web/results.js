@@ -3,7 +3,7 @@ window.calovResults={
  clear(){document.getElementById('results').hidden=true;document.getElementById('result-items').replaceChildren();document.getElementById('result-source').textContent='';},
  render(answer){
   this.clear();
-  const rows=answer.entries||answer.files||answer.sources||[];
+  const rows=answer.entries||answer.files||answer.sources||answer.plan?.map(item=>[item.action,item.title,item.priority,item.due].filter(Boolean).join(' · '))||[];
   if(!answer.source&&!rows.length)return;
   document.getElementById('results').hidden=false;
   document.getElementById('result-source').textContent=answer.source||'Results from '+String(answer.action||'Calov').replaceAll('_',' ');

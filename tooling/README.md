@@ -47,3 +47,7 @@ MLX GPU computation and LoRA CLI initialization passed. BM25 retrieval selected 
 Promptfoo's initial local-model baseline passed 8/9 action-classification cases. The failing request created a task but omitted the requested high-priority edit. This baseline calls model inference directly; it is not a claim that every command passed through Calov's full application flow. Keep this case as a regression target rather than training on the test set.
 
 The initial npm audit flagged transitive `cross-spawn` and `ws` versions. Package overrides pin patched versions (7.1.1 and 8.23.0 respectively); rerun `npm --prefix tooling audit` when updating dependencies.
+
+## Current training pilot
+
+See [training/README.md](training/README.md) for the reproducible dataset, QLoRA configuration, and completed offline MLX classifier baseline. The latter scored 15/26 held-out commands and was rejected for runtime use. Qwen fine-tuning remains blocked by the model download; the production model has not been retrained.

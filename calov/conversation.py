@@ -52,7 +52,8 @@ class Conversation:
             self.pending_choice = None
 
     def direct(self, text):
-        cleaned = text.strip().rstrip('.!?')
+        from .phrasing import normalize
+        cleaned = normalize(text).rstrip('.!?')
         lower = cleaned.lower()
         if lower in ('what are my settings','what are my quiet hours'):
             return Intent(action='preferences')
@@ -104,6 +105,8 @@ class Conversation:
         match = re.match(r'(?:please )?(?:i need to|i have to|remember to|(?:add|create) (?:a )?task(?: to)?) (.+)', cleaned, re.I)
         if match:
             title = match[1]
+            priority = 'high' if re.search(r'\b(?:high priority|urgent)\b',title,re.I) else 'normal'
+            title = re.sub(r'^(?:urgent|high priority)\s+|,?\s+(?:as )?(?:urgent|high priority)$','',title,flags=re.I).strip()
             due = ''
             if re.search(r'\b(?:today|tomorrow)\b', title, re.I):
                 days = 1 if re.search(r'\btomorrow\b', title, re.I) else 0
@@ -112,7 +115,7 @@ class Conversation:
             # More complex dates/requests go through the model for clarification.
             if not re.search(r'\b(and|next|monday|tuesday|wednesday|thursday|friday|saturday|sunday|at)\b', title, re.I):
                 project = 'Fida' if re.search(r'\bfida\b', title,re.I) else 'Doxa' if re.search(r'\bdoxa\b',title,re.I) else 'Personal'
-                return Intent(action='task',title=title,project=project,due=due)
+                return Intent(action='task',title=title,project=project,due=due,priority=priority)
         if lower.startswith('remind me'):
             match = re.search(r'\bto (.+)', cleaned, re.I)
             if match:
@@ -253,10 +256,10 @@ Last referenced task: {self.last_task}
             due = None
             if intent.due:
                 due = datetime.strptime(intent.due, '%Y-%m-%d').date().isoformat()
-            self.last_task = self.store.add_task(intent.title.strip(), intent.project.strip() or 'Personal', due=due)
+            self.last_task = self.store.add_task(intent.title.strip(), intent.project.strip() or 'Personal', priority=intent.priority or 'normal', due=due)
             created=next(t for t in self.store.snapshot()['tasks'] if t['id']==self.last_task)
             self.undo_record=(self.last_task,created['updated'],None)
-            return f'Added {intent.title}' + (f', due {due}' if due else '') + '.'
+            return f'Added {intent.title}' + (f', due {due}' if due else '') + (', high priority' if intent.priority=='high' else '') + '.'
         if intent.action == 'start':
             self.store.start(intent.title.strip())
             return f'Started a work session for {intent.title}.'
@@ -321,7 +324,23 @@ Last referenced task: {self.last_task}
         with self.lock:
             original=text
             clean=re.sub(r'^(hey\s+)?calov\b[,!\s]*','',text.strip(),flags=re.I).strip()
+            from .phrasing import normalize
+            clean=normalize(clean)
             lower=clean.casefold().rstrip('.!?')
+            if lower in ('what can you do','what can you help me with','help me use calov'):
+                return {'action':'capabilities','reply':'I can track tasks, reminders and focus sessions; give a daily briefing; save or correct personal facts; and use a few Mac controls. File tools need Read local files enabled. Email, calendar, Telegram channel details and Fida reports need local account setup. I cannot post or send messages yet.', 'source':'Implemented Calov capabilities', 'entries':['Give me my morning briefing','Put review the design on my list, then make that task high priority','Nudge me in ten minutes to check the report','Remember that my preferred editor is VS Code','When I say design time I mean start working on design','List my phrase shortcuts','Find files named proposal','Open Notes']}
+            if lower in ('list my phrase shortcuts','what phrases have i taught you'):
+                aliases=self.store.aliases()
+                return {'action':'aliases_read','reply':'; '.join(r['phrase']+' means '+r['expansion'] for r in aliases[:5]) or 'You have no phrase shortcuts.', 'entries':[r['phrase']+' → '+r['expansion'] for r in aliases]}
+            forget_alias=re.fullmatch(r'forget (?:the )?phrase shortcut (.+)',lower)
+            if forget_alias:
+                removed=self.store.delete_alias(forget_alias[1])
+                return {'action':'alias_deleted','reply':'Removed that phrase shortcut.' if removed else 'I have no shortcut with that exact phrase.'}
+            if lower in ('give me my morning briefing','give me my daily briefing','what is my day looking like',"what's my day looking like"):
+                from .briefing import daily
+                return daily(self.store)
+            if len(self.planner.clauses(clean))>6:
+                return {'action':'clarify','reply':'Please ask for at most six actions at a time. Nothing was changed.'}
             from .personal_memory import handle as memory_command
             from .mac_controls import handle as mac_command
             try:
@@ -355,7 +374,8 @@ Last referenced task: {self.last_task}
             if alias:
                 self.store.set_alias(alias[1],alias[2])
                 return {'reply':f'I will interpret “{alias[1]}” as “{alias[2]}”. This saves a phrase shortcut; it does not retrain the model.','action':'alias_saved'}
-            text=self.store.alias(clean) or clean
+            from .phrasing import normalize
+            text=normalize(self.store.alias(clean) or clean)
             file_request=re.match(r'^(?:find |locate |search for |list (?:files in |folder |(?:my )?(?:downloads|documents|desktop|home)|/|~)|show (?:files in |folder )|analy[sz]e |read (?:file |result |/|~|documents/|downloads/|desktop/)|summari[sz]e (?:file |result |/|~|documents/|downloads/|desktop/))',text,re.I)
             if file_request and not self.store.preferences().file_read_access:
                 return {'reply':'Local file access is off. Enable Read local files in Preferences to use the read-only tools.','action':'file_access_disabled'}

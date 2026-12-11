@@ -21,7 +21,7 @@ class Planner:
     @staticmethod
     def clauses(text):
         # Never split names such as “design and development”. Split explicit new requests only.
-        return re.split(r'\s*(?:;|,?\s+and then|,?\s+then|,?\s+and)\s+(?=(?:please\s+)?(?:add\b|create\b|remind\b|make\b|mark\b|start\b|stop\b|switch\b|move\b|i need\b|remember\b))',text,flags=re.I)
+        return re.split(r'\s*(?:;|,?\s+and then|,?\s+then|,?\s+and)\s+(?=(?:please\s+)?(?:add\b|put\b|create\b|remind\b|nudge\b|ping\b|make\b|mark\b|start\b|begin\b|stop\b|pause\b|switch\b|move\b|i need\b|remember\b))',text,flags=re.I)
 
     def infer(self,text):
         c=self.conversation
@@ -45,12 +45,14 @@ Example JSON: {{"actions":[{{"action":"task","title":"review the report","projec
         if not 2<=len(clauses)<=6:return None
         actions=[]
         c=self.conversation
+        from .phrasing import normalize
         pending=c.pending_reminder
         try:
             for clause in clauses:
+                clause=normalize(clause.strip())
                 intent=c.direct(clause.strip())
                 # Follow-up edits can refer to the preceding new task even without prior context.
-                if intent is None and re.fullmatch(r'make (?:it|that|that task) (?:urgent|high priority)[.!]?',clause,re.I):intent=Intent(action='edit',task_id='LAST_TASK',priority='high')
+                if intent is None and re.fullmatch(r'make (?:it|that|that task) (?:urgent|high priority)[.!?]?',clause,re.I):intent=Intent(action='edit',task_id='LAST_TASK',priority='high')
                 if intent is None:
                     actions=self.infer(text)
                     break

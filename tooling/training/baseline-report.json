@@ -1,0 +1,175 @@
+{
+  "kind": "MLX linear TF-IDF word/bigram/character intent classifier trained from scratch; NOT language-model fine-tuning",
+  "seed": 42,
+  "training_examples": 173,
+  "validation_examples": 13,
+  "test_examples": 26,
+  "selected_epoch": 10,
+  "features": 843,
+  "initial_train_loss": 2.564786672592163,
+  "final_train_loss": 0.6330240964889526,
+  "validation_correct": 6,
+  "test_correct": 15,
+  "test_total": 26,
+  "peak_mlx_memory_mb": 1.29,
+  "deployed": false,
+  "limitations": "Small synthetic template corpus, labels only; no argument extraction, speech or external tool tests. Not enabled in Calov.",
+  "results": [
+    {
+      "request": "Could we put review the onboarding flow down as something to do?",
+      "expected": "task",
+      "actual": "task",
+      "passed": true
+    },
+    {
+      "request": "I have a new to-do: review the onboarding flow.",
+      "expected": "task",
+      "actual": "task",
+      "passed": true
+    },
+    {
+      "request": "Give me a heads-up in forty minutes to review the onboarding flow.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true
+    },
+    {
+      "request": "At six tonight, notify me to review the onboarding flow.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true
+    },
+    {
+      "request": "Clock me in for review the onboarding flow.",
+      "expected": "start",
+      "actual": "start",
+      "passed": true
+    },
+    {
+      "request": "Begin measuring how long I spend on review the onboarding flow.",
+      "expected": "start",
+      "actual": "start",
+      "passed": true
+    },
+    {
+      "request": "Clock me out of this focus session.",
+      "expected": "stop",
+      "actual": "stop",
+      "passed": true
+    },
+    {
+      "request": "I would like the current work timer ended.",
+      "expected": "stop",
+      "actual": "switch",
+      "passed": false
+    },
+    {
+      "request": "Keep timing, but move from the logo project to review the onboarding flow.",
+      "expected": "switch",
+      "actual": "switch",
+      "passed": true
+    },
+    {
+      "request": "Replace my active session with review the onboarding flow.",
+      "expected": "switch",
+      "actual": "start",
+      "passed": false
+    },
+    {
+      "request": "What unfinished work should get my attention?",
+      "expected": "plan",
+      "actual": "plan",
+      "passed": true
+    },
+    {
+      "request": "Run through the tasks waiting for me.",
+      "expected": "plan",
+      "actual": "start",
+      "passed": false
+    },
+    {
+      "request": "What does my activity record say I accomplished?",
+      "expected": "recap",
+      "actual": "plan",
+      "passed": false
+    },
+    {
+      "request": "How did the workday go according to my logged sessions?",
+      "expected": "recap",
+      "actual": "stop",
+      "passed": false
+    },
+    {
+      "request": "That last task edit was a mistake; restore it.",
+      "expected": "undo",
+      "actual": "undo",
+      "passed": true
+    },
+    {
+      "request": "Go back to the task state before your last change.",
+      "expected": "undo",
+      "actual": "undo",
+      "passed": true
+    },
+    {
+      "request": "Cross review the onboarding flow off the to-do list.",
+      "expected": "complete",
+      "actual": "task",
+      "passed": false
+    },
+    {
+      "request": "We can close out the task review the onboarding flow.",
+      "expected": "complete",
+      "actual": "complete",
+      "passed": true
+    },
+    {
+      "request": "Make the last task less urgent.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true
+    },
+    {
+      "request": "Push the deadline of that task back a day.",
+      "expected": "edit",
+      "actual": "undo",
+      "passed": false
+    },
+    {
+      "request": "Look through Downloads for the brand guidelines.",
+      "expected": "external",
+      "actual": "start",
+      "passed": false
+    },
+    {
+      "request": "Do I have appointments this afternoon?",
+      "expected": "external",
+      "actual": "task",
+      "passed": false
+    },
+    {
+      "request": "Why is whitespace useful in design?",
+      "expected": "chat",
+      "actual": "switch",
+      "passed": false
+    },
+    {
+      "request": "How does a database index speed things up?",
+      "expected": "chat",
+      "actual": "clarify",
+      "passed": false
+    },
+    {
+      "request": "You know that one thing? Do it.",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true
+    },
+    {
+      "request": "Add a task, start a timer, and remind me later.",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true
+    }
+  ]
+}

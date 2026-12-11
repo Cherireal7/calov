@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "task": "single-label routing only; no execution or argument extraction",
+  "splits": {
+    "train": {
+      "examples": 173,
+      "sha256": "4d3187a56713378fe24fe1a9ccdc282f0ebeca13c80f4057f8609e0e268a4c41"
+    },
+    "valid": {
+      "examples": 13,
+      "sha256": "9802d57c165ddf05c2b522d2372068d7efa44469a2baf0112bc72c1adba29bc2"
+    },
+    "test": {
+      "examples": 26,
+      "sha256": "23f32015f1254ba63bd7fa4037e0e8b26feae4bd3587fce0c204af2c6cb5a4fc"
+    }
+  }
+}

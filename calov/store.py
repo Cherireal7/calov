@@ -240,3 +240,9 @@ class Store:
 
     def delete_fact(self,name):
         with self.connect() as db:return bool(db.execute('DELETE FROM facts WHERE name=?',(name,)).rowcount)
+
+    def aliases(self):
+        with self.connect() as db:return [dict(r) for r in db.execute('SELECT * FROM aliases ORDER BY phrase LIMIT 100')]
+
+    def delete_alias(self,phrase):
+        with self.connect() as db:return bool(db.execute('DELETE FROM aliases WHERE phrase=?',(phrase.casefold().strip().rstrip('.!?'),)).rowcount)

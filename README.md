@@ -139,3 +139,24 @@ Voice commands include “Any new emails?”, “Check my calendar”, “Check 
 “Open Finder/Safari/Calendar/Notes/Calculator”, “Set volume to 30 percent”, “Mute speakers”, “Unmute speakers”, and “What is my speaker volume?” use fixed macOS commands. No generated shell commands, file modifications, UI clicking, arbitrary applications or destructive system controls are exposed. Muting speakers also silences Calov until unmuted; the reply remains visible.
 
 Telegram posting/scheduled delivery, Calendar writes, deeper email reading and Fida operational changes remain future work. This release deliberately keeps external integrations read-only during testing. No account messages were sent by the verification suite.
+
+## Faster everyday commands
+
+Common polite phrasing now uses deterministic local parsing before model inference. Try:
+
+- “Could you nudge me in fifteen minutes to check the report?”
+- “Put review the layout on my list, then make that task high priority.”
+- “Give me my morning briefing.”
+- “What can you do?”
+- “List my phrase shortcuts.”
+- “Forget phrase shortcut design time.”
+
+The briefing uses only Calov's recorded tasks, reminders and current focus session; it does not imply access to your calendar. Multi-action task requests show a preview and require “do it”; over six explicit clauses are rejected before changes. High priority is preserved when creating a single task as well as in a confirmed plan. Phrase shortcuts are editable behavior, not model training.
+
+Run `.venv/bin/python -m scripts.evaluate_workflows` for isolated workflow checks that verify action arguments, previews and resulting database records. These checks disable model fallback and do not measure microphone accuracy or general language understanding.
+
+## Experimental local model training
+
+A reproducible, small QLoRA routing experiment lives in [tooling/training](tooling/training/README.md). It uses synthetic commands only, with separate training, validation and test phrasing. Its 0.6B model is a separate research candidate, not the Qwen3 4B conversational model used by Calov. Training artifacts stay outside this repository. A trained label classifier cannot replace argument validation, permission checks, the speech engines, or connected service credentials.
+
+The first fully offline intent-classifier training run scored **15/26 unseen commands** and is **not deployed**. Qwen QLoRA training is configured but could not run because the model download stalled. Calov continues to use its existing Ollama/Qwen3 4B model; no claim of improved model accuracy is made. See the training report for scope and limitations.
