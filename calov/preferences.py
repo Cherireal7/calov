@@ -13,6 +13,7 @@ class Preferences(BaseModel):
     speech_language: Literal['en','am','auto'] = 'en'
     speech_provider: Literal['macos','voicestudio'] = 'macos'
     speech_pause_ms: Literal[650,950,1400] = 650
+    followup_seconds: Literal[20,45,90] = 45
     file_read_access: bool = False
     barge_in: bool = False
 

@@ -26,4 +26,5 @@ def handle(store,text):
 
 def allows_inferred_write(text):
  # Questions and explicit negation must never become writes based on an LLM guess.
+ if re.match(r"^(?:(?:i am|i'm) (?:working|thinking|trying|designing|building)|i need to (?:understand|know|learn about|decide|figure out))\b",text.casefold().strip()):return False
  return not re.match(r"^(?:what|why|how|where|when|who|explain|tell me about|do not|don't|never)\b",text.casefold().strip())

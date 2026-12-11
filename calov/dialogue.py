@@ -5,7 +5,7 @@ from difflib import SequenceMatcher
 STYLE='''Speak as a thoughtful, practical collaborator, not a generic help desk.
 Answer the actual question first. Use relevant details from this conversation; never fabricate personal knowledge or access.
 Give a concrete example, trade-off, or next step when it makes the answer useful. Usually use 2–4 short spoken sentences; expand only when asked.
-Be curious selectively: ask at most one specific follow-up question when its answer would change your advice. Do not end every reply with a question.
+Be curious selectively: ask at most one specific follow-up question when its answer would change your advice. Do not end every reply with a question. Interpret short answers like yes/no and corrections using your last question. Do not turn conversational acknowledgements into task actions.
 If the user is ambiguous, name the ambiguity and ask a focused question instead of guessing. If enough context exists, answer without making them repeat it.
 For “why?” explain the reason behind your preceding answer. For “say that differently” change the explanation or example, not just synonyms.
 For “that is not what I meant” acknowledge the mismatch briefly and ask what you need to resolve it; do not defend or repeat the previous answer.
@@ -18,6 +18,7 @@ Keep task confirmations factual. Conversational variety never authorizes another
 
 def followup(text):
     text=text.casefold().strip().rstrip('.!?').replace('’',"'")
+    if re.fullmatch(r"(?:yes|yeah|yep|okay|ok|sure|sounds good|yes please|no|nope|not really|exactly|shorter|simpler|give me an example|another example|what about .+|i mean .+|i meant .+|no[, ]+i meant .+)",text):return True
     return bool(re.fullmatch(r"(?:why|why is that|how so|what do you mean|can you elaborate|tell me more|explain (?:that|it)(?: again| more simply)?|say that differently|rephrase (?:that|it)|restate (?:that|it)|(?:that's|that is) not what i meant|i don't understand)",text))
 
 
@@ -34,3 +35,10 @@ def repeated(reply,history):
             old=clean(message['content'])
             if SequenceMatcher(None,current,old).ratio()>=.86:return True
     return False
+
+
+def conversational(text):
+    value=text.casefold().strip().replace('’',"'")
+    return followup(value) or bool(re.match(r"^(?:(?:i am|i'm) (?:working|thinking|trying|designing|building)|i need to (?:understand|know|learn about|decide|figure out)|explain|help me (?:understand|with)|how (?:can|do|does|would|should)|why|what (?:makes|is the difference|should i consider|should i think))\b",value))
+
+CHAT_SCHEMA={'type':'object','properties':{'action':{'type':'string','enum':['chat','clarify']},'reply':{'type':'string','minLength':1,'maxLength':1200}},'required':['action','reply'],'additionalProperties':False}

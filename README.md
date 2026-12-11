@@ -201,3 +201,15 @@ Ask “What model are you using?” or “How do you learn?” for the actual co
 The small Qwen3 0.6B candidate has now been fine-tuned locally with 1,000 label-focused QLoRA updates on 251 synthetic examples. Its fresh, frozen evaluation improved from **6/26 to 22/26**. It still made four errors, so it is not enabled for actions and does not replace the main conversational model. The failed short run is also documented; training loss alone was insufficient evidence of improvement.
 
 Say **“How is training going?”** to hear the local experiment summary. Personal facts, private documents, emails and account messages were not used in the training corpus. Weights stay outside the repository. See [the experiment record](tooling/training/README.md#completed-qwen-qlora-experiment) for scripts, datasets, frozen checksums, results and limits.
+
+## Start with an ordinary conversation
+
+Try “Hello”, then “I'm working on a logo for a cafe. What should I think about first?” Follow with “I meant the typography”, “Give me an example”, and “Shorter”. These conversational requests are restricted to chat/clarification output. Introducing what you are working on no longer starts a focus timer; explicitly say “Start working on …” to track time. “I need to understand …” is treated as a conversation request rather than a new task.
+
+Greetings, thanks and presence checks work without the model and do not displace the substantive topic from the short history. “New topic” clears conversation context while preserving tasks. “Goodbye”, “That's all”, and “Go to sleep” clear conversational context and return the voice interface to wake-phrase standby; use the microphone icon to stop microphone capture entirely.
+
+Follow-up listening defaults to **45 seconds** after a reply, adjustable to 20/45/90 seconds in Preferences. A recording that begins within that window is accepted even if transcription finishes after the deadline. Conversations remain bounded; this is not continuous listening while Calov speaks. Use ⌘⇧Space to interrupt.
+
+“Yes” or “Go ahead” can confirm a currently pending multi-action preview. An unrelated intervening request clears that preview, preventing a later conversational “yes” from running an old plan. Standalone yes/no replies cannot execute model-proposed tasks.
+
+Verification includes unit regressions, a live local-model design conversation, and `scripts/check_conversation_window.py` with a synthetic microphone and mocked task endpoints. These checks are not a guarantee of transcription accuracy with every real microphone, accent or background noise condition.
