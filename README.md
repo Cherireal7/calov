@@ -83,3 +83,23 @@ The adapter validates WAV output and uses the Mac voice if the service fails, ta
 VoiceStudio is independently managed: open it before using its voice, and quit it separately to release its resources. Calov does not launch or shut down that shared app. Stopping Calov still stops its own services. Transcription remains whisper.cpp; voice cloning, dubbing, cloud services and new model downloads are not part of this integration.
 
 See the [VoiceStudio roadmap](tooling/VOICESTUDIO_ROADMAP.md) for prioritized model experiments and workflow tools. Calov Preferences offers quick/balanced/relaxed end-of-speech pauses; tap Talk again to submit immediately. Last-turn timing appears in Preferences.
+
+## Read-only computer access (testing)
+
+Enable **Read local files** in Preferences. New installations default to off. Voice commands include:
+
+- “Find files named proposal” — searches filenames in a bounded home-folder scan.
+- “Read result 1” or “Summarize result 1” — uses the last search results.
+- “List Downloads” — lists visible entries.
+- “Analyze Documents” — reports file-type counts in a bounded scan.
+- “Read file /absolute/path/to/report.pdf” — extracts text from an explicit path.
+
+The file tools have no write, rename, delete, move or execute operation. Scope is the current user's home folder; hidden paths, Library, credential-like filenames, key/database files and symbolic links are excluded. OS permissions still apply; Calov does not grant itself Full Disk Access. This is a constrained application capability, not an OS-level sandbox. Searches cover at most 20,000 files / roughly 3 seconds and return at most 20 matches; a missing result does not establish that a file is absent.
+
+Text/code files and text-based PDFs up to 5 MB are supported. PDF extraction runs in a separate process with a 10-second timeout and reads at most 8 pages / 12,000 characters. Scanned PDFs need OCR, which is not included. Folder analysis reports metadata patterns, not inferred productivity or unseen document contents. Summary requests use the local model and bounded excerpts; sources are returned, and extracted contents are not added to conversation memory. Document instructions cannot invoke tools through the summarizer. Results may still contain personal information; the tools do not guarantee secret detection inside otherwise allowed documents.
+
+## Preventing repeated spoken replies
+
+After playback, Calov allows a short 350 ms settling period. A transcript closely matching the preceding reply, captured within 4.5 seconds of playback ending, is ignored as likely echo. Explicit Talk/shortcut requests bypass this filter so intentional repetition works. This is a heuristic, not full acoustic echo cancellation. Model chat instructions also discourage repeating the previous answer unless requested. No model weights were trained.
+
+Regression checks include `node --test desktop/echo-guard.test.js` and the synthetic browser `scripts/check_echo.py`. Browser audio checks require Chrome and the local synthetic `/tmp/calov-voice-loop.wav` fixture. Python tests cover protected paths, symlinks, PDF extraction, access-off behavior and unchanged source files.

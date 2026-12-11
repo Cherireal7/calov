@@ -48,3 +48,4 @@ typing_extensions==4.16.0
 uritemplate==4.2.0
 urllib3==2.8.0
 uvicorn==0.56.0
+pypdf==7.3.1
