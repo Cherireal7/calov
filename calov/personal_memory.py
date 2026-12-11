@@ -12,7 +12,7 @@ def handle(store, text):
     if match:
         deleted=store.delete_fact(match[1].strip().casefold())
         return {'action':'memory_deleted','reply':'Removed that saved fact.' if deleted else 'No saved fact has that exact name.'}
-    if clean.casefold() in ('what do you remember about me','what do you know about me','list my saved memories'):
+    if clean.casefold() in ('what do you remember about me','what do you know about me','what have you learned about me','list my saved memories'):
         core=('work roles','primary language','assistant interaction','productivity tracking','local processing preference')
         facts=sorted(store.facts(),key=lambda row:core.index(row['name']) if row['name'] in core else len(core))
         return {'action':'memory_read','reply':'; '.join(f'{r["name"]} is {r["value"]}' for r in facts[:5]) or 'You have no saved personal facts.', 'entries':[f'{r["name"]}: {r["value"]}' for r in facts]}

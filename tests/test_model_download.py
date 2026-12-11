@@ -1,0 +1,28 @@
+from pathlib import Path
+from unittest.mock import patch
+from types import SimpleNamespace
+import hashlib
+from scripts.download_training_model import segmented,verified
+
+def test_segmented_transfer_preserves_prefix_and_checks_whole_hash(tmp_path):
+ payload=b'prefix'+b'x'*4_300_000
+ target=tmp_path/'model.download';target.write_bytes(payload[:6])
+ def curl(args,**kwargs):
+  start,end=map(int,args[args.index('--range')+1].split('-'))
+  Path(args[args.index('-o')+1]).write_bytes(payload[start:end+1])
+  return SimpleNamespace(returncode=0,stdout='206')
+ with patch('scripts.download_training_model.subprocess.run',side_effect=curl):segmented('https://example.invalid/model',target,len(payload),2)
+ entry={'size':len(payload),'sha256':hashlib.sha256(payload).hexdigest()}
+ assert verified(target,entry)
+ target.write_bytes(b'y'+payload[1:])
+ assert not verified(target,entry)
+
+def test_ignored_range_does_not_replace_download(tmp_path):
+ import pytest
+ target=tmp_path/'model.download';target.write_bytes(b'prefix')
+ def curl(args,**kwargs):
+  Path(args[args.index('-o')+1]).write_bytes(b'wrong')
+  return SimpleNamespace(returncode=0,stdout='200')
+ with patch('scripts.download_training_model.subprocess.run',side_effect=curl),pytest.raises(RuntimeError):
+  segmented('https://example.invalid/model',target,20,2)
+ assert target.read_bytes()==b'prefix'

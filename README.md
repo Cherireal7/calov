@@ -186,3 +186,11 @@ File commands now support “What's in my Downloads?”, “Find files named pro
 Calov has no verified current legal/regulatory reference collection. Its prompt explicitly forbids claiming verified compliance, certification or current law from offline knowledge. A future regulatory reference feature would need authoritative sources, jurisdiction, effective dates and refresh tracking. General safety instructions are not legal certification.
 
 Design reference: [OWASP prompt-injection prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html), particularly separating untrusted content from instructions and enforcing least privilege outside the model. These measures reduce exposure; they do not make local models immune to malicious content.
+
+## Following up on tool results
+
+After a file/service read, personal-memory read, or daily briefing, “Explain that”, “Why?”, “Say that differently”, and “Repeat your last answer” can use the most recent returned result. A bounded excerpt stays in memory for up to five minutes. A new unrelated request, clearing the conversation, disabling file access, or expiry clears that context. Follow-ups use a conversation-only path; neither the tool excerpt nor the resulting explanation is added to persistent conversation history. This does not read beyond the returned excerpt or grant new tool permissions.
+
+Intent parsing and multi-action planning now pass their Pydantic JSON schemas to the local model's structured-output API and validate the result again before execution. Schema validity does not prove correct intent or authorization. See [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
+
+Ask “What model are you using?” or “How do you learn?” for the actual configured model and the distinction between local memories and model-weight training.

@@ -1,0 +1,177 @@
+{
+  "kind": "MLX linear TF-IDF word/bigram/character intent classifier trained from scratch; NOT language-model fine-tuning",
+  "seed": 42,
+  "balanced": true,
+  "run_name": "offline-router-v2",
+  "training_examples": 251,
+  "validation_examples": 13,
+  "test_examples": 26,
+  "selected_epoch": 10,
+  "features": 1283,
+  "initial_train_loss": 2.5685853958129883,
+  "final_train_loss": 0.7713371515274048,
+  "validation_correct": 10,
+  "test_correct": 21,
+  "test_total": 26,
+  "peak_mlx_memory_mb": 2.41,
+  "deployed": false,
+  "limitations": "Small synthetic template corpus, labels only; no argument extraction, speech or external tool tests. Not enabled in Calov.",
+  "results": [
+    {
+      "request": "Save checking the export settings as a new to-do.",
+      "expected": "task",
+      "actual": "task",
+      "passed": true
+    },
+    {
+      "request": "There is another item for my backlog: verify invoice totals.",
+      "expected": "task",
+      "actual": "external",
+      "passed": false
+    },
+    {
+      "request": "At 2 PM give me an alert about the courier call.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true
+    },
+    {
+      "request": "Send me a reminder in seven minutes to stretch.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true
+    },
+    {
+      "request": "Launch a new timed work session for motion design.",
+      "expected": "start",
+      "actual": "start",
+      "passed": true
+    },
+    {
+      "request": "Switch on time tracking for this coding session.",
+      "expected": "start",
+      "actual": "stop",
+      "passed": false
+    },
+    {
+      "request": "Shut off the timer for my ongoing work.",
+      "expected": "stop",
+      "actual": "start",
+      "passed": false
+    },
+    {
+      "request": "Wrap up the focus session that is running.",
+      "expected": "stop",
+      "actual": "stop",
+      "passed": true
+    },
+    {
+      "request": "Reassign my running timer to the photography project.",
+      "expected": "switch",
+      "actual": "switch",
+      "passed": true
+    },
+    {
+      "request": "While keeping a work log, change the active project to retouching.",
+      "expected": "switch",
+      "actual": "switch",
+      "passed": true
+    },
+    {
+      "request": "Which items in my backlog need attention soonest?",
+      "expected": "plan",
+      "actual": "plan",
+      "passed": true
+    },
+    {
+      "request": "Give me an order for tackling the remaining tasks.",
+      "expected": "plan",
+      "actual": "chat",
+      "passed": false
+    },
+    {
+      "request": "Show me a retrospective of the sessions I logged today.",
+      "expected": "recap",
+      "actual": "recap",
+      "passed": true
+    },
+    {
+      "request": "What have I checked off since the start of today?",
+      "expected": "recap",
+      "actual": "recap",
+      "passed": true
+    },
+    {
+      "request": "Restore the task details from before the previous edit.",
+      "expected": "undo",
+      "actual": "undo",
+      "passed": true
+    },
+    {
+      "request": "Can we reverse your most recent modification to the list?",
+      "expected": "undo",
+      "actual": "undo",
+      "passed": true
+    },
+    {
+      "request": "The proofread task can come off the open list now.",
+      "expected": "complete",
+      "actual": "complete",
+      "passed": true
+    },
+    {
+      "request": "Set the export-check task status to done.",
+      "expected": "complete",
+      "actual": "complete",
+      "passed": true
+    },
+    {
+      "request": "Change the title of the current task to inspect the invoice.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true
+    },
+    {
+      "request": "Bring that task deadline forward to today.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true
+    },
+    {
+      "request": "Locate the presentation PDF on my computer.",
+      "expected": "external",
+      "actual": "external",
+      "passed": true
+    },
+    {
+      "request": "What events appear on my schedule tomorrow?",
+      "expected": "external",
+      "actual": "external",
+      "passed": true
+    },
+    {
+      "request": "How would you explain responsive typography to an intern?",
+      "expected": "chat",
+      "actual": "chat",
+      "passed": true
+    },
+    {
+      "request": "Suggest a sensible way to structure a code review.",
+      "expected": "chat",
+      "actual": "task",
+      "passed": false
+    },
+    {
+      "request": "Do those several things we mentioned.",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true
+    },
+    {
+      "request": "Add a task and mark another one complete.",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true
+    }
+  ]
+}

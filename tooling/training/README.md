@@ -9,13 +9,13 @@ Data: 173 synthetic train examples, 13 validation examples and 26 test examples.
 Configuration: four adapter layers, rank 8, batch size 1, 100 iterations, learning rate 0.0001, prompt masking, maximum sequence length 256, gradient checkpointing, seed 42. All computation is local; no cloud trainer or telemetry logger is configured.
 
 ```sh
-.venv-tools/bin/python scripts/build_training_data.py
-.venv-tools/bin/python scripts/download_training_model.py
-HF_HUB_OFFLINE=1 .venv-tools/bin/python scripts/evaluate_router_training.py --output tooling/results/router-base.json
+.venv-tools/bin/python -m scripts.build_router_v2
+.venv-tools/bin/python scripts/download_training_model.py --workers 8
+HF_HUB_OFFLINE=1 .venv-tools/bin/python scripts/evaluate_router_training.py --dataset tooling/training/data-v2/test.jsonl --output tooling/results/router-base-v2.json
 ./scripts/train_router.sh
 HF_HUB_OFFLINE=1 .venv-tools/bin/python scripts/evaluate_router_training.py \
-  --adapter "$HOME/Library/Application Support/Calov/training/router-adapter" \
-  --output tooling/results/router-trained.json
+  --adapter "$HOME/Library/Application Support/Calov/training/router-adapter-v2" \
+  --dataset tooling/training/data-v2/test.jsonl --output tooling/results/router-trained-v2.json
 ```
 
 The base model and adapter are stored under `~/Library/Application Support/Calov/training/`; generated evaluation output belongs in ignored `tooling/results/`. The training runner stays in the foreground and can be stopped with Ctrl-C. It is separate from Calov's Stop button and is not a background service. Run one training experiment at a time; do not overwrite an adapter while evaluating it. Re-running this pilot overwrites its checkpoints.
@@ -33,3 +33,17 @@ Result: **15/26 test commands correct (57.7%)**, with **6/13 validation commands
 Artifacts live in `~/Library/Application Support/Calov/training/offline-router/` and the private generated report in `tooling/results/offline-router.json`. The sanitized synthetic report is included as [baseline-report.json](baseline-report.json). Reported MLX allocation was 1.29 MB; this excludes Python, NumPy and overall process memory.
 
 Before a future experiment, expand the training corpus with independently written paraphrases and ambiguous/negated requests. Treat this test set as known after inspecting the report; reserve a fresh blind set for future promotion decisions. Do not train on these failed test examples and then claim improved held-out accuracy on the same set.
+
+## Second offline classifier experiment
+
+The v2 corpus adds independently written phrasing and retains the original test set as development evidence. Training uses 251 examples, inverse-frequency class weighting, the same 13-example validation set, and a new 26-example test split frozen before the run. Both frozen checkpoints were evaluated on that **same new test set**: v1 scored **11/26**, v2 scored **21/26** (80.8%). The original v1 15/26 score was on a different test set and is not directly comparable. These results do not measure the production Qwen model.
+
+The v2 classifier remains disabled: a small synthetic label-only evaluation with five errors is insufficient for action execution. It has no argument extraction or tool authority. The reused validation set is small; this is an exploratory experiment, not a production certification. Weights remain private local artifacts under `Calov/training/offline-router-v2/`.
+
+```sh
+.venv-tools/bin/python -m scripts.build_router_v2
+.venv-tools/bin/python scripts/train_offline_router.py --dataset tooling/training/data-v2 --run-name offline-router-v2 --balanced
+.venv-tools/bin/python -m scripts.evaluate_saved_router
+```
+
+The model downloader now resumes incomplete transfers. `--workers 8` optionally fetches bounded ranges concurrently, requires partial-content responses and expected lengths, and still verifies the whole file against the pinned manifest before accepting it. Cached ranges are retained for retry; run only one downloader per target at a time. Downloads and training do not run automatically when Calov opens.

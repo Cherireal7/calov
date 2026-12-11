@@ -1,0 +1,332 @@
+{
+  "scope": "Both frozen offline classifiers on the same v2 synthetic test. Not a comparison with production Qwen or speech accuracy.",
+  "dataset": "tooling/training/data-v2/test.jsonl",
+  "models": [
+    {
+      "checkpoint": "offline-router",
+      "passed": 11,
+      "total": 26,
+      "results": [
+        {
+          "request": "Save checking the export settings as a new to-do.",
+          "expected": "task",
+          "actual": "task",
+          "passed": true
+        },
+        {
+          "request": "There is another item for my backlog: verify invoice totals.",
+          "expected": "task",
+          "actual": "external",
+          "passed": false
+        },
+        {
+          "request": "At 2 PM give me an alert about the courier call.",
+          "expected": "reminder",
+          "actual": "external",
+          "passed": false
+        },
+        {
+          "request": "Send me a reminder in seven minutes to stretch.",
+          "expected": "reminder",
+          "actual": "reminder",
+          "passed": true
+        },
+        {
+          "request": "Launch a new timed work session for motion design.",
+          "expected": "start",
+          "actual": "stop",
+          "passed": false
+        },
+        {
+          "request": "Switch on time tracking for this coding session.",
+          "expected": "start",
+          "actual": "stop",
+          "passed": false
+        },
+        {
+          "request": "Shut off the timer for my ongoing work.",
+          "expected": "stop",
+          "actual": "start",
+          "passed": false
+        },
+        {
+          "request": "Wrap up the focus session that is running.",
+          "expected": "stop",
+          "actual": "stop",
+          "passed": true
+        },
+        {
+          "request": "Reassign my running timer to the photography project.",
+          "expected": "switch",
+          "actual": "stop",
+          "passed": false
+        },
+        {
+          "request": "While keeping a work log, change the active project to retouching.",
+          "expected": "switch",
+          "actual": "switch",
+          "passed": true
+        },
+        {
+          "request": "Which items in my backlog need attention soonest?",
+          "expected": "plan",
+          "actual": "task",
+          "passed": false
+        },
+        {
+          "request": "Give me an order for tackling the remaining tasks.",
+          "expected": "plan",
+          "actual": "external",
+          "passed": false
+        },
+        {
+          "request": "Show me a retrospective of the sessions I logged today.",
+          "expected": "recap",
+          "actual": "recap",
+          "passed": true
+        },
+        {
+          "request": "What have I checked off since the start of today?",
+          "expected": "recap",
+          "actual": "recap",
+          "passed": true
+        },
+        {
+          "request": "Restore the task details from before the previous edit.",
+          "expected": "undo",
+          "actual": "edit",
+          "passed": false
+        },
+        {
+          "request": "Can we reverse your most recent modification to the list?",
+          "expected": "undo",
+          "actual": "task",
+          "passed": false
+        },
+        {
+          "request": "The proofread task can come off the open list now.",
+          "expected": "complete",
+          "actual": "external",
+          "passed": false
+        },
+        {
+          "request": "Set the export-check task status to done.",
+          "expected": "complete",
+          "actual": "complete",
+          "passed": true
+        },
+        {
+          "request": "Change the title of the current task to inspect the invoice.",
+          "expected": "edit",
+          "actual": "switch",
+          "passed": false
+        },
+        {
+          "request": "Bring that task deadline forward to today.",
+          "expected": "edit",
+          "actual": "edit",
+          "passed": true
+        },
+        {
+          "request": "Locate the presentation PDF on my computer.",
+          "expected": "external",
+          "actual": "external",
+          "passed": true
+        },
+        {
+          "request": "What events appear on my schedule tomorrow?",
+          "expected": "external",
+          "actual": "task",
+          "passed": false
+        },
+        {
+          "request": "How would you explain responsive typography to an intern?",
+          "expected": "chat",
+          "actual": "chat",
+          "passed": true
+        },
+        {
+          "request": "Suggest a sensible way to structure a code review.",
+          "expected": "chat",
+          "actual": "task",
+          "passed": false
+        },
+        {
+          "request": "Do those several things we mentioned.",
+          "expected": "clarify",
+          "actual": "clarify",
+          "passed": true
+        },
+        {
+          "request": "Add a task and mark another one complete.",
+          "expected": "clarify",
+          "actual": "complete",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "offline-router-v2",
+      "passed": 21,
+      "total": 26,
+      "results": [
+        {
+          "request": "Save checking the export settings as a new to-do.",
+          "expected": "task",
+          "actual": "task",
+          "passed": true
+        },
+        {
+          "request": "There is another item for my backlog: verify invoice totals.",
+          "expected": "task",
+          "actual": "external",
+          "passed": false
+        },
+        {
+          "request": "At 2 PM give me an alert about the courier call.",
+          "expected": "reminder",
+          "actual": "reminder",
+          "passed": true
+        },
+        {
+          "request": "Send me a reminder in seven minutes to stretch.",
+          "expected": "reminder",
+          "actual": "reminder",
+          "passed": true
+        },
+        {
+          "request": "Launch a new timed work session for motion design.",
+          "expected": "start",
+          "actual": "start",
+          "passed": true
+        },
+        {
+          "request": "Switch on time tracking for this coding session.",
+          "expected": "start",
+          "actual": "stop",
+          "passed": false
+        },
+        {
+          "request": "Shut off the timer for my ongoing work.",
+          "expected": "stop",
+          "actual": "start",
+          "passed": false
+        },
+        {
+          "request": "Wrap up the focus session that is running.",
+          "expected": "stop",
+          "actual": "stop",
+          "passed": true
+        },
+        {
+          "request": "Reassign my running timer to the photography project.",
+          "expected": "switch",
+          "actual": "switch",
+          "passed": true
+        },
+        {
+          "request": "While keeping a work log, change the active project to retouching.",
+          "expected": "switch",
+          "actual": "switch",
+          "passed": true
+        },
+        {
+          "request": "Which items in my backlog need attention soonest?",
+          "expected": "plan",
+          "actual": "plan",
+          "passed": true
+        },
+        {
+          "request": "Give me an order for tackling the remaining tasks.",
+          "expected": "plan",
+          "actual": "chat",
+          "passed": false
+        },
+        {
+          "request": "Show me a retrospective of the sessions I logged today.",
+          "expected": "recap",
+          "actual": "recap",
+          "passed": true
+        },
+        {
+          "request": "What have I checked off since the start of today?",
+          "expected": "recap",
+          "actual": "recap",
+          "passed": true
+        },
+        {
+          "request": "Restore the task details from before the previous edit.",
+          "expected": "undo",
+          "actual": "undo",
+          "passed": true
+        },
+        {
+          "request": "Can we reverse your most recent modification to the list?",
+          "expected": "undo",
+          "actual": "undo",
+          "passed": true
+        },
+        {
+          "request": "The proofread task can come off the open list now.",
+          "expected": "complete",
+          "actual": "complete",
+          "passed": true
+        },
+        {
+          "request": "Set the export-check task status to done.",
+          "expected": "complete",
+          "actual": "complete",
+          "passed": true
+        },
+        {
+          "request": "Change the title of the current task to inspect the invoice.",
+          "expected": "edit",
+          "actual": "edit",
+          "passed": true
+        },
+        {
+          "request": "Bring that task deadline forward to today.",
+          "expected": "edit",
+          "actual": "edit",
+          "passed": true
+        },
+        {
+          "request": "Locate the presentation PDF on my computer.",
+          "expected": "external",
+          "actual": "external",
+          "passed": true
+        },
+        {
+          "request": "What events appear on my schedule tomorrow?",
+          "expected": "external",
+          "actual": "external",
+          "passed": true
+        },
+        {
+          "request": "How would you explain responsive typography to an intern?",
+          "expected": "chat",
+          "actual": "chat",
+          "passed": true
+        },
+        {
+          "request": "Suggest a sensible way to structure a code review.",
+          "expected": "chat",
+          "actual": "task",
+          "passed": false
+        },
+        {
+          "request": "Do those several things we mentioned.",
+          "expected": "clarify",
+          "actual": "clarify",
+          "passed": true
+        },
+        {
+          "request": "Add a task and mark another one complete.",
+          "expected": "clarify",
+          "actual": "clarify",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
