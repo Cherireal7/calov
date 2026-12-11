@@ -1,0 +1,194 @@
+{
+  "model": "mlx-community/Qwen3-0.6B-4bit",
+  "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+  "adapter": false,
+  "dataset": "tooling/training/final-eval.jsonl",
+  "passed": 6,
+  "total": 26,
+  "peak_memory_gb": 0.473,
+  "scope": "Synthetic label classification only; not live assistant accuracy. No tool execution.",
+  "results": [
+    {
+      "request": "Log a new to-do for checking the export settings.",
+      "expected": "task",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.064
+    },
+    {
+      "request": "Add verifying invoice totals to the work I still need to do.",
+      "expected": "task",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.028
+    },
+    {
+      "request": "In forty-five minutes give me a nudge to call the supplier.",
+      "expected": "reminder",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "At half past four, alert me to inspect the upload.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "request": "Time the work I am about to do on the poster.",
+      "expected": "start",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Begin a new focus timer for writing tests.",
+      "expected": "start",
+      "actual": "start",
+      "passed": true,
+      "seconds": 0.026
+    },
+    {
+      "request": "Pause my current focus session; I am taking a break.",
+      "expected": "stop",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Stop the active time tracker now.",
+      "expected": "stop",
+      "actual": "stop",
+      "passed": true,
+      "seconds": 0.026
+    },
+    {
+      "request": "My timer should now log quality assurance instead of writing.",
+      "expected": "switch",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Change the active focus project from research to illustration.",
+      "expected": "switch",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.026
+    },
+    {
+      "request": "What should get done next from my existing task list?",
+      "expected": "plan",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Put my outstanding work in priority order.",
+      "expected": "plan",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Summarize the work time I recorded since this morning.",
+      "expected": "recap",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.03
+    },
+    {
+      "request": "Tell me which tasks I finished during this workday.",
+      "expected": "recap",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.026
+    },
+    {
+      "request": "Undo your most recent update to my task list.",
+      "expected": "undo",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Restore the previous details of the task you just changed.",
+      "expected": "undo",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Mark the storyboard review task as finished.",
+      "expected": "complete",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.026
+    },
+    {
+      "request": "The invoice check is done; update its task status.",
+      "expected": "complete",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Move the testing task deadline to Thursday.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "request": "Change the poster task priority from high to normal.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true,
+      "seconds": 0.026
+    },
+    {
+      "request": "Read the subjects of the latest messages in my email inbox.",
+      "expected": "external",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.03
+    },
+    {
+      "request": "Locate a file called campaign brief in Documents.",
+      "expected": "external",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Explain how a grid helps keep a page layout consistent.",
+      "expected": "chat",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.03
+    },
+    {
+      "request": "What is a useful way to think about software dependencies?",
+      "expected": "chat",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.03
+    },
+    {
+      "request": "Take care of that thing somehow.",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "seconds": 0.03
+    },
+    {
+      "request": "Create a task, start a timer, and set a reminder as well.",
+      "expected": "clarify",
+      "actual": "task",
+      "passed": false,
+      "seconds": 0.027
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "experiment": "Qwen3 0.6B QLoRA label router",
+  "base_correct": 6,
+  "trained_correct": 22,
+  "total": 26,
+  "training_examples": 251,
+  "updates": 1000,
+  "deployed": false,
+  "adapter": "router-label-adapter-v4",
+  "dataset_sha256": "495906afeb4455a8199b82e7b249328cdb58a8dcfbd253e93cdbfd562d3a2cfd",
+  "scope": "Synthetic label-routing experiment; not production assistant accuracy, argument extraction or speech accuracy."
+}

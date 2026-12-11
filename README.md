@@ -159,7 +159,7 @@ Run `.venv/bin/python -m scripts.evaluate_workflows` for isolated workflow check
 
 A reproducible, small QLoRA routing experiment lives in [tooling/training](tooling/training/README.md). It uses synthetic commands only, with separate training, validation and test phrasing. Its 0.6B model is a separate research candidate, not the Qwen3 4B conversational model used by Calov. Training artifacts stay outside this repository. A trained label classifier cannot replace argument validation, permission checks, the speech engines, or connected service credentials.
 
-The first fully offline intent-classifier training run scored **15/26 unseen commands** and is **not deployed**. Qwen QLoRA training is configured but could not run because the model download stalled. Calov continues to use its existing Ollama/Qwen3 4B model; no claim of improved model accuracy is made. See the training report for scope and limitations.
+The first fully offline intent-classifier training run scored **15/26 unseen commands** and is **not deployed**. A subsequent Qwen3 0.6B QLoRA experiment completed: on a fresh 26-command synthetic evaluation, the base candidate scored 6/26 and the trained candidate 22/26. This is a narrow routing result, not general assistant or speech accuracy. The adapter remains experimental; Calov continues using its existing Ollama/Qwen3 4B conversation model. See the training report for scope and limitations.
 
 ## Conversational follow-ups
 
@@ -194,3 +194,10 @@ After a file/service read, personal-memory read, or daily briefing, “Explain t
 Intent parsing and multi-action planning now pass their Pydantic JSON schemas to the local model's structured-output API and validate the result again before execution. Schema validity does not prove correct intent or authorization. See [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
 
 Ask “What model are you using?” or “How do you learn?” for the actual configured model and the distinction between local memories and model-weight training.
+
+
+## Completed QLoRA pilot
+
+The small Qwen3 0.6B candidate has now been fine-tuned locally with 1,000 label-focused QLoRA updates on 251 synthetic examples. Its fresh, frozen evaluation improved from **6/26 to 22/26**. It still made four errors, so it is not enabled for actions and does not replace the main conversational model. The failed short run is also documented; training loss alone was insufficient evidence of improvement.
+
+Say **“How is training going?”** to hear the local experiment summary. Personal facts, private documents, emails and account messages were not used in the training corpus. Weights stay outside the repository. See [the experiment record](tooling/training/README.md#completed-qwen-qlora-experiment) for scripts, datasets, frozen checksums, results and limits.

@@ -50,4 +50,4 @@ The initial npm audit flagged transitive `cross-spawn` and `ws` versions. Packag
 
 ## Current training pilot
 
-See [training/README.md](training/README.md) for the reproducible dataset, QLoRA configuration, and completed offline MLX classifier baseline. The latter scored 15/26 held-out commands and was rejected for runtime use. Qwen fine-tuning remains blocked by the model download; the production model has not been retrained.
+See [training/README.md](training/README.md) for the reproducible dataset, QLoRA configuration, and completed offline MLX classifier baseline. The latter scored 15/26 held-out commands and was rejected for runtime use. The later Qwen3 0.6B QLoRA pilot completed and improved from 6/26 to 22/26 on a fresh synthetic routing set. That candidate remains experimental; the production Qwen3 4B model has not been retrained.

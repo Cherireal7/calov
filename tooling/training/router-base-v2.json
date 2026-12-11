@@ -1,0 +1,194 @@
+{
+  "model": "mlx-community/Qwen3-0.6B-4bit",
+  "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+  "adapter": false,
+  "dataset": "tooling/training/data-v2/test.jsonl",
+  "passed": 5,
+  "total": 26,
+  "peak_memory_gb": 0.485,
+  "scope": "Synthetic label classification only; not live assistant accuracy. No tool execution.",
+  "results": [
+    {
+      "request": "Save checking the export settings as a new to-do.",
+      "expected": "task",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.72
+    },
+    {
+      "request": "There is another item for my backlog: verify invoice totals.",
+      "expected": "task",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.029
+    },
+    {
+      "request": "At 2 PM give me an alert about the courier call.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true,
+      "seconds": 0.028
+    },
+    {
+      "request": "Send me a reminder in seven minutes to stretch.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "request": "Launch a new timed work session for motion design.",
+      "expected": "start",
+      "actual": "task",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Switch on time tracking for this coding session.",
+      "expected": "start",
+      "actual": "start",
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "request": "Shut off the timer for my ongoing work.",
+      "expected": "stop",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Wrap up the focus session that is running.",
+      "expected": "stop",
+      "actual": "start",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Reassign my running timer to the photography project.",
+      "expected": "switch",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "While keeping a work log, change the active project to retouching.",
+      "expected": "switch",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Which items in my backlog need attention soonest?",
+      "expected": "plan",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.031
+    },
+    {
+      "request": "Give me an order for tackling the remaining tasks.",
+      "expected": "plan",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Show me a retrospective of the sessions I logged today.",
+      "expected": "recap",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.03
+    },
+    {
+      "request": "What have I checked off since the start of today?",
+      "expected": "recap",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Restore the task details from before the previous edit.",
+      "expected": "undo",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Can we reverse your most recent modification to the list?",
+      "expected": "undo",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "The proofread task can come off the open list now.",
+      "expected": "complete",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.026
+    },
+    {
+      "request": "Set the export-check task status to done.",
+      "expected": "complete",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.028
+    },
+    {
+      "request": "Change the title of the current task to inspect the invoice.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "request": "Bring that task deadline forward to today.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true,
+      "seconds": 0.027
+    },
+    {
+      "request": "Locate the presentation PDF on my computer.",
+      "expected": "external",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "What events appear on my schedule tomorrow?",
+      "expected": "external",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.032
+    },
+    {
+      "request": "How would you explain responsive typography to an intern?",
+      "expected": "chat",
+      "actual": "clarify",
+      "passed": false,
+      "seconds": 0.031
+    },
+    {
+      "request": "Suggest a sensible way to structure a code review.",
+      "expected": "chat",
+      "actual": "task",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Do those several things we mentioned.",
+      "expected": "clarify",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.027
+    },
+    {
+      "request": "Add a task and mark another one complete.",
+      "expected": "clarify",
+      "actual": "task",
+      "passed": false,
+      "seconds": 0.028
+    }
+  ]
+}

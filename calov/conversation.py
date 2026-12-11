@@ -375,7 +375,7 @@ Last referenced task: {self.last_task}
             if self.tool_context and not is_followup:
                 self.tool_context=None
             result=self._dispatch(text)
-            if result.get('action') in ('file_read','file_search','folder_list','folder_analysis','gmail_read','calendar_read','fida_read','telegram_channel','memory_read','daily_briefing','permissions','model_info','aliases_read','recall'):
+            if result.get('action') in ('file_read','file_search','folder_list','folder_analysis','gmail_read','calendar_read','fida_read','telegram_channel','memory_read','daily_briefing','permissions','model_info','learning_status','aliases_read','recall'):
                 self.tool_context={'created':time.monotonic(),'data':{'request':normalized[:500],'reply':result['reply'][:2000],'source':result.get('source','local tool'),'limited':result.get('limited',result.get('excerpt_only',False))}}
             elif is_followup and self.tool_context and result.get('action') in ('chat','clarify'):
                 result['source']=self.tool_context['data']['source']
@@ -413,6 +413,9 @@ Last referenced task: {self.last_task}
                 result=self._turn(clean)
                 self.store.save_turn(original,result['reply'])
                 return result
+            if lower in ('how is training going','what did training improve','show my training results'):
+                from .learning import status
+                return status(self.store,self.model)
             if lower in ('what model are you using','which model are you using','how do you learn','are you trained'):
                 return {'action':'model_info','reply':f'My configured conversation model is {self.model}, served locally. Personal facts and phrase shortcuts are stored separately and can be corrected or forgotten. Saving those does not retrain my weights. Training experiments are separate and are not automatically installed.', 'source':'Calov runtime configuration','entries':['Conversation model: '+self.model,'Personal memory: local editable facts','Tool access: enforced by application code','Experimental training: separate from this running model']}
             if lower in ('what can you do'  ,'what can you help me with','help me use calov'):

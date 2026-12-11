@@ -1,6 +1,6 @@
 # Calov routing experiment
 
-This directory contains a Qwen3 0.6B MLX QLoRA experiment setup and a completed offline classifier baseline. The QLoRA run has not completed: the model download stalled and a direct attempt transferred only tens of kilobytes per second, so it was stopped. It is not an update to the production Ollama/Qwen3 4B model. The candidate predicts one of 13 routing labels; it does not extract tool arguments, converse, transcribe speech or execute actions.
+This directory contains completed Qwen3 0.6B MLX QLoRA experiments and offline classifier baselines. The initially stalled model download was completed through resumable, checksum-verified range downloads. See the completed experiment below for both failed and improved runs. It is not an update to the production Ollama/Qwen3 4B model. The candidate predicts one of 13 routing labels; it does not extract tool arguments, converse, transcribe speech or execute actions.
 
 The model is `mlx-community/Qwen3-0.6B-4bit`, pinned to revision `73e3e38d981303bc594367cd910ea6eb48349da8`. The download manifest records file sizes and SHA-256 hashes (LFS files) or Git blob hashes. Downloads contain only model/tokenizer data and the model card; remote Python code is not enabled. This is a community MLX conversion of Qwen3, not a model authored by Calov. See the upstream [model card](https://huggingface.co/mlx-community/Qwen3-0.6B-4bit) and [Qwen3 license](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE).
 
@@ -47,3 +47,38 @@ The v2 classifier remains disabled: a small synthetic label-only evaluation with
 ```
 
 The model downloader now resumes incomplete transfers. `--workers 8` optionally fetches bounded ranges concurrently, requires partial-content responses and expected lengths, and still verifies the whole file against the pinned manifest before accepting it. Cached ranges are retained for retry; run only one downloader per target at a time. Downloads and training do not run automatically when Calov opens.
+
+
+## Completed Qwen QLoRA experiment
+
+The pinned 335 MB model file passed its SHA-256 verification. No remote model code was executed. Training used the local MLX runtime and synthetic data only.
+
+The first standard 100-update run scored 5/26 before and after training on the v2 test. Its falling validation loss did not establish routing improvement. A label-focused entry point, `scripts/train_label_router.py`, then masked Qwen's fixed empty thinking prefix as well as the user prompt, matching inference with thinking disabled. The prefix equality is checked before training; all 251 examples fit within 256 tokens (maximum 152). This is a local dataset-processing override, not a modification to installed packages or the downloaded model.
+
+A 300-update run reached 5/13 validation accuracy. A further 700 updates from that checkpoint reached **12/13 validation accuracy**; the final checkpoint also had the lowest recorded validation loss in that run (0.057). The candidate was then frozen. A newly authored, disjoint 26-command set was frozen with its checksum and the candidate adapter checksum before either final evaluation. No further training followed those final results.
+
+| Same final synthetic set | Correct | Accuracy |
+| --- | ---: | ---: |
+| Qwen3 0.6B base | 6/26 | 23.1% |
+| Qwen3 0.6B + selected QLoRA adapter | 22/26 | 84.6% |
+
+These are **routing labels**, not completed tasks, argument correctness, general reasoning, voice transcription or a comparison against Calov's production Qwen3 4B model. The set is small and authored within the same development process; it is not independent field validation. Remaining errors include start versus task, plan versus task, complete versus edit, and a multi-action request classified as a reminder. The candidate is **not deployed**. In particular, that last error would be unsuitable for autonomous action routing.
+
+Four layers and rank 8 yielded approximately 721,000 trainable adapter parameters (0.121% of the model). The selected lineage used 1,000 updates in total: 300 followed by 700 with optimizer state restarted. The 251-example training and 13-example validation data did not include the final evaluation prompts. Generation used temperature zero and at most 12 tokens. Reported peak MLX allocation during final inference was 0.504 GB; this is not total process or training memory.
+
+Artifacts:
+
+- [Final evaluation and frozen adapter checksums](final-eval-manifest.json)
+- [Base result](qwen-base-final.json) and [trained result](qwen-adapter-final.json)
+- [Summary](qlora-summary.json)
+- Private weights: `~/Library/Application Support/Calov/training/router-label-adapter-v4/`
+
+Reproduce the selected training lineage (overwrites those experimental checkpoint directories):
+
+```sh
+./scripts/train_label_router.sh
+HF_HUB_OFFLINE=1 .venv-tools/bin/python scripts/evaluate_router_training.py  --dataset tooling/training/final-eval.jsonl --output tooling/results/qwen-base-final.json
+HF_HUB_OFFLINE=1 .venv-tools/bin/python scripts/evaluate_router_training.py  --adapter "$HOME/Library/Application Support/Calov/training/router-label-adapter-v4"  --dataset tooling/training/final-eval.jsonl --output tooling/results/qwen-adapter-final.json
+```
+
+The final set is now a known benchmark. Future promotion needs additional unseen and real-user consented cases, action arguments, false-action checks, latency and resource measurements. Keep safety enforcement in application code; a better label score cannot grant privileges.

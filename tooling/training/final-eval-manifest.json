@@ -1,0 +1,6 @@
+{
+  "examples": 26,
+  "dataset_sha256": "495906afeb4455a8199b82e7b249328cdb58a8dcfbd253e93cdbfd562d3a2cfd",
+  "frozen_adapter_sha256": "4285c3363280567fb84c012c0ffd2d94c526e65399966cc84f6b38849be8be4a",
+  "note": "Synthetic evaluation authored after candidate training. No candidate changes after inspecting these results; small set, not production certification."
+}

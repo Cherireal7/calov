@@ -1,0 +1,103 @@
+{
+  "model": "mlx-community/Qwen3-0.6B-4bit",
+  "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+  "adapter": true,
+  "dataset": "tooling/training/data-v2/valid.jsonl",
+  "passed": 5,
+  "total": 13,
+  "peak_memory_gb": 0.516,
+  "scope": "Synthetic label classification only; not live assistant accuracy. No tool execution.",
+  "results": [
+    {
+      "request": "Keep a task for me to check the navigation.",
+      "expected": "task",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.049
+    },
+    {
+      "request": "In twenty minutes, remind me to check the navigation.",
+      "expected": "reminder",
+      "actual": "reminder",
+      "passed": true,
+      "seconds": 0.03
+    },
+    {
+      "request": "Kick off a work timer for check the navigation.",
+      "expected": "start",
+      "actual": "kick off",
+      "passed": false,
+      "seconds": 0.033
+    },
+    {
+      "request": "End time tracking now.",
+      "expected": "stop",
+      "actual": "end",
+      "passed": false,
+      "seconds": 0.029
+    },
+    {
+      "request": "Move my active focus session over to check the navigation.",
+      "expected": "switch",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.029
+    },
+    {
+      "request": "Which task is most pressing?",
+      "expected": "plan",
+      "actual": "external",
+      "passed": false,
+      "seconds": 0.03
+    },
+    {
+      "request": "Summarize the work I have recorded.",
+      "expected": "recap",
+      "actual": "reminder",
+      "passed": false,
+      "seconds": 0.031
+    },
+    {
+      "request": "Roll back the previous task edit.",
+      "expected": "undo",
+      "actual": "edit",
+      "passed": false,
+      "seconds": 0.03
+    },
+    {
+      "request": "The task called check the navigation can be marked finished.",
+      "expected": "complete",
+      "actual": "complete",
+      "passed": true,
+      "seconds": 0.03
+    },
+    {
+      "request": "Reschedule that task for next Tuesday.",
+      "expected": "edit",
+      "actual": "edit",
+      "passed": true,
+      "seconds": 0.031
+    },
+    {
+      "request": "Check my Gmail inbox.",
+      "expected": "external",
+      "actual": "external",
+      "passed": true,
+      "seconds": 0.03
+    },
+    {
+      "request": "Describe the benefits of reusable components.",
+      "expected": "chat",
+      "actual": "chat",
+      "passed": true,
+      "seconds": 0.029
+    },
+    {
+      "request": "Handle that stuff for me.",
+      "expected": "clarify",
+      "actual": "external",
+      "passed": false,
+      "seconds": 0.029
+    }
+  ]
+}
