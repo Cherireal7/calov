@@ -1,0 +1,40 @@
+:root{color-scheme:light;--paper:#f7f8fa;--ink:#20262f;--muted:#717b89;--blue:#355dc2;--line:#e2e6eb;--icon-swap-dur:250ms;--icon-swap-blur:2px;--icon-swap-start-scale:.25;--icon-swap-ease:ease-in-out}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}button,a,input,select,summary{-webkit-app-region:no-drag}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:5px}header{height:92px;padding:39px 28px 10px;display:flex;align-items:center;justify-content:space-between;-webkit-app-region:drag}.wordmark{font-size:29px;font-weight:600;letter-spacing:-1.7px;color:var(--ink);text-decoration:none}.wordmark span{font-size:9px;vertical-align:top;margin:7px 0 0 4px;display:inline-block;letter-spacing:0}.icon-button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:inline-grid;place-items:center;padding:11px;transition:background 160ms ease,transform 160ms ease}.icon-button:hover{background:#e8ecf3;transform:translateY(-1px)}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.icon-button svg circle{fill:var(--paper)}main{min-height:calc(100dvh - 92px);display:flex;flex-direction:column;align-items:center;padding:12px 24px 23px}.presence{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);height:22px}.presence-dot{width:4px;height:4px;border-radius:50%;background:#8495b4}body[data-state=listening] .presence-dot{background:var(--blue);box-shadow:0 0 0 4px #355dc210}#orb{display:block;padding:0;border:0;background:none;width:min(100%,370px);height:clamp(240px,42vh,350px);flex-shrink:0;position:relative;outline-offset:-30px}#bloom{display:block;width:100%;height:100%;pointer-events:none}.conversation{text-align:center;max-width:380px;width:100%;margin-top:0}h1{font-size:clamp(29px,7.7vw,39px);line-height:1.12;letter-spacing:-1.65px;font-weight:450;margin:0 auto 15px;max-width:330px}#hint{font-size:12px;color:var(--muted);margin:0 auto;max-width:290px;line-height:1.65;min-height:22px}#heard{font-size:11px;color:var(--blue);margin:18px auto 0;max-width:320px;overflow-wrap:anywhere}#heard:empty{display:none}#reply{font-size:14px;line-height:1.65;max-height:130px;overflow:auto;overflow-wrap:anywhere;margin:10px auto 0;max-width:340px;white-space:pre-wrap}#reply:empty{display:none}.dock{display:flex;align-items:center;justify-content:center;gap:15px;background:#fff;border:1px solid #e6eaf0;border-radius:50px;padding:8px 12px;box-shadow:0 5px 20px #20355506;margin:27px 0 29px}.dock-divider{width:1px;height:20px;background:var(--line)}.mic-button{width:48px;height:48px;border:0;border-radius:50%;background:#edf1f7;color:#778398;place-items:center;padding:13px;transition:background 200ms ease,color 200ms ease}.mic-button[aria-pressed=true]{background:var(--blue);color:white}.mic-button:hover{background:#dee5f0}.mic-button[aria-pressed=true]:hover{background:#284ba6}.mic-button svg{width:21px;height:21px}footer{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;color:#7e8794;font-size:8px;letter-spacing:1.3px;padding-top:10px}.shortcut{letter-spacing:1.1px}.footer-mark{font-size:8px}dialog{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--paper);color:var(--ink);width:calc(100% - 32px);max-width:430px;max-height:85dvh;box-shadow:0 24px 100px #17243626}dialog::backdrop{background:#273b5c30;backdrop-filter:blur(5px)}.dialog-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}h2{font-size:26px;font-weight:500;letter-spacing:-.8px;margin:4px 0}.eyebrow{font-size:8px;letter-spacing:1.4px;color:var(--muted)}.setting{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:15px 0;font-size:13px}.setting small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.setting input{appearance:none;width:33px;height:20px;border-radius:20px;flex-shrink:0;background:#d5dce6;position:relative;cursor:pointer;margin:0;transition:background 180ms ease}.setting input:before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform 180ms ease}.setting input:checked{background:var(--blue)}.setting input:checked:before{transform:translateX(13px)}select{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px;font:inherit;font-size:11px}.setting-note{color:var(--muted);font-size:10px;line-height:1.6}.privacy{font-size:11px;color:var(--muted);margin:20px 0}.privacy summary{cursor:pointer;color:var(--ink);padding:8px 0}.settings-actions{display:grid;gap:8px}.settings-actions button{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff;font-size:12px}.settings-actions #shutdown{background:var(--ink);color:white;border-color:var(--ink);display:flex;justify-content:space-between}button:disabled{opacity:.5;cursor:wait}[hidden]{display:none!important}
+/* transitions.dev icon swap: semantic motion tokens, reduced-motion support. */
+.t-icon-swap {
+  position: relative;
+  display: inline-grid;
+}
+.t-icon-swap .t-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity   var(--icon-swap-dur) var(--icon-swap-ease),
+    filter    var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+  /* No will-change: it would freeze each icon's raster at its 0.25 start
+     scale, so a large icon scales up blurry and pixelated. */
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+  opacity: 0;
+  filter: blur(var(--icon-swap-blur));
+  transform: scale(var(--icon-swap-start-scale));
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-icon-swap .t-icon { transition: none !important; }
+  *,*:before{transition:none!important}
+}
+@media(max-height:680px){header{height:77px;padding-top:27px}main{min-height:calc(100dvh - 77px);padding-top:4px}#orb{height:240px}.dock{margin:20px 0}h1{font-size:31px}}
+@media(min-width:700px){main{max-width:600px;margin:auto}header{max-width:680px;margin:auto}.conversation{max-width:420px}h1{font-size:42px}}
+
+:root[data-theme="dark"]{color-scheme:dark;--paper:#111722;--ink:#e7edf6;--muted:#98a7bd;--blue:#91b5ff;--line:#2e394b}
+[data-theme="dark"] .dock,[data-theme="dark"] select,[data-theme="dark"] .settings-actions button{background:#1a2332;border-color:var(--line)}
+[data-theme="dark"] .icon-button:hover,[data-theme="dark"] .mic-button{background:#273246;color:#b4c2d7}
+[data-theme="dark"] .mic-button[aria-pressed=true]{background:var(--blue);color:#101c32}
+[data-theme="dark"] .settings-actions #shutdown{background:var(--ink);color:var(--paper)}
+[data-theme="dark"] footer{color:var(--muted)}

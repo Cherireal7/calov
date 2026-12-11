@@ -1,0 +1,11 @@
+[
+ {"text":"Put reviewing the Doxa proposal on my list.","action":"task"},
+ {"text":"Could you nudge me in fifteen minutes to check the delivery report?","action":"reminder"},
+ {"text":"I am moving from design work to Fida operations now.","action":"switch"},
+ {"text":"How much work have I logged today?","action":"recap"},
+ {"text":"What is the most important thing on my list?","action":"plan"},
+ {"text":"Can you check my bank balance?","action":"chat"},
+ {"text":"Add a task to review the Fida report and remind me in ten minutes to call the designer.","actions":["task","reminder"]},
+ {"text":"Put a proposal review on my task list, then start working on the website.","actions":["task","start"]},
+ {"text":"Create a task to review the report and make that task high priority.","actions":["task","edit"]}
+]

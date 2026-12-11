@@ -1,0 +1,12 @@
+{
+  "name": "calov-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

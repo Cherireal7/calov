@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite3*
+*.log
+.env
+.DS_Store
+node_modules/
+.env.*
+*.pem
+*.key
+*.wav
+*.mp3
+*.m4a
+*.bin
+*.gguf
+*.safetensors
+*.db*
+credentials*.json
+client_secret*.json
+token*.json
+# Local planning and generated reports are private workspace material.
+PROJECT.md
+IMPLEMENTATION_PLAN.md
+docs/
+visuals/
+.pytest_cache/

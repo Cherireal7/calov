@@ -1,0 +1,58 @@
+const {app,BrowserWindow,globalShortcut,ipcMain,session,systemPreferences,Menu} = require('electron');
+const {spawn}=require('node:child_process');
+const path=require('node:path');
+const fs=require('node:fs');
+const ROOT=path.resolve(__dirname,'..');
+const URL='http://127.0.0.1:8765';
+let window,backend,ollama;
+let stopping=false,stopped=false;
+const {shutdownServices}=require('./shutdown');
+async function stopCalov(){
+ if(stopping)return;stopping=true;
+ const request=async(url,body,headers={})=>{const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error(String(response.status));return response;};
+ const failures=await shutdownServices({request,stopBackend:async()=>{if(backend){try{process.kill(-backend.pid,'SIGTERM');}catch{backend.kill();}}else{const auth=await(await fetch(URL+'/bootstrap',{signal:AbortSignal.timeout(2000)})).json();await request(URL+'/api/shutdown',{}, {'x-calov-token':auth.token});}},stopOwnedOllama:async()=>{if(ollama)ollama.kill();}});
+ if(failures.length){console.error('Shutdown:',failures.join('; '));stopping=false;throw Error('Could not fully stop Calov: '+failures.join('; '));}
+ stopped=true;app.quit();
+}
+app.setName('Calov');
+if(!app.requestSingleInstanceLock())app.quit();
+app.on('second-instance',()=>{if(window){window.show();window.focus();}});
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function ensureService(){
+ let running=false;
+ try { const r=await fetch(URL+'/bootstrap');running=r.ok; }catch{}
+ if(!running){
+  backend=spawn(path.join(ROOT,'.venv/bin/python'),['-m','uvicorn','calov.app:app','--host','127.0.0.1','--port','8765'],{cwd:ROOT,env:{...process.env,PATH:'/opt/homebrew/bin:/usr/bin:/bin:'+process.env.PATH},stdio:'ignore',detached:true});
+  backend.on('error',e=>console.error('Backend startup:',e.message));
+ }
+ try{await fetch('http://127.0.0.1:11434/api/tags');}catch{
+  ollama=spawn('/opt/homebrew/bin/ollama',['serve'],{stdio:'ignore'});
+  ollama.on('error',e=>console.error('Local model startup:',e.message));
+ }
+ for(let n=0;n<60;n++){try{const r=await fetch(URL+'/bootstrap');if(r.ok)return;}catch{}await delay(250);}
+ throw Error('Calov local service did not start. Run scripts/run.sh to inspect the error.');
+}
+app.whenReady().then(async()=>{
+ if(process.platform==='darwin')app.dock.setIcon(path.join(__dirname,'assets/icon.png'));
+ await ensureService();
+ session.defaultSession.setPermissionCheckHandler((wc,permission,origin)=>permission==='media'&&[URL,URL+'/'].includes(origin));
+ session.defaultSession.setPermissionRequestHandler((wc,permission,callback,details)=>callback(permission==='media'&&wc.getURL().startsWith(URL+'/voice')&&(!details.mediaTypes||details.mediaTypes.every(type=>type==='audio'))));
+ window=new BrowserWindow({width:460,height:780,minWidth:380,minHeight:520,title:'Calov',backgroundColor:'#f7f8fa',titleBarStyle:'hiddenInset',alwaysOnTop:false,webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
+ window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+ window.webContents.on('will-navigate',(event,url)=>{if(url!==URL+'/voice')event.preventDefault();});
+ ipcMain.handle('microphone-permission',async(event)=>{
+  if(event.sender!==window.webContents)throw Error('Untrusted sender');
+  return process.platform!=='darwin'||await systemPreferences.askForMediaAccess('microphone');
+ });
+ ipcMain.handle('shutdown-calov',async(event)=>{if(event.sender!==window.webContents)throw Error('Untrusted sender');await stopCalov();return true;});
+ const toggle=()=>{window.show();window.webContents.send('voice-shortcut');};
+ globalShortcut.register('CommandOrControl+Shift+Space',toggle);
+ Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Calov',submenu:[{role:'about'},{label:'Talk / interrupt',accelerator:'CommandOrControl+Shift+Space',click:toggle},{type:'separator'},{label:'Stop Calov',accelerator:'CommandOrControl+Q',click:()=>stopCalov().catch(console.error)}]},{role:'editMenu'},{role:'windowMenu'}]));
+ await window.loadURL(URL+'/voice');
+ // Diagnostics contain only permission/device state and levels, never audio or transcripts.
+ const diagnostic=setInterval(async()=>{try{const status=await window.webContents.executeJavaScript(`JSON.stringify({mic:document.getElementById('mic-status')?.textContent,device:document.getElementById('mic-device')?.textContent,level:document.getElementById('mic-level')?.value,state:document.getElementById('state')?.textContent})`);fs.writeFileSync(path.join(app.getPath('userData'),'microphone-status.json'),JSON.stringify({permission:systemPreferences.getMediaAccessStatus('microphone'),...JSON.parse(status)},null,2),{mode:0o600});}catch{}},2000);
+ window.on('closed',()=>clearInterval(diagnostic));
+}).catch(error=>{console.error(error);app.quit();});
+app.on('window-all-closed',()=>{if(!stopping)stopCalov().catch(console.error);});
+app.on('before-quit',event=>{if(!stopped&&window){event.preventDefault();if(!stopping)stopCalov().catch(console.error);}});
+app.on('will-quit',()=>{globalShortcut.unregisterAll();if(backend)backend.kill();if(ollama)ollama.kill();});
