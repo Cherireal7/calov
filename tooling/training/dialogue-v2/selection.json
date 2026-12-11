@@ -1,0 +1,37 @@
+{
+  "method": "Lowest validation loss among saved checkpoints; final test responses are not used for selection.",
+  "selected_step": 120,
+  "validation_loss": 1.091,
+  "validation_history": [
+    {
+      "step": 1,
+      "validation_loss": 4.299
+    },
+    {
+      "step": 20,
+      "validation_loss": 1.424
+    },
+    {
+      "step": 40,
+      "validation_loss": 1.368
+    },
+    {
+      "step": 60,
+      "validation_loss": 1.171
+    },
+    {
+      "step": 80,
+      "validation_loss": 1.125
+    },
+    {
+      "step": 100,
+      "validation_loss": 1.094
+    },
+    {
+      "step": 120,
+      "validation_loss": 1.091
+    }
+  ],
+  "adapter_sha256": "da342ec08938f1496e8d08de2888ebb13f5cea7d6ea5a1bf3b03fb63cf644da5",
+  "deployed": false
+}

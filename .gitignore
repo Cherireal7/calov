@@ -28,3 +28,7 @@ visuals/
 .venv-tools/
 tooling/results/
 .promptfoo/
+
+# Local service authentication files, including custom data directories.
+owner-token
+local-token

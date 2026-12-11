@@ -2,6 +2,14 @@
 import json
 
 def status(store,model):
+    latest=store.path.parent/'training'/'latest-dialogue.json'
+    try:
+        if latest.stat().st_size>10000:raise ValueError('Oversized report')
+        recent=json.loads(latest.read_text())
+        updates=recent['updates'];examples=recent['examples']
+        if type(updates) is not int or type(examples) is not int or not 1<=updates<=100000 or not 1<=examples<=100000 or recent.get('deployed') is not False:raise ValueError('Invalid report')
+        return {'action':'learning_status','reply':f'The latest dialogue experiment completed {updates} updates on {examples} synthetic examples. It did not pass the quality review, so I am not using its adapter. My configured model is {model}. Your saved personal facts are separate from model training.','source':'Local dialogue experiment review','entries':['Experimental adapter: not deployed','Runtime model: '+model,'Personal files and real conversations were excluded from training.']}
+    except (OSError,ValueError,KeyError,TypeError):pass
     path=store.path.parent/'training'/'summary.json'
     try:
         if path.stat().st_size>10_000:raise ValueError('Oversized summary')

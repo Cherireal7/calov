@@ -8,7 +8,7 @@ Calov is a personal AI assistant interface for macOS, built with Electron. It br
 | --- | --- |
 | Desktop interface | Electron; botanical audio visualization; light/dark/system themes |
 | Voice input | Microphone → local whisper.cpp transcription; English by default, optional multilingual model |
-| Activation | “Hey Calov” via local transcription, mic/talk controls, or ⌘⇧Space |
+| Activation | “Calov” or “Hey Calov” via local transcription, mic/talk controls, or ⌘⇧Space |
 | Language model | Qwen3 4B served locally by Ollama |
 | Voice output | Optional local VoiceStudio KittenTTS male voice; macOS speech fallback |
 | Visual output | Transcript, response text and audio-reactive botanical form |
@@ -179,7 +179,7 @@ Personal facts remain in the local Calov database, outside the repository. The c
 
 No user-specific seeded profile, private document excerpt, or credentials are included in this public repository. Reading a document does not automatically save its content as a fact, conversation record or training example. Remembered facts do not override application permissions.
 
-File commands now support “What's in my Downloads?”, “Find files named proposal in Documents”, and “Read the first one” after a search. Folder-scoped searches use the same path protections and scan bounds. Say “Disable file access” to revoke reading and clear current file references; “Enable file access” restores the bounded read-only tool. OS permissions still apply. File content is not sent to cloud models by these tools.
+File commands now support “What's in my Downloads?”, “Find files named proposal in Documents”, and “Read the first one” after a search. Folder-scoped searches use the same path protections and scan bounds. Say “Disable file access” to revoke reading and clear current file references; “Enable file access” requests desktop owner approval to restore the bounded read-only tool. OS permissions still apply. File content is not sent to cloud models by these tools.
 
 “What access do you have?” or “What are your safety rules?” reads the implemented policy. File tools have no write/delete/execute operations; external integrations remain read-only. Model-inferred task mutations are blocked for interrogative or explicitly negated requests, asking for clarification instead. This is an additional conservative heuristic, not a complete intent or prompt-injection defense. The core boundaries remain the restricted executors and file readers. Stored text cannot register new tools or authorize arbitrary shell commands.
 
@@ -221,4 +221,38 @@ A separate Qwen3 4B QLoRA candidate completed 160 local updates on synthetic dia
 
 Testing did produce two application fixes: the observed “Hey Calum” transcription can activate the existing “Hey Calov” flow, and natural phrases such as “List my outstanding tasks” or “Show my open tasks” use local task reading without needing model inference. Ordinary name mentions do not activate the wake filter. This remains experimental transcription-based activation, not speaker authentication.
 
-The suite covers 97 Python regressions, 8 desktop checks, synthetic browser voice flows, live local-model dialogue, real transcription, and VoiceStudio WAV output. Synthetic speech tests do not certify performance with every accent, microphone or noisy environment. Training examples, validation cases and the frozen final set are separate; private user data and model weights are not published.
+The suite includes Python regressions, desktop checks, synthetic browser voice flows, live local-model dialogue, real transcription, and VoiceStudio WAV output. Synthetic speech tests do not certify performance with every accent, microphone or noisy environment. Training examples, validation cases and the frozen final set are separate; private user data and model weights are not published.
+
+
+## Wake, recover and approve
+
+With Calov open, the Mac awake, wake activation enabled and the microphone on, say **“Calov”** or **“Hey Calov”**, pause for “I’m listening”, then ask your question. You can also include the request after the name. The mic icon shows capture on/off; it is not a speaker-identity check. Audio stays local. Calov cannot hear while the Mac is asleep or the microphone is muted.
+
+- **“Stop listening”** releases microphone capture. Use the mic icon or ⌘⇧Space to resume.
+- **“Run diagnostics”** checks the local service, model installation, speech engine and Mac output volume. Preferences adds microphone status. These checks do not prove recognition accuracy or that a physical speaker works.
+- **“Stop Calov”** stops the desktop assistant and owned services and unloads the configured model. Shared Ollama may remain idle.
+- **“Where did we leave off?”** resumes bounded context: up to four saved conversation turns from the past 24 hours. Pending actions, approvals and file excerpts are not restored. “New topic” or “Cancel” clears active context across restarts; saved tasks and explicit personal memories remain.
+
+Critical supported changes—deleting saved conversation history, forgetting a saved fact, or enabling file access—require **Review on this Mac** and a native confirmation. Touch ID is requested when available; otherwise the local desktop confirmation is the approval boundary, not biometric verification. Approvals expire after two minutes and cannot be reused. A spoken “yes” cannot authorize them. Say **“Do not proceed”** or click Cancel to dismiss one. A synthetic speech test misheard the isolated word “Cancel” as “Pencil”; longer cancellation wording is more reliable in that test, not guaranteed for every speaker.
+
+Speech failures preserve the written answer. Recovery offers Reconnect, Read answer aloud and Check last result. Request IDs prevent completed commands from being replayed when their result is checked. Interrupted requests with uncertain completion are never automatically retried: inspect the task list before repeating one. Clearing saved history also erases cached response bodies while retaining request tombstones to prevent replay.
+
+Startup failures offer Retry/Quit; renderer crashes offer Reload/Stop. After sleep, Calov attempts to resume an already-enabled audio engine and reports a disconnected microphone. It never automatically enables a deliberately muted microphone. ⌘⇧Space remains the reliable interruption fallback; full-duplex speech is experimental.
+
+## Second dialogue training review
+
+A second 4B QLoRA experiment completed **120 updates on 104 synthetic examples**. It still generated invalid action arguments and lost some intended actions, so it is **not deployed**. See the [frozen dataset, outputs and review](tooling/training/dialogue-v2/README.md). The application’s deterministic actions, permission checks and recovery paths were improved independently of model training. The runtime model is selected in `runtime.json`, with `CALOV_MODEL` as an override.
+
+Reproducible checks:
+
+```sh
+.venv/bin/python -m pytest -q
+node --test desktop/*.test.js
+# With the local service running and Chrome installed:
+.venv/bin/python scripts/check_recovery.py
+.venv/bin/python scripts/check_wake_phrase.py
+# Uses actual local speech engines, synthetic speech and a disposable database:
+.venv/bin/python -m scripts.evaluate_voice_pipeline --cancel-phrase 'Do not proceed.'
+```
+
+These checks do not replace a real microphone/room/accent trial or certify zero failures. Gmail, Calendar, Telegram and Fida still require their own supported integration setup; email sending, publishing and payments remain unavailable. Desktop approval cannot unlock an unimplemented action.

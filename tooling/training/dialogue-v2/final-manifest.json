@@ -1,0 +1,5 @@
+{
+  "cases": 12,
+  "sha256": "377c2bdabc4b4fed4d3e97c0139e6e091ecff5aa5840a5a4d8437f453024e5be",
+  "note": "New synthetic scenarios frozen before model selection. Not included in training or validation. JSON checks alone are not semantic accuracy."
+}

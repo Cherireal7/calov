@@ -40,14 +40,20 @@ class Conversation:
         self.pending_choice = None
         from .planning import Planner
         self.planner=Planner(self)
+        from .approvals import Approvals
+        self.approvals=Approvals(self)
+        self.history=self.store.recent_context()
+        if self.history:self.last_turn=time.monotonic()
 
     def reset(self):
         with self.lock:
+            self.store.clear_context()
             self.history, self.last_task, self.last_turn = [], None, 0
             self.last_source = None
             self.tool_context = None
             self.files.results = []
             if hasattr(self,'planner'):self.planner.pending=None
+            if hasattr(self,'approvals'):self.approvals.pending=None
             self.pending_reminder = None
             self.last_reminder = None
             self.undo_record = None
@@ -326,10 +332,8 @@ Last referenced task: {self.last_task}
                 self.pending_choice = None
             self.last_turn = time.monotonic()
             if text.lower().rstrip('.!?') in ('cancel', 'never mind', 'nevermind', 'forget that'):
-                self.history, self.last_task = [], None
-                self.pending_reminder = None
-                self.pending_choice = None
-                return {'reply': 'Okay. I have cleared our conversation. Existing tasks are unchanged.', 'action': 'chat'}
+                self.reset()
+                return {'reply': 'Okay. I have cleared our conversation. Existing tasks are unchanged.', 'action': 'context_cleared'}
             if text.lower().rstrip('.!?') in ('list my reminders','what are my reminders','show my reminders'):
                 reminders=sorted([r for r in self.store.snapshot()['reminders'] if r['status']!='dismissed'],key=lambda r:r['due'])
                 if not reminders:return {'reply':'You have no active reminders.','action':'chat'}
@@ -372,6 +376,8 @@ Last referenced task: {self.last_task}
             normalized=re.sub(r'^(hey\s+)?calov\b[,!\s]*','',text.strip(),flags=re.I)
             from .phrasing import normalize
             normalized=normalize(normalized)
+            approval=self.approvals.handle(normalized)
+            if approval:return approval
             confirmation=normalized.casefold().strip().rstrip('.!?')
             if self.planner.pending and confirmation not in ('do it','confirm the plan','run the plan','yes','yeah','yep','yes please','okay','ok','sure','go ahead','cancel','never mind','nevermind'):
                 self.planner.pending=None
@@ -396,9 +402,18 @@ Last referenced task: {self.last_task}
             from .phrasing import normalize
             clean=normalize(clean)
             lower=clean.casefold().rstrip('.!?')
+            if lower in ('run diagnostics','diagnose yourself','check your status','help me troubleshoot'):
+                return {'action':'diagnostics_requested','reply':'I will check the local service, model and speech engine.'}
+            if lower in ('stop listening','mute your microphone','mute the microphone','mute microphone'):
+                return {'action':'microphone_mute','reply':'I will turn off microphone capture. Use the mic icon or the shortcut when you want to talk again.'}
+            if lower in ('stop calov','shut down calov','stop the assistant'):
+                return {'action':'shutdown_requested','reply':'Stopping Calov and its owned services. Your tasks remain saved.'}
             if lower in ('goodbye','bye','go to sleep','that is all',"that's all",'end our conversation'):
                 self.reset()
                 return {'action':'conversation_end','reply':'Talk to you later.'}
+            if lower in ('what were we talking about','where did we leave off','continue our last conversation'):
+                last=next((m['content'] for m in reversed(self.history) if m['role']=='assistant'),None)
+                return {'action':'chat','reply':('Last time: '+last) if last else 'I have no recent conversation to resume. What would you like to work on?'}
             if lower in ('new topic','start a new conversation','change the subject'):
                 self.reset()
                 return {'action':'chat','reply':'What would you like to talk about?'}
@@ -417,7 +432,7 @@ Last referenced task: {self.last_task}
             from .dialogue import repeat_requested, followup
             if lower in ('yes','yeah','yep','yes please','okay','ok','sure','go ahead') and self.planner.pending:
                 result=self.planner.confirm()
-                self.store.save_turn(original,result['reply'])
+                if result.get('action')!='context_cleared':self.store.save_turn(original,result['reply'])
                 return result
             if repeat_requested(clean):
                 if self.tool_context:return {'action':'chat','reply':self.tool_context['data']['reply']}
@@ -434,7 +449,7 @@ Last referenced task: {self.last_task}
                         self.history=old_history
                     return result
                 result=self._turn(clean)
-                self.store.save_turn(original,result['reply'])
+                if result.get('action')!='context_cleared':self.store.save_turn(original,result['reply'])
                 return result
             if lower in ('how is training going','what did training improve','show my training results'):
                 from .learning import status
@@ -477,9 +492,6 @@ Last referenced task: {self.last_task}
                 fields=self.store.preferences().model_dump();fields['barge_in']=lower.startswith('enable')
                 self.store.save_preferences(Preferences(**fields))
                 return {'reply':'Experimental spoken interruption '+('enabled. Headphones help reduce echo. After interrupting, repeat your request.' if fields['barge_in'] else 'disabled.'),'action':'preference_changed'}
-            if lower=='forget my conversation history':
-                self.store.forget_conversations();self.reset();self.planner.pending=None
-                return {'reply':'Saved conversation history deleted. Tasks and reminders are unchanged.','action':'memory_deleted'}
             recall=re.match(r'(?:what did we discuss about|recall our conversation about|what did i say about) (.+)',clean,re.I)
             if recall:
                 matches=self.store.recall(recall[1])
@@ -518,5 +530,5 @@ Last referenced task: {self.last_task}
                 result={'reply':'Nothing from that plan was changed. '+str(error)[:180]+'. Please clarify your request.','action':'clarify'}
             except (OSError,TimeoutError):
                 result={'reply':'The local model is unavailable. Please try again.','action':'error'}
-            self.store.save_turn(original,result['reply'])
+            if result.get('action')!='context_cleared':self.store.save_turn(original,result['reply'])
             return result

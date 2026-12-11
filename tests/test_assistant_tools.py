@@ -12,7 +12,8 @@ def test_memory_correction_survives_restart(tmp_path):
     c=Conversation(Store(db),'unused')
     assert 'Zed' in c.turn('What do you remember about me')['reply']
     assert 'VS Code' not in c.turn('What do you remember about me')['reply']
-    c.turn('Forget memory about my preferred editor')
+    approval=c.turn('Forget memory about my preferred editor')
+    if approval.get('approval'): c.approvals.confirm(approval['approval']['id'])
     assert c.store.facts()==[]
 
 def test_file_reference_cleared_and_access_checked(tmp_path):

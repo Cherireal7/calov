@@ -1,0 +1,22 @@
+{
+  "decision": "Not deployed. Keep training adapters separate from runtime.",
+  "updates": 120,
+  "selected_step": 120,
+  "training_examples": 104,
+  "validation_examples": 14,
+  "final_scenarios": 12,
+  "validation_initial": 4.299,
+  "validation_selected": 1.091,
+  "findings": [
+    "Plain-history prompts reduced format failures but did not establish better task execution.",
+    "A five-minute reminder was emitted with minutes as the string 00:05, not an integer.",
+    "The timer response omitted its title; the task request was answered as chat.",
+    "Some follow-up advice remained generic or missed the requested context."
+  ],
+  "evaluation_limits": [
+    "Smoke checks count formatting/action labels and do not validate every argument. They are not task success rates.",
+    "Free MLX generation is not production Ollama constrained decoding.",
+    "Current owner-approval guidance was supplied in the final inference prompts after the training dataset was frozen; it is an application policy, not learned authorization."
+  ],
+  "private_data_used": false
+}

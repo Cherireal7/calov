@@ -6,7 +6,8 @@ from calov.files import FileReader
 
 def setup(tmp_path):
  c=Conversation(Store(tmp_path/'db'),'unused');c.files=FileReader(tmp_path)
- c.turn('enable file access')
+ approval=c.turn('enable file access')
+ if approval.get('approval'): c.approvals.confirm(approval['approval']['id'])
  (tmp_path/'note.md').write_text('PRIVATE_FIXTURE. Use short labels for checkout fields.')
  c.turn('find note.md');c.turn('read result one')
  return c
@@ -25,7 +26,8 @@ def test_tool_followup_is_grounded_but_not_persisted(tmp_path):
 
 def test_tool_context_expires_and_clears_on_unrelated_turn(tmp_path):
  c=setup(tmp_path)
- c.turn('enable file access')
+ approval=c.turn('enable file access')
+ if approval.get('approval'): c.approvals.confirm(approval['approval']['id'])
  assert c.tool_context is None
  c.turn('read result one');c.tool_context['created']=time.monotonic()-301
  result=c.turn('repeat that')

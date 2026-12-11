@@ -32,3 +32,40 @@ def test_preferences_api_and_invalid_schedule():
     response=client.post('/api/preferences',headers=headers,json={**defaults,'quiet_enabled':True,'quiet_start':'22:00','quiet_end':'07:00'})
     assert response.status_code==200 and response.json()['quiet_enabled']
     assert client.post('/api/preferences',headers=headers,json={'timezone':'Not/AZone'}).status_code==422
+
+def test_request_ids_prevent_duplicate_actions():
+ import uuid
+ from calov.app import store
+ ident=uuid.uuid4().hex
+ body={'text':'add a task to inspect the duplicate guard','request_id':ident}
+ a=client.post('/api/conversation',headers=headers,json=body)
+ b=client.post('/api/conversation',headers=headers,json=body)
+ assert a.status_code==200 and a.json()==b.json()
+ assert sum(t['title']=='inspect the duplicate guard' for t in store.snapshot()['tasks'])==1
+ assert client.get('/api/requests/'+ident,headers=headers).json()['status']=='complete'
+ assert client.post('/api/conversation',headers=headers,json={**body,'text':'add a task to do something else'}).status_code==400
+
+def test_pending_request_never_reexecutes():
+ import uuid
+ from calov.app import store
+ ident=uuid.uuid4().hex;store.begin_request(ident,'add a task to never duplicate')
+ assert client.post('/api/conversation',headers=headers,json={'text':'add a task to never duplicate','request_id':ident}).status_code==409
+ assert not any(t['title']=='never duplicate' for t in store.snapshot()['tasks'])
+
+def test_renderer_token_cannot_approve_critical_request():
+ from calov.app import OWNER_TOKEN,store
+ store.set_fact('approval test','value')
+ preview=client.post('/api/conversation',headers=headers,json={'text':'forget memory about approval test'}).json()
+ ident=preview['approval']['id']
+ assert client.post('/api/approval',headers=headers,json={'id':ident}).status_code==403
+ assert client.post('/api/approval',headers={**headers,'x-calov-owner-token':OWNER_TOKEN},json={'id':ident}).status_code==200
+ assert client.post('/api/approval',headers={**headers,'x-calov-owner-token':OWNER_TOKEN},json={'id':ident}).status_code==400
+ assert 'owner' not in str(client.get('/bootstrap').json()).casefold()
+
+def test_diagnostics_reports_offline_model_and_muted_output():
+ from unittest.mock import patch
+ with patch('calov.app.urlopen',side_effect=OSError('offline')),patch('calov.mac_controls.handle',return_value={'action':'mac_control','reply':'Speaker settings: output volume:0, output muted:true'}):
+  data=client.get('/api/diagnostics',headers=headers).json()
+ assert next(c for c in data['checks'] if c['name']=='Local AI')['ok'] is False
+ assert next(c for c in data['checks'] if c['name']=='Mac speakers')['ok'] is False
+ assert next(c for c in data['checks'] if c['name']=='Local service')['ok'] is True

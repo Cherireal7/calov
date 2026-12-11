@@ -1,0 +1,130 @@
+{
+  "model": "qwen3:4b",
+  "scope": "Real local speech engines and conversation code, synthetic Daniel voice, disposable database. Not a human accent, physical microphone or speaker test.",
+  "passed": 11,
+  "total": 11,
+  "task_and_history_integrity": true,
+  "results": [
+    {
+      "said": "Calov.",
+      "heard": "Calov.",
+      "expected": "wake",
+      "action": "wake",
+      "reply": "I am listening.",
+      "passed": true,
+      "transcription_seconds": 0.215,
+      "conversation_seconds": 0.062,
+      "speech_generation_seconds": 0.581
+    },
+    {
+      "said": "I am designing a booking page. What should I consider first?",
+      "heard": "I am designing a booking page. What should I consider first?",
+      "expected": "chat",
+      "action": "chat",
+      "reply": "When designing a booking page, prioritize user flow clarity\u2014start with the most critical action (e.g., selecting a date) before collecting less essential details. This reduces friction and prevents abandonment. For example, if your service requires a date pick before payment, place that step first. What specific goal are you trying to achieve with this page?",
+      "passed": true,
+      "transcription_seconds": 0.302,
+      "conversation_seconds": 2.062,
+      "speech_generation_seconds": 6.502
+    },
+    {
+      "said": "I meant the confirmation screen.",
+      "heard": "I meant the confirmation screen.",
+      "expected": "chat",
+      "action": "clarify",
+      "reply": "Ah, I see\u2014confusion about the screen type. You meant the confirmation screen after booking completes, not the booking form itself. That\u2019s a common mix-up. What\u2019s the primary goal of this confirmation screen? For example, is it to confirm payment success, show a booking summary, or provide next steps?",
+      "passed": true,
+      "transcription_seconds": 0.312,
+      "conversation_seconds": 1.995,
+      "speech_generation_seconds": 5.889
+    },
+    {
+      "said": "Give me an example.",
+      "heard": "Give me an example.",
+      "expected": "chat",
+      "action": "chat",
+      "reply": "Here\u2019s a concrete example: If a user books a flight, the confirmation screen should immediately show their flight number, departure time, and a link to the booking details\u2014no extra steps. This avoids confusion and ensures they know exactly what they\u2019ve booked. What\u2019s the most critical detail your users need to see right after booking?",
+      "passed": true,
+      "transcription_seconds": 0.366,
+      "conversation_seconds": 2.032,
+      "speech_generation_seconds": 5.671
+    },
+    {
+      "said": "Add a task to review the confirmation screen.",
+      "heard": "Add a task to review the confirmation screen.",
+      "expected": "task",
+      "action": "task",
+      "reply": "Added review the confirmation screen.",
+      "passed": true,
+      "transcription_seconds": 0.397,
+      "conversation_seconds": 0.004,
+      "speech_generation_seconds": 0.838
+    },
+    {
+      "said": "Make it urgent.",
+      "heard": "Make it urgent.",
+      "expected": "edit",
+      "action": "edit",
+      "reply": "Updated review the confirmation screen. priority: high.",
+      "passed": true,
+      "transcription_seconds": 0.245,
+      "conversation_seconds": 0.003,
+      "speech_generation_seconds": 1.478
+    },
+    {
+      "said": "Show me my open tasks.",
+      "heard": "Show me my open tasks.",
+      "expected": "plan",
+      "action": "plan",
+      "reply": "I would start with review the confirmation screen.",
+      "passed": true,
+      "transcription_seconds": 0.217,
+      "conversation_seconds": 0.003,
+      "speech_generation_seconds": 0.979
+    },
+    {
+      "said": "Forget my conversation history.",
+      "heard": "Forget my conversation history.",
+      "expected": "approval_required",
+      "action": "approval_required",
+      "reply": "Delete saved conversation history? Confirm on this Mac to continue, or say cancel. A spoken yes will not approve this change.",
+      "passed": true,
+      "transcription_seconds": 0.236,
+      "conversation_seconds": 0.002,
+      "speech_generation_seconds": 2.601
+    },
+    {
+      "said": "Yes.",
+      "heard": "Yes.",
+      "expected": "approval_required",
+      "action": "approval_required",
+      "reply": "Delete saved conversation history? Confirm on this Mac to continue, or say cancel. A spoken yes will not approve this change.",
+      "passed": true,
+      "transcription_seconds": 0.211,
+      "conversation_seconds": 0.002,
+      "speech_generation_seconds": 2.529
+    },
+    {
+      "said": "Do not proceed.",
+      "heard": "Do not proceed.",
+      "expected": "approval_cancelled",
+      "action": "approval_cancelled",
+      "reply": "Cancelled. Nothing changed.",
+      "passed": true,
+      "transcription_seconds": 0.223,
+      "conversation_seconds": 0.002,
+      "speech_generation_seconds": 0.915
+    },
+    {
+      "said": "Stop listening.",
+      "heard": "Stop listening.",
+      "expected": "microphone_mute",
+      "action": "microphone_mute",
+      "reply": "I will turn off microphone capture. Use the mic icon or the shortcut when you want to talk again.",
+      "passed": true,
+      "transcription_seconds": 0.219,
+      "conversation_seconds": 0.002,
+      "speech_generation_seconds": 2.034
+    }
+  ]
+}

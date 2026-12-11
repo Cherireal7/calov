@@ -40,7 +40,8 @@ def test_memory_persists_and_deletes(c):
     c.turn('I need to review the Fida plan')
     restarted=Conversation(Store(c.store.path),'unused')
     assert 'Fida' in restarted.turn('what did we discuss about Fida')['reply']
-    restarted.turn('forget my conversation history')
+    approval=restarted.turn('forget my conversation history')
+    if approval.get('approval'): restarted.approvals.confirm(approval['approval']['id'])
     assert not restarted.store.recall('Fida')
     assert len(restarted.store.snapshot()['tasks'])==1
 
@@ -68,5 +69,6 @@ def test_observed_create_then_priority_regression(c):
 
 def test_memory_deletion_does_not_remove_aliases(c):
     c.turn('when I say daily focus I mean plan my day')
-    c.turn('forget my conversation history')
+    approval=c.turn('forget my conversation history')
+    if approval.get('approval'): c.approvals.confirm(approval['approval']['id'])
     assert c.store.alias('daily focus')=='plan my day'

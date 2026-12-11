@@ -70,3 +70,33 @@ def test_task_query_normalization_is_not_applied_inside_content():
  from calov.phrasing import normalize
  for text in ['Do not list my tasks','Add a task to list my outstanding tasks','Show my completed tasks']:
   assert normalize(text)==text
+
+def test_extended_acknowledgements_and_corrections_are_not_task_actions(tmp_path):
+ c=setup(tmp_path)
+ for text in ['Yes, a phone call','No, we use a magic link','Actually the launch moved to July','Sorry, I meant the mobile layout','Make it shorter']:
+  with patch.object(c,'infer',return_value=Intent(action='task',title='Should not be created')):
+   assert c.turn(text)['action']=='clarify'
+ assert not c.store.snapshot()['tasks']
+
+def test_natural_focus_and_remaining_tasks_are_offline(tmp_path):
+ c=setup(tmp_path)
+ with patch.object(c,'infer',side_effect=AssertionError('No inference required')):
+  assert c.turn('Begin a work session for fixing the navigation')['action']=='start'
+  assert c.store.snapshot()['sessions'][0]['label']=='fixing the navigation'
+  assert c.turn('Stop my work timer')['action']=='stop'
+  assert c.turn('Show me what tasks remain')['action']=='plan'
+
+def test_questions_cannot_become_unrequested_writes(tmp_path):
+ c=setup(tmp_path)
+ for text in ['Is the design too busy?','Should I change the heading?','Do you think the layout works?','Can I improve this?']:
+  with patch.object(c,'infer',return_value=Intent(action='task',title='Unrequested task')):
+   assert c.turn(text)['action']=='clarify'
+ assert not c.store.snapshot()['tasks']
+
+def test_voice_recovery_and_stop_commands_do_not_need_a_model(tmp_path):
+ c=setup(tmp_path)
+ with patch.object(c,'infer',side_effect=AssertionError('These controls must work offline')):
+  assert c.turn('run diagnostics')['action']=='diagnostics_requested'
+  assert c.turn('stop listening')['action']=='microphone_mute'
+  # Returns a desktop request; this test never shuts down the host.
+  assert c.turn('stop Calov')['action']=='shutdown_requested'

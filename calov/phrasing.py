@@ -6,6 +6,9 @@ def normalize(text):
     # Only polite lead-ins, never negation or a correction embedded in a sentence.
     text=re.sub(r'^(?:(?:could|can|would) you (?:please )?|please )','',text,flags=re.I)
     replacements=[
+        (r'^(?:show me what tasks remain|what is left on my list|what\'s left on my list)([.!?]?)$',r'show my tasks\1'),
+        (r'^(?:start a (?:focus )?timer for|begin a work session for|start a work session for) (.+)$',r'start working on \1'),
+        (r'^stop (?:my |the )?(?:current )?work timer([.!?]?)$',r'stop session\1'),
         (r'^(?:list|show(?: me)?) my (?:open |outstanding |pending )?tasks([.!?]?)$',r'show my tasks\1'),
         (r'^nudge me\b','remind me'),
         (r'^ping me\b','remind me'),

@@ -41,3 +41,6 @@
 
 .result-panel{width:min(100%,520px);margin:12px auto 24px;text-align:left;padding:16px 20px;border:1px solid currentColor;border-radius:18px;font-size:13px;opacity:.85;box-sizing:border-box;overflow-wrap:anywhere}
 .result-panel[hidden]{display:none}.result-panel summary{cursor:pointer;font-weight:600}.result-panel p{font-size:12px;opacity:.7}.result-panel ol{max-height:200px;overflow:auto;padding-left:22px;line-height:1.65}.result-panel li{padding:4px 0;white-space:pre-wrap}.result-panel small{opacity:.7}
+
+.support-panel{width:100%;max-width:390px;border-top:1px solid var(--line);padding:12px 0;color:var(--ink);font-size:12px;line-height:1.5}.support-panel p{margin:0 0 8px}.support-panel button,#run-diagnostics{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);margin:3px;font:inherit}button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}#diagnostic-results{padding-left:18px;line-height:1.6}#reply{overflow-wrap:anywhere}main{min-width:0}
+@media(max-height:850px){body:has(.support-panel:not([hidden])) #orb{height:180px;max-width:240px}body:has(.support-panel:not([hidden])) .dock{margin:12px 0}}

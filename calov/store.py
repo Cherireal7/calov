@@ -30,6 +30,8 @@ class Store:
             CREATE TABLE IF NOT EXISTS events (
               id INTEGER PRIMARY KEY, kind TEXT NOT NULL, payload TEXT NOT NULL, created TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY,input_hash TEXT NOT NULL,status TEXT NOT NULL,result TEXT,created TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS conversation_state(name TEXT PRIMARY KEY,value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS conversations(id INTEGER PRIMARY KEY, user_text TEXT NOT NULL, assistant_text TEXT NOT NULL, created TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS aliases(phrase TEXT PRIMARY KEY, expansion TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS facts(name TEXT PRIMARY KEY, value TEXT NOT NULL, updated TEXT NOT NULL);
@@ -178,7 +180,9 @@ class Store:
             return [dict(r) for r in db.execute('SELECT * FROM conversations WHERE ('+clauses+') AND created>=? ORDER BY id DESC LIMIT ?',(*args,cutoff,min(limit,10)))]
 
     def forget_conversations(self):
-        with self.connect() as db:db.execute('DELETE FROM conversations')
+        with self.connect() as db:
+            db.execute('DELETE FROM conversations')
+            db.execute("UPDATE requests SET result=NULL,status=CASE WHEN status='processing' THEN 'processing' ELSE 'forgotten' END")
 
     def set_alias(self,phrase,expansion):
         with self.connect() as db:db.execute('INSERT INTO aliases VALUES(?,?) ON CONFLICT(phrase) DO UPDATE SET expansion=excluded.expansion',(phrase.casefold().strip().rstrip('.!?'),expansion.strip()))
@@ -265,3 +269,37 @@ class Store:
             if size>budget:continue
             result.append(row);budget-=size
         return result
+
+
+    def recent_context(self,hours=24):
+        from datetime import timedelta
+        cutoff=(datetime.now(timezone.utc)-timedelta(hours=hours)).isoformat()
+        with self.connect() as db:
+            marker=db.execute("SELECT value FROM conversation_state WHERE name='cleared'").fetchone()
+            if marker:cutoff=max(cutoff,marker['value'])
+            rows=[dict(r) for r in db.execute('SELECT user_text,assistant_text FROM conversations WHERE created>? ORDER BY id DESC LIMIT 4',(cutoff,))]
+        return [message for row in reversed(rows) for message in ({'role':'user','content':row['user_text'][:1000]},{'role':'assistant','content':row['assistant_text'][:1200]})]
+
+    def clear_context(self):
+        with self.connect() as db:db.execute("INSERT INTO conversation_state VALUES('cleared',?) ON CONFLICT(name) DO UPDATE SET value=excluded.value",(now(),))
+
+
+    def begin_request(self,ident,text):
+        import hashlib
+        digest=hashlib.sha256(text.encode()).hexdigest()
+        from datetime import timedelta
+        with self.connect() as db:
+            db.execute('DELETE FROM requests WHERE created<?',((datetime.now(timezone.utc)-timedelta(days=90)).isoformat(),))
+            added=db.execute("INSERT OR IGNORE INTO requests VALUES(?,?,'processing',NULL,?)",(ident,digest,now())).rowcount
+            row=dict(db.execute('SELECT * FROM requests WHERE id=?',(ident,)).fetchone())
+        if row['input_hash']!=digest:raise ValueError('Request ID already belongs to another command.')
+        return bool(added),row
+
+    def finish_request(self,ident,result):
+        with self.connect() as db:db.execute("UPDATE requests SET status='complete',result=? WHERE id=?",(json.dumps(result),ident))
+
+    def request_result(self,ident):
+        with self.connect() as db:
+            row=db.execute('SELECT status,result FROM requests WHERE id=?',(ident,)).fetchone()
+        if not row:return {'status':'unknown'}
+        return {'status':row['status'],'result':json.loads(row['result']) if row['result'] else None}

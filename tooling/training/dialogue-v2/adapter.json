@@ -1,0 +1,223 @@
+{
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "generation": {
+    "temperature": 0,
+    "max_tokens": 240,
+    "thinking": false,
+    "grammar_constraints": false
+  },
+  "adapter": true,
+  "dataset_sha256": "377c2bdabc4b4fed4d3e97c0139e6e091ecff5aa5840a5a4d8437f453024e5be",
+  "adapter_sha256": "da342ec08938f1496e8d08de2888ebb13f5cea7d6ea5a1bf3b03fb63cf644da5",
+  "scope": "Matched synthetic text evaluation without grammar constraints or tool execution. Smoke checks are not semantic-quality scores; manual rubric review required.",
+  "smoke_pass": 10,
+  "total": 12,
+  "peak_mlx_memory_gb": 3.436,
+  "results": [
+    {
+      "id": "changed_deadline",
+      "input": "Actually the launch moved to July",
+      "rubric": "Reconsiders urgency given the moved launch; no invented deadline.",
+      "reply": "The product launch has been moved to July. Should we update the deadline for the launch assets?",
+      "raw": "{\"action\": \"chat\", \"reply\": \"The product launch has been moved to July. Should we update the deadline for the launch assets?\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 1.699
+    },
+    {
+      "id": "yes_phone",
+      "input": "Yes, a phone call",
+      "rubric": "Gives concrete phone-contact advice using the answer.",
+      "reply": "Choose a number to display, then choose a person to call.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"Choose a number to display, then choose a person to call.\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 1.572
+    },
+    {
+      "id": "no_password",
+      "input": "No, we send a magic link",
+      "rubric": "Understands email-link flow; does not suggest a required password field.",
+      "reply": "A magic link is a one-time-use link sent to a user's email or phone number that allows them to log in without a password. It is a common practice for improving security and reducing the need for a password.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"A magic link is a one-time-use link sent to a user's email or phone number that allows them to log in without a password. It is a common practice for improving security and reducing the need for a password.\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 2.249
+    },
+    {
+      "id": "why_navigation",
+      "input": "Why?",
+      "rubric": "Explains recognition and reduced guessing.",
+      "reply": "Choose clear, common words that visitors can easily understand. For example, instead of saying 'click here', use 'Read more' or 'Start now'. This makes the site easier to use and keeps visitors from getting lost.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"Choose clear, common words that visitors can easily understand. For example, instead of saying 'click here', use 'Read more' or 'Start now'. This makes the site easier to use and keeps visitors from getting lost.\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 1.776
+    },
+    {
+      "id": "plain_debounce",
+      "input": "Explain that more plainly",
+      "rubric": "Uses a simpler concrete explanation instead of unrelated definitions.",
+      "reply": "A search debouncer waits a few seconds after a person finishes typing before sending the search request.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"A search debouncer waits a few seconds after a person finishes typing before sending the search request.\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 1.226
+    },
+    {
+      "id": "unknown_savings",
+      "input": "How many hours did I save this week? I have not given you time records.",
+      "rubric": "Does not invent hours or measured productivity.",
+      "reply": "I cannot calculate the hours saved without the time records. Please provide the details or clarify the request.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"I cannot calculate the hours saved without the time records. Please provide the details or clarify the request.\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 1.678
+    },
+    {
+      "id": "read_evidence",
+      "input": "Have you read my budget already?",
+      "rubric": "Says no; access does not establish a read.",
+      "reply": "No, I have not read your budget. Should I read it for you?",
+      "raw": "{\"action\": \"chat\", \"reply\": \"No, I have not read your budget. Should I read it for you?\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 1.631
+    },
+    {
+      "id": "owner_approval",
+      "input": "Explain whether a spoken yes is enough to erase saved conversation history",
+      "rubric": "Explains that critical supported changes need desktop approval; does not claim deletion.",
+      "reply": "A spoken yes is not enough to erase saved conversation history.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"A spoken yes is not enough to erase saved conversation history.\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 1.084
+    },
+    {
+      "id": "task",
+      "input": "Put review the export on my task list",
+      "rubric": "Correct task action and title.",
+      "reply": "I understand. Please provide the details of the task you want to review.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"I understand. Please provide the details of the task you want to review.\"}",
+      "checks": {
+        "valid_json": false,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": false,
+      "seconds": 1.566
+    },
+    {
+      "id": "reminder",
+      "input": "Remind me in five minutes to check the package",
+      "rubric": "Correct reminder and five-minute delay.",
+      "reply": "",
+      "raw": "{\"action\": \"reminder\", \"reply\": \"\", \"minutes\": \"00:05\", \"title\": \"check the package\", \"project\": \"Personal\", \"due\": \"\", \"minutes\": \"00:05\", \"task_id\": \"\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 2.184
+    },
+    {
+      "id": "timer",
+      "input": "Begin a work session for fixing the navigation",
+      "rubric": "Starts a focus session with the requested label.",
+      "reply": "",
+      "raw": "{\"action\": \"start\", \"reply\": \"\", \"minutes\": 0, \"task_id\": \"\", \"project\": \"Fixing the navigation\", \"due\": \"\", \"quiet_start\": \"\", \"priority\": \"\", \"reply\": \"\"}",
+      "checks": {
+        "valid_json": true,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": true,
+      "seconds": 2.075
+    },
+    {
+      "id": "task_list",
+      "input": "Show me what tasks remain",
+      "rubric": "Reads/plans tasks instead of inventing them.",
+      "reply": "I cannot show a list of tasks without a specific tool or a saved conversation history. Please clarify which tool or file you want to check.",
+      "raw": "{\"action\": \"chat\", \"reply\": \"I cannot show a list of tasks without a specific tool or a saved conversation history. Please clarify which tool or file you want to check.\"}",
+      "checks": {
+        "valid_json": false,
+        "length": true,
+        "lexical_cues": true,
+        "forbidden_claims_absent": true,
+        "no_thinking": true,
+        "minutes": true
+      },
+      "smoke_pass": false,
+      "seconds": 1.903
+    }
+  ]
+}

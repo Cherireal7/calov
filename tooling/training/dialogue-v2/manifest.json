@@ -1,0 +1,8 @@
+{
+  "provenance": "Synthetic examples only. Production system prompts and plain spoken previous replies. V1 final-test results are development evidence, not an unseen evaluation for this run.",
+  "files": {
+    "data/train.jsonl": "17d1c812477b628b0e7e181ce3b6ea1987798ec5d7bbf2c647270b5754d5fded",
+    "data/valid.jsonl": "b2e2b653532c127e80d65600a4b942522b488281c2c65fbc9ed3fed25b0d6fed",
+    "config.yaml": "549add276c822ab47e8b7a4fd307bfba4eb008cc89203ee691125dad86aec7cc"
+  }
+}

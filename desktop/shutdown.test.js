@@ -8,3 +8,8 @@ test('stops backend, unloads only Calov model, then stops owned Ollama',async()=
 test('attempts remaining cleanup and reports a backend failure',async()=>{
  let unloaded=false;const failures=await shutdownServices({stopBackend:async()=>{throw Error('denied');},request:async()=>{unloaded=true;},stopOwnedOllama:async()=>{}});assert.equal(unloaded,true);assert.match(failures[0],/backend/);
 });
+test('unloads the actual selected model rather than a hard-coded default',async()=>{
+ let unloaded;
+ await shutdownServices({model:'qwen3.5:4b-q4_K_M',stopBackend:async()=>{},request:async(_url,body)=>{unloaded=body.model;},stopOwnedOllama:async()=>{}});
+ assert.equal(unloaded,'qwen3.5:4b-q4_K_M');
+});

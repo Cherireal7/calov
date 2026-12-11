@@ -30,10 +30,15 @@ if not TOKEN_FILE.exists():
     TOKEN_FILE.write_text(secrets.token_urlsafe(32))
     TOKEN_FILE.chmod(0o600)
 TOKEN = TOKEN_FILE.read_text().strip()
+OWNER_TOKEN_FILE=DATA/'owner-token'
+if not OWNER_TOKEN_FILE.exists():
+    OWNER_TOKEN_FILE.write_text(secrets.token_urlsafe(32));OWNER_TOKEN_FILE.chmod(0o600)
+OWNER_TOKEN=OWNER_TOKEN_FILE.read_text().strip()
 store = Store(DATA / 'calov.sqlite3')
 WEB = Path(__file__).parent / 'web'
 MODEL_DIR = Path(os.environ.get('CALOV_MODELS_DIR', DATA / 'models'))
-MODEL = os.environ.get('CALOV_MODEL', 'qwen3:4b')
+DEFAULT_MODEL=json.loads((Path(__file__).resolve().parents[1]/'runtime.json').read_text())['model']
+MODEL = os.environ.get('CALOV_MODEL', DEFAULT_MODEL)
 conversation = Conversation(store, MODEL)
 from .audio_filter import SpeechFilter
 speech_filter=SpeechFilter(DATA)
@@ -94,6 +99,8 @@ def preferences():
 
 @app.post('/api/preferences')
 def save_preferences(preferences: Preferences):
+    if preferences.file_read_access and not store.preferences().file_read_access:
+        raise HTTPException(403,'Ask to enable file access, then approve it in the desktop app.')
     store.save_preferences(preferences)
     return {**preferences.model_dump(),'quiet_now':preferences.is_quiet()}
 
@@ -177,11 +184,45 @@ def backup():
     return {'path': str(path)}
 
 class Command(BaseModel):
+    request_id: str | None = Field(default=None,min_length=8,max_length=100,pattern=r"^[a-zA-Z0-9_-]+$")
     text: str = Field(min_length=1, max_length=4000)
 
 @app.post('/api/conversation')
 def voice_conversation(command: Command):
-    return conversation.turn(command.text)
+    if command.request_id:
+        fresh,row=store.begin_request(command.request_id,command.text)
+        if not fresh:
+            if row['status']=='complete':return json.loads(row['result'])
+            raise HTTPException(409,'This request may still be running or was interrupted. Check its result; do not repeat the action.')
+    with conversation.lock:
+        result=conversation.turn(command.text)
+        if command.request_id:store.finish_request(command.request_id,result)
+        return result
+
+@app.get('/api/requests/{ident}')
+def request_status(ident:str):
+    return store.request_result(ident)
+
+@app.get('/api/diagnostics')
+def diagnostics():
+    checks=[]
+    try:
+        with urlopen('http://127.0.0.1:11434/api/tags',timeout=2) as response:
+            available=[item['name'] for item in json.load(response).get('models',[])]
+        ready=MODEL in available
+        checks.append({'name':'Local AI','ok':ready,'detail':'Configured model installed.' if ready else 'Configured model missing. Install it with Ollama before chatting.'})
+    except (OSError,ValueError):checks.append({'name':'Local AI','ok':False,'detail':'Ollama is not responding. Restart Calov or start Ollama.'})
+    language=store.preferences().speech_language
+    model=MODEL_DIR/('ggml-base.en.bin' if language=='en' else 'ggml-small-q5_1.bin')
+    ready=bool(shutil.which('whisper-cli') and shutil.which('ffmpeg') and model.exists())
+    checks.append({'name':'Speech input','ok':ready,'detail':'Selected transcription engine is installed.' if ready else 'Transcription engine or selected language model is missing. Try English or reinstall the speech dependencies.'})
+    from .mac_controls import handle as mac_control
+    speaker=mac_control('what is my speaker volume')
+    speaker_ok=speaker.get('action')=='mac_control' and not re.search(r'output muted:\s*true|output volume:\s*0(?:,|$)',speaker['reply'])
+    checks.append({'name':'Mac speakers','ok':speaker_ok,'detail':speaker['reply'] if speaker_ok else 'Speaker output may be muted or unavailable. Check macOS Sound output and volume.'})
+    checks.append({'name':'Local service','ok':True,'detail':'Connected. Tasks and explicit memories are stored locally.'})
+    return {'checks':checks,'note':'Microphone and speaker status are checked in the interface. This does not prove recognition accuracy or service-account authorization.'}
+
 
 @app.post('/api/reminders/{ident}/reference')
 def reminder_reference(ident: str):
@@ -294,3 +335,22 @@ def speech(speech: Speech):
         raise HTTPException(503,'Local speech output is unavailable. Your reply is still shown on screen.')
 
 app.mount('/static', StaticFiles(directory=WEB), name='static')
+
+
+@app.get('/api/approval')
+def pending_approval():
+    with conversation.lock:return {'pending':conversation.approvals.snapshot()}
+
+class ApprovalRequest(BaseModel):
+    id: str = Field(min_length=1,max_length=100)
+
+@app.post('/api/approval')
+def confirm_approval(body:ApprovalRequest,request:WebRequest):
+    if not secrets.compare_digest(request.headers.get('x-calov-owner-token',''),OWNER_TOKEN):
+        raise HTTPException(403,'Confirm this request in the Calov desktop app.')
+    with conversation.lock:return conversation.approvals.confirm(body.id)
+
+@app.post('/api/approval/cancel')
+def cancel_approval():
+    with conversation.lock:conversation.approvals.pending=None
+    return {'action':'approval_cancelled','reply':'Cancelled. Nothing changed.'}

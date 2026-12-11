@@ -18,6 +18,9 @@ Keep task confirmations factual. Conversational variety never authorizes another
 
 def followup(text):
     text=text.casefold().strip().rstrip('.!?').replace('’',"'")
+    if re.match(r"^(?:yes|yeah|yep|no|nope)[, ]+.+",text):return True
+    if re.match(r"^(?:actually,? (?:the |it (?:is|was) |i meant |i mean )|sorry[, ]+i (?:meant|mean) )",text):return True
+    if text in ('make it shorter','give me another example','say it another way','explain that more plainly',"that didn't help",'that did not help'):return True
     if re.fullmatch(r"(?:yes|yeah|yep|okay|ok|sure|sounds good|yes please|no|nope|not really|exactly|shorter|simpler|give me an example|another example|what about .+|i mean .+|i meant .+|no[, ]+i meant .+)",text):return True
     return bool(re.fullmatch(r"(?:why|why is that|how so|what do you mean|can you elaborate|tell me more|explain (?:that|it)(?: again| more simply)?|say that differently|rephrase (?:that|it)|restate (?:that|it)|(?:that's|that is) not what i meant|i don't understand)",text))
 
