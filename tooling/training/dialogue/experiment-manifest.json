@@ -1,0 +1,21 @@
+{
+  "purpose": "Dialogue improvement with action retention; synthetic data only. Final set excluded from model selection.",
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "model_revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "runtime_model": "qwen3:4b via Ollama remains unchanged",
+  "seed": 42,
+  "training_updates": 160,
+  "selection": "Lowest recorded validation loss at a saved checkpoint; no final-set tuning.",
+  "files": {
+    "data/train.jsonl": "978fda59c32e84821c4a07503570a2667cf97fa0775a3d064f2ffda2be975c05",
+    "data/valid.jsonl": "72d130c17f36da408f58987c3f0b2c9f65e5e7795d08e5d11762540ef425a306",
+    "final-eval.jsonl": "31f90ef643d4db4ea42df9afef935638ef99fceb54e8ef1b0d0326ea056d7313",
+    "config.yaml": "d85de7d751a54c873fd44ea22da8149563611252204acb4e5a41ac3d0e23bc0f",
+    "model-manifest.json": "a0f8d0dce16635cd1f967b0ef069a105a57800b9734a2a53d3ed3c56e2a9c551"
+  },
+  "system": {
+    "architecture": "arm64",
+    "os": "Darwin"
+  },
+  "deployed": false
+}

@@ -47,7 +47,7 @@ Allow microphone permission, enable the microphone icon, and say “Hey Calov”
 
 ## Mac control roadmap
 
-General laptop control is **not implemented yet**. The current Electron bridge handles microphone permission, the voice shortcut and stopping Calov.
+General laptop control is **not implemented**. Calov supports a fixed allowlist of app-opening and speaker-volume commands, plus bounded read-only file tools. The Electron bridge handles microphone permission, the voice shortcut and stopping Calov.
 
 Planned Siri-like controls include opening selected apps, volume and media controls, and finding files in user-selected folders. App automation and UI interaction will request the relevant macOS Automation or Accessibility permissions when needed. Screen reading would require separate Screen Recording permission.
 
@@ -100,7 +100,7 @@ Text/code files and text-based PDFs up to 5 MB are supported. PDF extraction run
 
 ## Preventing repeated spoken replies
 
-After playback, Calov allows a short 650 ms settling period. A transcript closely matching the preceding reply, captured within 4.5 seconds of playback ending, is ignored as likely echo. Explicit Talk/shortcut requests bypass this filter so intentional repetition works. This is a heuristic, not full acoustic echo cancellation. Model chat instructions also discourage repeating the previous answer unless requested. No model weights were trained.
+After playback, Calov allows a short 650 ms settling period. A transcript closely matching the preceding reply, captured within 4.5 seconds of playback ending, is ignored as likely echo. Explicit Talk/shortcut requests bypass this filter so intentional repetition works. This is a heuristic, not full acoustic echo cancellation. Model chat instructions also discourage repeating the previous answer unless requested. This echo fix does not change model weights. Separate training experiments are documented below.
 
 Regression checks include `node --test desktop/echo-guard.test.js` and the synthetic browser `scripts/check_echo.py`. Browser audio checks require Chrome and the local synthetic `/tmp/calov-voice-loop.wav` fixture. Python tests cover protected paths, symlinks, PDF extraction, access-off behavior and unchanged source files.
 
@@ -128,7 +128,7 @@ The voice view now shows a compact, collapsible source/results panel only when a
 - “Forget memory about my preferred editor.”
 - “Read that file” / “Summarize that file” refers to the most recently read document for up to ten minutes; clearing the conversation clears this reference.
 
-Personal facts are explicitly saved in local SQLite (maximum 100), with up to 20 recent facts supplied as untrusted context to the local model. They persist until explicitly forgotten, independently of the 90-day conversation retention. Saving a fact or phrase shortcut does not train model weights. Do not save credentials as facts. Document contents and integration responses are not automatically added to personal memory.
+Personal facts are explicitly saved in local SQLite (maximum 100), with up to eight relevant facts (within a bounded character budget) supplied as untrusted context to the local model. They persist until explicitly forgotten, independently of the 90-day conversation retention. Saving a fact or phrase shortcut does not train model weights. Do not save credentials as facts. Document contents and integration responses are not automatically added to personal memory.
 
 ## Connected reads and Mac controls
 
@@ -213,3 +213,12 @@ Follow-up listening defaults to **45 seconds** after a reply, adjustable to 20/4
 “Yes” or “Go ahead” can confirm a currently pending multi-action preview. An unrelated intervening request clears that preview, preventing a later conversational “yes” from running an old plan. Standalone yes/no replies cannot execute model-proposed tasks.
 
 Verification includes unit regressions, a live local-model design conversation, and `scripts/check_conversation_window.py` with a synthetic microphone and mocked task endpoints. These checks are not a guarantee of transcription accuracy with every real microphone, accent or background noise condition.
+
+
+## Reliability tests and 4B training experiment
+
+A separate Qwen3 4B QLoRA candidate completed 160 local updates on synthetic dialogue and action-retention examples. Validation selected step 140. It improved output formatting but regressed on some corrections and explanations, so **it is not deployed** and the working Ollama model remains unchanged. See the [complete experiment, outputs and limitations](tooling/training/dialogue/README.md). Lower training loss is not a guarantee of a better assistant.
+
+Testing did produce two application fixes: the observed “Hey Calum” transcription can activate the existing “Hey Calov” flow, and natural phrases such as “List my outstanding tasks” or “Show my open tasks” use local task reading without needing model inference. Ordinary name mentions do not activate the wake filter. This remains experimental transcription-based activation, not speaker authentication.
+
+The suite covers 97 Python regressions, 8 desktop checks, synthetic browser voice flows, live local-model dialogue, real transcription, and VoiceStudio WAV output. Synthetic speech tests do not certify performance with every accent, microphone or noisy environment. Training examples, validation cases and the frozen final set are separate; private user data and model weights are not published.

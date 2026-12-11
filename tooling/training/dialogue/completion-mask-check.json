@@ -1,0 +1,8 @@
+{
+  "examples": 84,
+  "max_sequence_tokens": 1285,
+  "min_target_tokens": 21,
+  "max_target_tokens": 68,
+  "assistant_completion_only": true,
+  "no_truncated_examples": true
+}

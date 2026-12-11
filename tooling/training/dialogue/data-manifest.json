@@ -1,0 +1,17 @@
+{
+  "provenance": "Hand-authored synthetic curriculum. No personal data. Entire scenarios are disjoint.",
+  "files": {
+    "train": {
+      "examples": 70,
+      "dialogue_scenarios": 20,
+      "action_retention_examples": 12,
+      "sha256": "978fda59c32e84821c4a07503570a2667cf97fa0775a3d064f2ffda2be975c05"
+    },
+    "valid": {
+      "examples": 14,
+      "dialogue_scenarios": 6,
+      "action_retention_examples": 4,
+      "sha256": "72d130c17f36da408f58987c3f0b2c9f65e5e7795d08e5d11762540ef425a306"
+    }
+  }
+}

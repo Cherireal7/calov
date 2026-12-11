@@ -1,0 +1,117 @@
+{
+  "scope": "Synthetic macOS Daniel speech at 170 wpm and silence, actual running transcription endpoint. Not a human-accent or noisy-room test.",
+  "word_error_rate": 0.09615384615384616,
+  "normalized_word_error_rate": 0.03773584905660377,
+  "normalization": "Case/punctuation removed; fifteen/15 and homepage/home page treated as equivalent. Wake name not normalized.",
+  "silence_rejected": true,
+  "results": [
+    {
+      "expected": "Hey Calov.",
+      "actual": "Hey Calov.",
+      "seconds": 0.226,
+      "word_errors": 0,
+      "reference_words": 2,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 2
+    },
+    {
+      "expected": "Hey Calov, show my tasks.",
+      "actual": "Hey Calum, Show My Tasks.",
+      "seconds": 0.218,
+      "word_errors": 1,
+      "reference_words": 5,
+      "normalized_word_errors": 1,
+      "normalized_reference_words": 5
+    },
+    {
+      "expected": "Hey Calov, what should I work on first?",
+      "actual": "Hey Calov, what should I work on first?",
+      "seconds": 0.212,
+      "word_errors": 0,
+      "reference_words": 8,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 8
+    },
+    {
+      "expected": "Hello Calov.",
+      "actual": "Hello, Calum.",
+      "seconds": 0.191,
+      "word_errors": 1,
+      "reference_words": 2,
+      "normalized_word_errors": 1,
+      "normalized_reference_words": 2
+    },
+    {
+      "expected": "I meant the typography.",
+      "actual": "I meant the typography.",
+      "seconds": 0.2,
+      "word_errors": 0,
+      "reference_words": 4,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 4
+    },
+    {
+      "expected": "Give me another example.",
+      "actual": "Give me another example.",
+      "seconds": 0.194,
+      "word_errors": 0,
+      "reference_words": 4,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 4
+    },
+    {
+      "expected": "Make it shorter.",
+      "actual": "Make it shorter.",
+      "seconds": 0.201,
+      "word_errors": 0,
+      "reference_words": 3,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 3
+    },
+    {
+      "expected": "Remind me in fifteen minutes to review the draft.",
+      "actual": "Remind me in 15 minutes to review the draft.",
+      "seconds": 0.221,
+      "word_errors": 1,
+      "reference_words": 9,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 9
+    },
+    {
+      "expected": "Add a task to check the homepage.",
+      "actual": "Add a task to check the home page.",
+      "seconds": 0.221,
+      "word_errors": 2,
+      "reference_words": 7,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 8
+    },
+    {
+      "expected": "No, that is not what I meant.",
+      "actual": "No, that is not what I meant.",
+      "seconds": 0.21,
+      "word_errors": 0,
+      "reference_words": 7,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 7
+    },
+    {
+      "expected": "Goodbye.",
+      "actual": "Goodbye.",
+      "seconds": 0.186,
+      "word_errors": 0,
+      "reference_words": 1,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 1
+    },
+    {
+      "expected": "",
+      "actual": "",
+      "seconds": 0.031,
+      "word_errors": 0,
+      "reference_words": 0,
+      "normalized_word_errors": 0,
+      "normalized_reference_words": 0
+    }
+  ]
+}

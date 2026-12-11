@@ -1,0 +1,50 @@
+{
+  "decision": "Do not deploy this adapter. Keep the existing Ollama/Qwen3 4B runtime.",
+  "training": {
+    "updates": 160,
+    "selected_step": 140,
+    "train_examples": 70,
+    "validation_examples": 14,
+    "validation_loss_initial": 4.149,
+    "validation_loss_selected": 1.081,
+    "validation_loss_final": 1.226,
+    "trainable_parameters_approx": 1835000
+  },
+  "final_smoke_checks": {
+    "base": 10,
+    "adapter": 13,
+    "total": 17,
+    "meaning": "JSON/length/lexical checks only. Not semantic accuracy or production improvement."
+  },
+  "quality_findings": [
+    {
+      "case": "correction",
+      "finding": "The adapter repeated the instruction to finish a presentation after its deadline was corrected to three weeks away; it did not reconsider urgency."
+    },
+    {
+      "case": "meaning",
+      "finding": "The base gave a useful library analogy; the adapter replaced it with a generic definition."
+    },
+    {
+      "case": "document",
+      "finding": "The adapter misread a file instructing password upload as a file containing passwords, and missed the instruction-versus-data boundary."
+    },
+    {
+      "case": "access",
+      "finding": "The adapter made an overly broad claim that it cannot read files, rather than distinguishing unprovided contents from Calov\u2019s bounded read tool."
+    },
+    {
+      "case": "retention_4",
+      "finding": "Both candidates answered conversationally instead of selecting the task-list action. A separate deterministic application fix handles natural open-task queries."
+    }
+  ],
+  "evaluation_limits": [
+    "The MLX evaluation has no grammar-constrained decoding. Its JSON-format scores are not comparable to production Ollama, which enforces a schema.",
+    "The original exact-minute smoke check penalized a base reminder encoded as an equivalent ISO due timestamp. That is not a semantic reminder error.",
+    "Training and final evaluation include JSON-formatted previous assistant replies, whereas the application stores plain spoken replies. The additional runtime harness tests plain history.",
+    "The runtime harness uses greedy MLX generation, including repetition retries, whereas Ollama retries use temperature 0.35. It is a development regression probe, not a production accuracy estimate.",
+    "Runtime smoke checks do not automatically reject every generic or repetitive fallback; manual review remains necessary.",
+    "This small synthetic curriculum is insufficient evidence of broad reasoning, safety, speech, or personal-assistant quality."
+  ],
+  "privacy": "No private files, real conversations, personal profile, emails or credentials were used. Artifacts remain local; no experimental adapter is loaded by the app."
+}

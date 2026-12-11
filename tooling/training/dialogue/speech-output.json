@@ -1,0 +1,29 @@
+{
+  "scope": "Actual local speech endpoint, WAV validation only; not a subjective voice-quality test.",
+  "results": [
+    {
+      "text": "Which part of the layout should we discuss?",
+      "provider": "voicestudio",
+      "fallback": "",
+      "generation_seconds": 1.361,
+      "audio_seconds": 2.198,
+      "valid_wav": true
+    },
+    {
+      "text": "That changes the priority. Finish the proposal first.",
+      "provider": "voicestudio",
+      "fallback": "",
+      "generation_seconds": 1.298,
+      "audio_seconds": 3.871,
+      "valid_wav": true
+    },
+    {
+      "text": "No. That was a draft; I have not sent a message.",
+      "provider": "voicestudio",
+      "fallback": "",
+      "generation_seconds": 1.299,
+      "audio_seconds": 3.926,
+      "valid_wav": true
+    }
+  ]
+}

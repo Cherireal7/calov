@@ -1,0 +1,17 @@
+fine_tune_type: lora
+num_layers: 4
+batch_size: 1
+iters: 160
+learning_rate: 0.00002
+steps_per_report: 5
+steps_per_eval: 20
+val_batches: 14
+save_every: 20
+max_seq_length: 2048
+grad_checkpoint: true
+mask_prompt: true
+seed: 42
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.0

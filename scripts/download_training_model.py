@@ -1,5 +1,5 @@
 """Pinned data-only download with independent file hashes; no remote code."""
-import argparse,hashlib,json,subprocess,shutil
+import argparse,hashlib,json,subprocess,shutil,re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 MODEL='mlx-community/Qwen3-0.6B-4bit'
@@ -12,16 +12,30 @@ def verified(path,entry):
  data=path.read_bytes()
  return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==entry['git_blob']
 
-def segmented(url,partial,size,workers):
+def segmented(url,partial,size,workers,chunk_size=4*1024*1024):
  prefix=partial.stat().st_size if partial.exists() else 0
  if prefix>=size:return
  directory=partial.with_suffix('.parts');directory.mkdir(exist_ok=True)
- ranges=[(start,min(size,start+4*1024*1024)-1) for start in range(prefix,size,4*1024*1024)]
+ ranges=[(start,min(size,start+chunk_size)-1) for start in range(prefix,size,chunk_size)]
  def fetch(bounds):
   start,end=bounds;part=directory/f'{start}-{end}'
   if part.exists() and part.stat().st_size==end-start+1:return part
-  response=subprocess.run(['curl','-L','--fail','--silent','--show-error','--connect-timeout','20','--max-time','180','--retry','1','--range',f'{start}-{end}','--write-out','%{http_code}','-o',str(part),url],capture_output=True,text=True)
-  if response.returncode or response.stdout!='206' or part.stat().st_size!=end-start+1:
+  # Resume each range after a timeout. Append only a verified Content-Range;
+  # the manifest's whole-file digest remains the final integrity boundary.
+  for attempt in range(6):
+   offset=part.stat().st_size if part.exists() else 0
+   if offset>end-start+1:raise RuntimeError('Oversized cached range')
+   if offset==end-start+1:break
+   tail=part.with_suffix('.tail');headers=part.with_suffix('.headers')
+   response=subprocess.run(['curl','-L','--fail','--silent','--show-error','--connect-timeout','20','--max-time','90','--range',f'{start+offset}-{end}','--dump-header',str(headers),'--write-out','%{http_code}','-o',str(tail),url],capture_output=True,text=True)
+   received=tail.stat().st_size if tail.exists() else 0
+   ranges_found=re.findall(r'content-range:\s*bytes\s+(\d+)-(\d+)/(\d+)',headers.read_text().lower() if headers.exists() else '')
+   expected=(str(start+offset),str(end),str(size))
+   if response.stdout=='206' and ranges_found and ranges_found[-1]==expected and 0<received<=end-start+1-offset:
+    with part.open('ab') as destination,tail.open('rb') as source:shutil.copyfileobj(source,destination)
+   tail.unlink(missing_ok=True);headers.unlink(missing_ok=True)
+   if part.exists() and part.stat().st_size==end-start+1:break
+  if not part.exists() or part.stat().st_size!=end-start+1:
    raise RuntimeError(f'Incomplete range {start}-{end}; downloaded parts retained for retry')
   print(f'Downloaded range {start}-{end}',flush=True)
   return part

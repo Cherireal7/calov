@@ -1,0 +1,5 @@
+{
+  "purpose": "Frozen before training; excluded from training, validation and checkpoint selection.",
+  "sha256": "31f90ef643d4db4ea42df9afef935638ef99fceb54e8ef1b0d0326ea056d7313",
+  "cases": 17
+}
