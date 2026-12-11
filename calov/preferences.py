@@ -12,6 +12,7 @@ class Preferences(BaseModel):
     quiet_manual: bool = False
     speech_language: Literal['en','am','auto'] = 'en'
     speech_provider: Literal['macos','voicestudio'] = 'macos'
+    speech_pause_ms: Literal[650,950,1400] = 650
     barge_in: bool = False
 
     @model_validator(mode='after')

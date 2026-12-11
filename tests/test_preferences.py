@@ -24,3 +24,10 @@ def test_preferences_persist_and_validate(tmp_path):
  assert not Store(store.path).preferences().wake_enabled
  with pytest.raises(ValueError):Preferences(quiet_start='25:00')
  with pytest.raises(ValueError):Preferences(quiet_start='07:00',quiet_end='07:00')
+
+def test_pause_preference_survives_restart_and_rejects_unsafe_values(tmp_path):
+ store=Store(tmp_path/'pause.db')
+ assert store.preferences().speech_pause_ms==650
+ store.save_preferences(Preferences(speech_pause_ms=1400))
+ assert Store(store.path).preferences().speech_pause_ms==1400
+ with pytest.raises(ValueError):Preferences(speech_pause_ms=0)

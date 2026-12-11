@@ -81,3 +81,5 @@ Install and open [VoiceStudio](https://github.com/debpalash/VoiceStudio) separat
 The adapter validates WAV output and uses the Mac voice if the service fails, takes longer than 12 seconds, the reply contains Ethiopic script, or exceeds 800 characters. After a failure, a 60-second cooldown prevents repeated timeouts. Preferences shows the provider used for the last reply. Native Amharic speech quality depends on installed macOS voices; this does not add Amharic TTS support.
 
 VoiceStudio is independently managed: open it before using its voice, and quit it separately to release its resources. Calov does not launch or shut down that shared app. Stopping Calov still stops its own services. Transcription remains whisper.cpp; voice cloning, dubbing, cloud services and new model downloads are not part of this integration.
+
+See the [VoiceStudio roadmap](tooling/VOICESTUDIO_ROADMAP.md) for prioritized model experiments and workflow tools. Calov Preferences offers quick/balanced/relaxed end-of-speech pauses; tap Talk again to submit immediately. Last-turn timing appears in Preferences.
