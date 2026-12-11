@@ -117,3 +117,25 @@ After the normal dependency installation, install the optional verified speech d
 This downloads a pinned 2.3 MB Silero ONNX model and its license into Calov's private model directory. Each recording receives fresh recurrent state. Speech must total at least 96 ms above the detector threshold; detected speech keeps 350 ms of leading and 250 ms of trailing context. Only temporary converted audio is trimmed. Missing or invalid detector files leave the previous Whisper path available.
 
 This first adaptation filters completed recordings before transcription; the browser still uses amplitude-based capture and the selected pause duration. It does not yet provide streaming neural endpointing or recover speech that was never captured. Playback blocks input during audio output and for a 650 ms acoustic tail; explicit Talk resets the gate.
+
+## Contextual results and personal memory
+
+The voice view now shows a compact, collapsible source/results panel only when a tool returns evidence. It includes document paths, numbered file matches, unread email subjects, calendar entries and Fida KPI responses. Content is rendered as text, never HTML. This is an optional companion to spoken replies, not a separate dashboard.
+
+- “Remember that my preferred editor is VS Code.”
+- “Correct memory that my preferred editor is Zed.”
+- “What do you remember about me?”
+- “Forget memory about my preferred editor.”
+- “Read that file” / “Summarize that file” refers to the most recently read document for up to ten minutes; clearing the conversation clears this reference.
+
+Personal facts are explicitly saved in local SQLite (maximum 100), with up to 20 recent facts supplied as untrusted context to the local model. They persist until explicitly forgotten, independently of the 90-day conversation retention. Saving a fact or phrase shortcut does not train model weights. Do not save credentials as facts. Document contents and integration responses are not automatically added to personal memory.
+
+## Connected reads and Mac controls
+
+Existing local setup commands remain necessary: Google requires a Desktop OAuth client file and browser consent; Telegram requires a bot token and optionally a channel username/ID; Fida requires its verified API origin and authorized token. Run `python -m scripts.connect --help` inside the activated environment. Secrets are stored in Keychain. No credentials or successful live connections are included in this repository.
+
+Voice commands include “Any new emails?”, “Check my calendar”, “Check my Telegram channel”, and “Give me a Fida report”. Gmail returns up to five unread subjects/senders; Calendar reads today's primary calendar in Africa/Addis_Ababa. Telegram reads the configured channel's title/description through [getChat](https://core.telegram.org/bots/api#getchat), not personal account chats or channel history. Fida returns the existing read-only dashboard KPI endpoint response; it does not yet compute historical trends. These adapters require authentication and provider permissions; disconnected or failed services report that explicitly.
+
+“Open Finder/Safari/Calendar/Notes/Calculator”, “Set volume to 30 percent”, “Mute speakers”, “Unmute speakers”, and “What is my speaker volume?” use fixed macOS commands. No generated shell commands, file modifications, UI clicking, arbitrary applications or destructive system controls are exposed. Muting speakers also silences Calov until unmuted; the reply remains visible.
+
+Telegram posting/scheduled delivery, Calendar writes, deeper email reading and Fida operational changes remain future work. This release deliberately keeps external integrations read-only during testing. No account messages were sent by the verification suite.

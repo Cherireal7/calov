@@ -6,6 +6,7 @@
 <div class="presence"><span class="presence-dot"></span><span id="state" role="status" aria-live="polite">Ready when you are</span></div>
 <button id="orb" aria-label="Talk to Calov or interrupt speaking"><canvas id="bloom" aria-hidden="true"></canvas></button>
 <section class="conversation"><h1 id="headline">A little room<br>to think.</h1><p id="hint">Tap the mic whenever you need me.</p><div id="heard" aria-label="What Calov heard"></div><div id="reply" role="log" aria-live="polite"></div></section>
+<details id="results" class="result-panel" hidden open><summary>Sources & results</summary><p id="result-source"></p><ol id="result-items"></ol><small id="result-note"></small></details>
 <div class="dock"><button id="talk" class="icon-button" aria-label="Talk now or interrupt" title="Talk now · ⌘⇧Space"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4M9 6v12M13 3v18M17 7v10M21 10v4"/></svg></button><span class="dock-divider"></span><button id="mute" class="mic-button t-icon-swap" data-state="b" aria-label="Enable microphone" aria-pressed="false" title="Microphone off · click to enable"><span class="t-icon" data-icon="a"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><span class="t-icon" data-icon="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M9 9v3a3 3 0 0 0 5 2M9 5a3 3 0 0 1 6 1v4M5 10v2a7 7 0 0 0 12 5M19 10v2a7 7 0 0 1-.3 2M12 19v3M8 22h8"/></svg></span></button></div>
 <footer><span class="footer-mark">PRIVATE BY NATURE</span><span class="shortcut">⌘ ⇧ SPACE</span></footer>
 </main>
@@ -24,5 +25,5 @@
 <details class="privacy"><summary>Privacy & local processing</summary><p>Wake recognition processes speech locally. Saved conversations stay on this Mac for 90 days. Say “forget my conversation history” to delete them. Background wake audio is not saved.</p><p>Spoken interruption is experimental and may ask you to repeat your request. Amharic accuracy is still being evaluated.</p><small id="runtime"></small></details>
 <div class="settings-actions"><button id="clear">Clear conversation</button><button id="shutdown">Stop Calov <span>↗</span></button></div><p class="setting-note">Stopping releases Calov’s resources. Your tasks stay saved.</p></dialog>
 <div class="telemetry" hidden><span id="mic-status"></span><span id="mic-device"></span><span id="mic-event"></span><progress id="mic-level" max="100" value="0"></progress></div>
-<script src="/static/bloom.js"></script><script src="/static/echo-guard.js"></script><script src="/static/voice.js"></script>
+<script src="/static/bloom.js"></script><script src="/static/echo-guard.js"></script><script src="/static/results.js"></script><script src="/static/voice.js"></script>
 </body></html>

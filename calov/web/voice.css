@@ -38,3 +38,6 @@
 [data-theme="dark"] .mic-button[aria-pressed=true]{background:var(--blue);color:#101c32}
 [data-theme="dark"] .settings-actions #shutdown{background:var(--ink);color:var(--paper)}
 [data-theme="dark"] footer{color:var(--muted)}
+
+.result-panel{width:min(100%,520px);margin:12px auto 24px;text-align:left;padding:16px 20px;border:1px solid currentColor;border-radius:18px;font-size:13px;opacity:.85;box-sizing:border-box;overflow-wrap:anywhere}
+.result-panel[hidden]{display:none}.result-panel summary{cursor:pointer;font-weight:600}.result-panel p{font-size:12px;opacity:.7}.result-panel ol{max-height:200px;overflow:auto;padding-left:22px;line-height:1.65}.result-panel li{padding:4px 0;white-space:pre-wrap}.result-panel small{opacity:.7}

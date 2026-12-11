@@ -18,6 +18,8 @@ def main():
         token=getpass.getpass('Telegram bot token (hidden): ').strip()
         if not token or ':' not in token:parser.error('Invalid bot token format')
         keyring.set_password(SERVICE,'telegram-bot',token)
+        channel=input('Channel @username or numeric ID (optional): ').strip()
+        if channel:keyring.set_password(SERVICE,'telegram-channel',channel)
         print('Bot credential saved. No personal-account access or message sending is enabled.')
     elif args.service=='fida':
         from urllib.parse import urlparse
@@ -31,7 +33,7 @@ def main():
         print('Fida credentials saved for the read-only KPI adapter. No operational writes are enabled.')
     else:
         target=input('Disconnect google, telegram, or fida: ').strip()
-        names={'google':['google-oauth'],'telegram':['telegram-bot'],'fida':['fida-origin','fida-token']}.get(target)
+        names={'google':['google-oauth'],'telegram':['telegram-bot','telegram-channel'],'fida':['fida-origin','fida-token']}.get(target)
         if not names:parser.error('Unknown connection')
         for name in names:
             try:keyring.delete_password(SERVICE,name)

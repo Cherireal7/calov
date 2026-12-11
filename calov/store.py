@@ -32,7 +32,8 @@ class Store:
             CREATE TABLE IF NOT EXISTS preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS conversations(id INTEGER PRIMARY KEY, user_text TEXT NOT NULL, assistant_text TEXT NOT NULL, created TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS aliases(phrase TEXT PRIMARY KEY, expansion TEXT NOT NULL);
-            PRAGMA user_version=3;
+            CREATE TABLE IF NOT EXISTS facts(name TEXT PRIMARY KEY, value TEXT NOT NULL, updated TEXT NOT NULL);
+            PRAGMA user_version=4;
             ''')
         self.path.chmod(0o600)
 
@@ -227,3 +228,15 @@ class Store:
         except BaseException:
             db.rollback();raise
         finally:db.close()
+
+    def set_fact(self,name,value):
+        with self.connect() as db:
+            if not db.execute('SELECT 1 FROM facts WHERE name=?',(name,)).fetchone() and db.execute('SELECT count(*) FROM facts').fetchone()[0]>=100:
+                raise ValueError('Personal memory is full; remove a fact first')
+            db.execute('INSERT INTO facts VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET value=excluded.value,updated=excluded.updated',(name,value,now()))
+
+    def facts(self):
+        with self.connect() as db:return [dict(r) for r in db.execute('SELECT * FROM facts ORDER BY updated DESC LIMIT 100')]
+
+    def delete_fact(self,name):
+        with self.connect() as db:return bool(db.execute('DELETE FROM facts WHERE name=?',(name,)).rowcount)
