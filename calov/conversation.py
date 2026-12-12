@@ -372,6 +372,14 @@ Last referenced task: {self.last_task}
 
     def turn(self,text):
         with self.lock:
+            # Keep bounded saved dialogue, but never restore stale action targets.
+            if time.monotonic()-self.last_turn>600:
+                self.history=self.store.recent_context()
+                self.last_task=self.pending_reminder=self.last_reminder=self.pending_choice=None
+                self.undo_record=self.last_source=self.tool_context=None
+                self.files.results=[]
+                self.planner.pending=None
+            self.last_turn=time.monotonic()
             from .dialogue import followup, repeat_requested
             normalized=re.sub(r'^(hey\s+)?calov\b[,!\s]*','',text.strip(),flags=re.I)
             from .phrasing import normalize
@@ -388,7 +396,7 @@ Last referenced task: {self.last_task}
             if self.tool_context and not is_followup:
                 self.tool_context=None
             result=self._dispatch(text)
-            if result.get('action') in ('file_read','file_search','folder_list','folder_analysis','gmail_read','calendar_read','fida_read','telegram_channel','memory_read','daily_briefing','permissions','model_info','learning_status','aliases_read','recall'):
+            if result.get('action') in ('file_read','file_search','folder_list','folder_analysis','gmail_read','calendar_read','fida_read','telegram_channel','memory_read','memory_saved','daily_briefing','permissions','model_info','learning_status','aliases_read','recall'):
                 self.tool_context={'created':time.monotonic(),'data':{'request':normalized[:500],'reply':result['reply'][:2000],'source':result.get('source','local tool'),'limited':result.get('limited',result.get('excerpt_only',False))}}
             elif is_followup and self.tool_context and result.get('action') in ('chat','clarify'):
                 result['source']=self.tool_context['data']['source']
@@ -402,6 +410,10 @@ Last referenced task: {self.last_task}
             from .phrasing import normalize
             clean=normalize(clean)
             lower=clean.casefold().rstrip('.!?')
+            if not self.last_task and not self.pending_choice and re.fullmatch(r"(?:make (?:it|that) (?:urgent|high priority|today|tomorrow)|mark (?:it|that) (?:done|complete)|(?:rename (?:it|that) to|call (?:it|that)) .+)",lower):
+                return {'action':'clarify','reply':'Which task do you mean? Say its title so I do not change the wrong one.'}
+            if not self.history and not self.tool_context and lower in ('why','why is that','how so','explain that','explain it','say that differently','make it shorter','shorter','give me another example','that is not what i meant',"that's not what i meant"):
+                return {'action':'clarify','reply':'Which topic or answer do you mean? I do not have recent context for that reference.'}
             if lower in ('run diagnostics','diagnose yourself','check your status','help me troubleshoot'):
                 return {'action':'diagnostics_requested','reply':'I will check the local service, model and speech engine.'}
             if lower in ('stop listening','mute your microphone','mute the microphone','mute microphone'):
@@ -417,7 +429,7 @@ Last referenced task: {self.last_task}
             if lower in ('new topic','start a new conversation','change the subject'):
                 self.reset()
                 return {'action':'chat','reply':'What would you like to talk about?'}
-            social={'hello':'Hi. What’s on your mind?', 'hi':'Hi. What’s on your mind?', 'hey':'Hey. I’m listening.', 'good morning':'Good morning. What’s on your mind?', 'thanks':'You’re welcome.', 'thank you':'You’re welcome.', 'are you there':'Yes, I’m here.', 'can you hear me':'Yes. Your words reached me.'}
+            social={'hey there':'Hi. What’s on your mind?', 'hello calov':'Hi. I’m listening.', 'good afternoon':'Good afternoon. What’s on your mind?', 'good evening':'Good evening. What’s on your mind?', 'are you listening':'Yes. Your words reached me.', 'hello':'Hi. What’s on your mind?', 'hi':'Hi. What’s on your mind?', 'hey':'Hey. I’m listening.', 'good morning':'Good morning. What’s on your mind?', 'thanks':'You’re welcome.', 'thank you':'You’re welcome.', 'are you there':'Yes, I’m here.', 'can you hear me':'Yes. Your words reached me.'}
             if lower in social:
                 reply=social[lower]
                 self.last_turn=time.monotonic()

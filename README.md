@@ -261,3 +261,19 @@ These checks do not replace a real microphone/room/accent trial or certify zero 
 ## VoiceStudio candidate checks
 
 Kokoro MLX and MLX Whisper Turbo have been downloaded and benchmarked separately. Calov retains KittenTTS/macOS output and whisper.cpp input with VAD. The new candidates are available in VoiceStudio; downloading them does not switch Calov's engines. Diagnostics now checks VoiceStudio's local service when selected and explains the native fallback if it is unavailable. See [measured results and installed versions](tooling/evaluations/voice-candidates/README.md), including the Turbo silence-hallucination finding and Kokoro cold-start timing.
+
+
+## Everyday memory interactions
+
+These commands work without model inference and survive restarting Calov:
+
+- “Remember my name is Alex.” / “What’s my name?”
+- “Remember I mostly speak English.” / “What is my primary language?”
+- “Remember I work as a designer.” / “What do I do for work?”
+- “Remember my preferred editor is Zed.”
+- “Update memory about my preferred editor to VS Code.”
+- “What did I ask you to remember?” / “Repeat that.”
+
+Facts use named fields and are saved only through supported explicit memory requests. Incomplete requests ask for clarification rather than becoming tasks. “Forget memory about …” still requires desktop approval. Clearing the conversation does not delete personal facts.
+
+After ten minutes of inactivity, recent dialogue remains available within the existing four-turn/24-hour bound, consistent with restarting. Task references, pending choices, reminders awaiting details and unconfirmed multi-action previews expire. A bare “make it urgent” without a current task reference asks which task instead of guessing from saved history. Contextless requests such as “why?” or “explain that” also ask which topic you mean. See the [process-restart test and limitations](tooling/evaluations/memory-basics/README.md).

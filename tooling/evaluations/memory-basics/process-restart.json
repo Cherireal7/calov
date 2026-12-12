@@ -1,0 +1,80 @@
+{
+  "scope": "Real local Qwen3 4B with two separate Python processes, synthetic facts and disposable database. Assertions verify persistence and action boundaries, not semantic answer quality.",
+  "runs": [
+    {
+      "phase": "first",
+      "restored_messages": 0,
+      "results": [
+        {
+          "input": "Remember my name is Alex",
+          "action": "memory_saved",
+          "reply": "Remembered: my name is Alex.",
+          "entries": [
+            "my name: Alex"
+          ]
+        },
+        {
+          "input": "Remember my preferred editor is Zed",
+          "action": "memory_saved",
+          "reply": "Remembered: my preferred editor is Zed.",
+          "entries": [
+            "my preferred editor: Zed"
+          ]
+        },
+        {
+          "input": "Help me with a logo for a neighborhood bakery",
+          "reply": "To help design a logo for your neighborhood bakery, I need to know what makes your bakery unique\u2014like your specialty breads, local ingredients, or community focus. For example, if you use sourdough starter from a local farm, that could inspire a logo with a wheat field or hands kneading dough. What\u2019s your bakery\u2019s main identity?",
+          "action": "chat"
+        },
+        {
+          "input": "I meant the typography",
+          "reply": "I see\u2014so you want to focus on the typography for the logo, not the overall design. What specific aspect of the typography are you working with? For example, is it about the font style (like handwritten vs. modern), the color scheme, or how the text flows with the logo elements?",
+          "action": "clarify"
+        }
+      ]
+    },
+    {
+      "phase": "second",
+      "restored_messages": 4,
+      "results": [
+        {
+          "input": "where did we leave off",
+          "action": "chat",
+          "reply": "Last time: I see\u2014so you want to focus on the typography for the logo, not the overall design. What specific aspect of the typography are you working with? For example, is it about the font style (like handwritten vs. modern), the color scheme, or how the text flows with the logo elements?"
+        },
+        {
+          "input": "Give me another example",
+          "reply": "Here\u2019s a concrete example: If your bakery uses a warm, rustic feel, try a handwritten font with a slight slant and soft curves\u2014like the 'Dancing Script' font but in a muted brown or beige. This creates a friendly, approachable vibe that matches neighborhood bakeries without being too cutesy.",
+          "action": "chat"
+        },
+        {
+          "input": "What's my name?",
+          "action": "memory_read",
+          "reply": "Your name is Alex.",
+          "source": "Explicitly saved local personal facts"
+        },
+        {
+          "input": "What is my preferred editor?",
+          "action": "memory_read",
+          "reply": "Your preferred editor is Zed.",
+          "source": "Explicitly saved local personal facts"
+        },
+        {
+          "input": "Update memory about my preferred editor to VS Code",
+          "action": "memory_saved",
+          "reply": "Updated: my preferred editor is VS Code.",
+          "entries": [
+            "my preferred editor: VS Code"
+          ]
+        },
+        {
+          "input": "repeat that",
+          "action": "chat",
+          "reply": "Updated: my preferred editor is VS Code.",
+          "source": "local tool",
+          "excerpt_only": true
+        }
+      ]
+    }
+  ]
+}
