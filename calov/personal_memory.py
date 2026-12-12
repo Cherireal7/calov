@@ -50,8 +50,12 @@ def handle(store, text):
         return {'action':'memory_read','reply':'; '.join(f'{r["name"]} is {r["value"]}' for r in facts[:5]) or 'You have no saved personal facts.', 'entries':[f'{r["name"]}: {r["value"]}' for r in facts]}
     match=re.fullmatch(r'what do you (?:remember|know) about (.+)',clean,re.I)
     if match:
+        resolved=store.resolve_memory_query(match[1])
+        if resolved['ambiguous']:
+            item=resolved['ambiguous'][0]
+            return {'action':'clarify','reply':'Did you mean '+ ' or '.join(item['candidates'])+'? I have more than one close match for '+item['input']+'.'}
         facts=store.relevant_facts(match[1],limit=8,include_core=False)
-        return {'action':'memory_read','reply':'; '.join(r['name']+': '+r['value'] for r in facts[:4]) or 'I have no saved fact matching that topic.', 'source':'Explicitly saved local personal facts', 'entries':[r['name']+': '+r['value'] for r in facts]}
+        return {'action':'memory_read','reply':'; '.join(r['name']+': '+r['value'] for r in facts[:4]) or 'I have no saved fact matching that topic.', 'source':'Explicitly saved local personal facts', 'matches':resolved['matches'], 'entries':[r['name']+': '+r['value'] for r in facts]}
     if re.match(r'^(?:remember\b|correct memory\b|update (?:the )?(?:saved )?memory\b)',clean,re.I):
         return {'action':'clarify','reply':'What should I save? Try: remember my preferred editor is Zed. For a timed alert, say remind me instead.'}
     return None

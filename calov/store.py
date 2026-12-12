@@ -252,10 +252,16 @@ class Store:
     def delete_alias(self,phrase):
         with self.connect() as db:return bool(db.execute('DELETE FROM aliases WHERE phrase=?',(phrase.casefold().strip().rstrip('.!?'),)).rowcount)
 
+    def resolve_memory_query(self,query):
+        from .memory_matching import resolve
+        return resolve(query,self.facts())
+
     def relevant_facts(self,query,limit=8,include_core=True):
         import re
         stop={'the','and','for','that','this','with','about','what','your','you','my','me','how','can','is','are','do','does','should','have','remember','know'}
-        words=set(re.findall(r"[^\W_]+",query.casefold()))-stop
+        resolved=self.resolve_memory_query(query)
+        words=set(re.findall(r"[^\W_]+",resolved['query'].casefold()))-stop
+        words-={item['input'] for item in resolved['ambiguous']}
         core={'work roles','primary language','assistant interaction','local processing preference'}
         ranked=[]
         for row in self.facts():

@@ -277,3 +277,10 @@ These commands work without model inference and survive restarting Calov:
 Facts use named fields and are saved only through supported explicit memory requests. Incomplete requests ask for clarification rather than becoming tasks. “Forget memory about …” still requires desktop approval. Clearing the conversation does not delete personal facts.
 
 After ten minutes of inactivity, recent dialogue remains available within the existing four-turn/24-hour bound, consistent with restarting. Task references, pending choices, reminders awaiting details and unconfirmed multi-action previews expire. A bare “make it urgent” without a current task reference asks which task instead of guessing from saved history. Contextless requests such as “why?” or “explain that” also ask which topic you mean. See the [process-restart test and limitations](tooling/evaluations/memory-basics/README.md).
+
+
+## Approximate names in memory
+
+Memory retrieval now uses bounded spelling similarity over saved fact-name terms: insertions, deletions, substitutions and transposed letters. For example, `Zewd` or `Zewde` can retrieve `ZEWED`, and `Mamta` can retrieve `Mamata`. Exact known terms take precedence. Close competing candidates produce clarification for explicit memory queries rather than silently selecting one. Short tokens and generic field words are excluded from approximate matching.
+
+Conversational follow-ups now receive relevant saved facts too. Matches are supplied as retrieval context while the original request remains unchanged; they never rewrite task titles, file paths, permission requests or executable actions. This is fuzzy lexical retrieval, not an embedding/vector index or model fine-tuning. It does not guarantee recognition of every phonetic variation. Validation includes 126 Python tests, a live local-model synthetic follow-up and a private local-profile retrieval check; no private facts are published.
