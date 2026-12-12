@@ -1,5 +1,6 @@
 import os
 import tempfile
+os.environ['CALOV_SEMANTIC_MEMORY']='0'
 os.environ['CALOV_DATA_DIR']=tempfile.mkdtemp(prefix='calov-test-')
 from fastapi.testclient import TestClient
 from calov.app import app, TOKEN
@@ -84,3 +85,15 @@ def test_diagnostics_identifies_voicestudio_outage_without_synthesizing():
   assert any(call.args[0]=='http://127.0.0.1:3900/health' for call in request.call_args_list)
   assert not any('audio/speech' in call.args[0] for call in request.call_args_list)
  finally:store.save_preferences(original)
+
+def test_semantic_diagnostics_reports_local_model_and_index():
+ import io,json
+ from unittest.mock import patch
+ import calov.app as backend
+ from calov.semantic_memory import SemanticMemory,MODEL
+ payload=json.dumps({'models':[{'name':backend.MODEL},{'name':MODEL}]}).encode()
+ response=io.BytesIO(payload);response.status=200
+ with patch.object(backend.store,'semantic',SemanticMemory(backend.store)),patch('calov.app.urlopen',return_value=response),patch('calov.mac_controls.handle',return_value={'action':'mac_control','reply':'output volume:50, output muted:false'}):
+  data=client.get('/api/diagnostics',headers=headers).json()
+ entry=next(c for c in data['checks'] if c['name']=='Semantic memory')
+ assert entry['ok'] and 'cached locally' in entry['detail']

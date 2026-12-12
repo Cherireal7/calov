@@ -34,7 +34,7 @@ OWNER_TOKEN_FILE=DATA/'owner-token'
 if not OWNER_TOKEN_FILE.exists():
     OWNER_TOKEN_FILE.write_text(secrets.token_urlsafe(32));OWNER_TOKEN_FILE.chmod(0o600)
 OWNER_TOKEN=OWNER_TOKEN_FILE.read_text().strip()
-store = Store(DATA / 'calov.sqlite3')
+store = Store(DATA / 'calov.sqlite3', semantic=os.environ.get('CALOV_SEMANTIC_MEMORY','1')=='1')
 WEB = Path(__file__).parent / 'web'
 MODEL_DIR = Path(os.environ.get('CALOV_MODELS_DIR', DATA / 'models'))
 DEFAULT_MODEL=json.loads((Path(__file__).resolve().parents[1]/'runtime.json').read_text())['model']
@@ -205,13 +205,18 @@ def request_status(ident:str):
 
 @app.get('/api/diagnostics')
 def diagnostics():
-    checks=[]
+    checks=[];available=[]
     try:
         with urlopen('http://127.0.0.1:11434/api/tags',timeout=2) as response:
             available=[item['name'] for item in json.load(response).get('models',[])]
         ready=MODEL in available
         checks.append({'name':'Local AI','ok':ready,'detail':'Configured model installed.' if ready else 'Configured model missing. Install it with Ollama before chatting.'})
     except (OSError,ValueError):checks.append({'name':'Local AI','ok':False,'detail':'Ollama is not responding. Restart Calov or start Ollama.'})
+    if store.semantic:
+        from .semantic_memory import MODEL as EMBEDDING_MODEL
+        with store.connect() as db:cached=db.execute('SELECT count(*) FROM fact_vectors WHERE model=?',(EMBEDDING_MODEL,)).fetchone()[0]
+        ready=EMBEDDING_MODEL in available and not store.semantic.last_error
+        checks.append({'name':'Semantic memory','ok':ready,'detail':f'{cached} saved-fact vectors cached locally. Keyword and fuzzy matching remain available.' if ready else 'Local semantic model is unavailable or had an error. Keyword and fuzzy memory matching remain available.'})
     language=store.preferences().speech_language
     model=MODEL_DIR/('ggml-base.en.bin' if language=='en' else 'ggml-small-q5_1.bin')
     ready=bool(shutil.which('whisper-cli') and shutil.which('ffmpeg') and model.exists())

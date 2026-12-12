@@ -26,6 +26,7 @@ python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.lock
 npm --prefix desktop ci
 ollama pull qwen3:4b
+ollama pull all-minilm:22m
 ```
 
 Download `ggml-base.en.bin` using the official [whisper.cpp model instructions](https://github.com/ggml-org/whisper.cpp/tree/master/models) into `~/Library/Application Support/Calov/models/`. Optional Amharic/auto transcription uses `ggml-small-q5_1.bin` in the same directory. Quality varies; multilingual support is experimental.
@@ -284,3 +285,12 @@ After ten minutes of inactivity, recent dialogue remains available within the ex
 Memory retrieval now uses bounded spelling similarity over saved fact-name terms: insertions, deletions, substitutions and transposed letters. For example, `Zewd` or `Zewde` can retrieve `ZEWED`, and `Mamta` can retrieve `Mamata`. Exact known terms take precedence. Close competing candidates produce clarification for explicit memory queries rather than silently selecting one. Short tokens and generic field words are excluded from approximate matching.
 
 Conversational follow-ups now receive relevant saved facts too. Matches are supplied as retrieval context while the original request remains unchanged; they never rewrite task titles, file paths, permission requests or executable actions. This is fuzzy lexical retrieval, not an embedding/vector index or model fine-tuning. It does not guarantee recognition of every phonetic variation. Validation includes 126 Python tests, a live local-model synthetic follow-up and a private local-profile retrieval check; no private facts are published.
+
+
+## Local semantic memory
+
+The voice service now combines keyword/fuzzy matching with **local semantic retrieval** over explicitly saved facts. Phrases such as “the wedding client's posting schedule” can retrieve relevant project memories without the project name. Follow-ups and repetition-repair prompts receive the same selected facts as the initial answer.
+
+Ollama `all-minilm:22m` creates embeddings locally; normalized vectors persist in the private SQLite `fact_vectors` table. Updated facts invalidate their vectors, and deleted facts remove them. Only saved facts are indexed—no automatic disk crawling or private-document ingestion. The existing context size, access boundaries and owner approvals remain enforced.
+
+If the model is absent or unavailable, Calov falls back to keyword/fuzzy search. Preferences → Diagnostics reports semantic-model availability and cached vector count. The embedding model unloads after requests to avoid occupying RAM indefinitely. Set `CALOV_SEMANTIC_MEMORY=0` before starting Calov to disable semantic retrieval. See [actual tests and limits](tooling/evaluations/semantic-memory/README.md): 7/8 fresh synthetic retrieval checks passed, including three unrelated-query rejections. This improves memory selection; it does not upgrade or fine-tune the conversational model.

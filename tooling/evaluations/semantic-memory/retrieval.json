@@ -1,0 +1,84 @@
+{
+  "model": "all-minilm:22m",
+  "scope": "Fresh synthetic paraphrases after initial threshold probes; tiny integration set, not a general semantic accuracy benchmark. No personal facts or files.",
+  "passed": 7,
+  "total": 8,
+  "results": [
+    {
+      "query": "weekly social deliverables for the bridal photographer",
+      "expected": "Orchid client",
+      "keyword_results": [
+        "Orchid client"
+      ],
+      "hybrid_results": [
+        "Orchid client"
+      ],
+      "passed": true,
+      "seconds": 0.57
+    },
+    {
+      "query": "which channel handles holiday reservations",
+      "expected": "Atlas tours",
+      "keyword_results": [],
+      "hybrid_results": [],
+      "passed": false,
+      "seconds": 0.271
+    },
+    {
+      "query": "brand visual identity colour",
+      "expected": "Acme branding",
+      "keyword_results": [],
+      "hybrid_results": [
+        "Acme branding"
+      ],
+      "passed": true,
+      "seconds": 0.27
+    },
+    {
+      "query": "preferred programming tool",
+      "expected": "Editor preference",
+      "keyword_results": [
+        "Editor preference"
+      ],
+      "hybrid_results": [
+        "Editor preference"
+      ],
+      "passed": true,
+      "seconds": 0.268
+    },
+    {
+      "query": "final output expected from the filmmaker",
+      "expected": "Video workflow",
+      "keyword_results": [],
+      "hybrid_results": [
+        "Video workflow"
+      ],
+      "passed": true,
+      "seconds": 0.268
+    },
+    {
+      "query": "how do black holes evaporate",
+      "expected": null,
+      "keyword_results": [],
+      "hybrid_results": [],
+      "passed": true,
+      "seconds": 0.271
+    },
+    {
+      "query": "ingredients for sourdough starter",
+      "expected": null,
+      "keyword_results": [],
+      "hybrid_results": [],
+      "passed": true,
+      "seconds": 0.269
+    },
+    {
+      "query": "how long does a giraffe sleep",
+      "expected": null,
+      "keyword_results": [],
+      "hybrid_results": [],
+      "passed": true,
+      "seconds": 0.27
+    }
+  ]
+}

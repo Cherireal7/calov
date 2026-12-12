@@ -1,0 +1,8 @@
+{
+  "query": "What should I deliver weekly for the bridal photography customer?",
+  "result": {
+    "reply": "For your Orchid client (wedding photography), you deliver two reels and three posts weekly. This is based on their specified workflow: 'Wedding photography and social media. Deliver two reels and three posts every week.'",
+    "action": "chat"
+  },
+  "synthetic": true
+}

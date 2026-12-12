@@ -10,7 +10,7 @@ def now():
 
 
 class Store:
-    def __init__(self, path):
+    def __init__(self, path, semantic=False):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         with self.connect() as db:
@@ -35,9 +35,12 @@ class Store:
             CREATE TABLE IF NOT EXISTS conversations(id INTEGER PRIMARY KEY, user_text TEXT NOT NULL, assistant_text TEXT NOT NULL, created TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS aliases(phrase TEXT PRIMARY KEY, expansion TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS facts(name TEXT PRIMARY KEY, value TEXT NOT NULL, updated TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS fact_vectors(name TEXT REFERENCES facts(name) ON DELETE CASCADE,model TEXT NOT NULL,content_hash TEXT NOT NULL,vector TEXT NOT NULL,PRIMARY KEY(name,model));
             PRAGMA user_version=4;
             ''')
         self.path.chmod(0o600)
+        from .semantic_memory import SemanticMemory
+        self.semantic=SemanticMemory(self) if semantic else None
 
     def connect(self):
         db = sqlite3.connect(self.path, timeout=10)
@@ -239,6 +242,7 @@ class Store:
             if not db.execute('SELECT 1 FROM facts WHERE name=?',(name,)).fetchone() and db.execute('SELECT count(*) FROM facts').fetchone()[0]>=100:
                 raise ValueError('Personal memory is full; remove a fact first')
             db.execute('INSERT INTO facts VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET value=excluded.value,updated=excluded.updated',(name,value,now()))
+            db.execute('DELETE FROM fact_vectors WHERE name=?',(name,))
 
     def facts(self):
         with self.connect() as db:return [dict(r) for r in db.execute('SELECT * FROM facts ORDER BY updated DESC LIMIT 100')]
@@ -258,15 +262,19 @@ class Store:
 
     def relevant_facts(self,query,limit=8,include_core=True):
         import re
-        stop={'the','and','for','that','this','with','about','what','your','you','my','me','how','can','is','are','do','does','should','have','remember','know'}
+        stop={'the','and','for','that','this','with','about','what','your','you','my','me','how','can','is','are','do','does','should','have','remember','know','i','in','to','a','an','it','of','on','at','which','our','we','would','could','please'}
         resolved=self.resolve_memory_query(query)
         words=set(re.findall(r"[^\W_]+",resolved['query'].casefold()))-stop
         words-={item['input'] for item in resolved['ambiguous']}
         core={'work roles','primary language','assistant interaction','local processing preference'}
+        facts=self.facts()
+        semantic=dict((name,score) for score,name in self.semantic.search(resolved['query'],facts)) if self.semantic and not resolved['ambiguous'] else {}
+        if self.semantic:facts=self.facts() # Embedding can overlap an explicit update/forget.
         ranked=[]
-        for row in self.facts():
+        for row in facts:
             terms=set(re.findall(r"[^\W_]+",(row['name']+' '+row['value']).casefold()))
-            score=len(words & terms)
+            name_terms=set(re.findall(r"[^\W_]+",row['name'].casefold()))
+            score=len(words & terms)+2*len(words & name_terms)+4*semantic.get(row['name'],0)
             if score or (include_core and row['name'] in core):ranked.append((score,row))
         ranked.sort(key=lambda item:(-item[0],item[1]['name']))
         result=[];budget=2400
