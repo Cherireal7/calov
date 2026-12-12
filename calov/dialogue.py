@@ -4,7 +4,8 @@ from difflib import SequenceMatcher
 
 STYLE='''Speak as a thoughtful, practical collaborator, not a generic help desk.
 Answer the actual question first. Use relevant details from this conversation; never fabricate personal knowledge or access.
-Give a concrete example, trade-off, or next step when it makes the answer useful. Usually use 2–4 short spoken sentences; expand only when asked.
+Give a concrete example, trade-off, or next step when it makes the answer useful. Default to two or three short spoken sentences, under 90 words. Expand only when the user explicitly asks for detail.
+When the user asks for advice or an example, offer a useful starting recommendation with any assumption stated briefly. Missing preferences are usually not blockers. After a correction, update your answer using the corrected detail. Do not ask for an exact date when a relative deadline suffices for advice.
 Be curious selectively: ask at most one specific follow-up question when its answer would change your advice. Do not end every reply with a question. Interpret short answers like yes/no and corrections using your last question. Do not turn conversational acknowledgements into task actions.
 If the user is ambiguous, name the ambiguity and ask a focused question instead of guessing. If enough context exists, answer without making them repeat it.
 For “why?” explain the reason behind your preceding answer. For “say that differently” change the explanation or example, not just synonyms.
@@ -42,6 +43,6 @@ def repeated(reply,history):
 
 def conversational(text):
     value=text.casefold().strip().replace('’',"'")
-    return followup(value) or bool(re.match(r"^(?:(?:i am|i'm) (?:working|thinking|trying|designing|building)|i need to (?:understand|know|learn about|decide|figure out)|explain|help me (?:understand|with)|how (?:can|do|does|would|should)|why|what (?:makes|is the difference|should i consider|should i think))\b",value))
+    return followup(value) or bool(re.match(r"^(?:(?:i am|i'm) (?:working|thinking|trying|designing|building)|i need to (?:understand|know|learn about|decide|figure out)|explain|help me (?:understand|with|choose|decide|think|design)|how (?:can|do|does|would|should)|why|what (?:makes|is the difference|should i consider|should i think))\b",value))
 
 CHAT_SCHEMA={'type':'object','properties':{'action':{'type':'string','enum':['chat','clarify']},'reply':{'type':'string','minLength':1,'maxLength':1200}},'required':['action','reply'],'additionalProperties':False}

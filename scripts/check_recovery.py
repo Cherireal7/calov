@@ -9,7 +9,7 @@ with sync_playwright() as p:
  def answer(route):
   turns.append(route.request.post_data_json)
   route.fulfill(json={'action':'chat','reply':'Your written answer remains available.'})
- page.route('**/api/conversation',answer)
+ page.route('**/api/conversation{,/stream}',answer)
  page.route('**/api/speech',lambda r:r.fulfill(status=503,json={'detail':'Synthetic speech failure'}))
  page.route('**/api/requests/**',lambda r:r.fulfill(json={'status':'complete','result':{'action':'chat','reply':'Your written answer remains available.'}}))
  page.route('**/api/diagnostics',lambda r:r.fulfill(json={'checks':[{'name':'Local service','ok':True,'detail':'Connected.'}]}))

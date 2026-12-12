@@ -8,7 +8,7 @@ with sync_playwright() as p:
  page.route('**/api/transcribe',lambda r:r.fulfill(json={'text':next(transcripts)}))
  def turn(route):
   turns.append(route.request.post_data_json);route.fulfill(json={'action':'microphone_mute' if route.request.post_data_json['text']=='stop listening.' else 'chat','reply':'Test response.'})
- page.route('**/api/conversation',turn)
+ page.route('**/api/conversation{,/stream}',turn)
  page.goto('http://127.0.0.1:8765/voice')
  page.get_by_role('button',name='Enable microphone',exact=True).click();page.wait_for_function('() => enabled && !!stream')
  page.evaluate('() => {speak=async()=>{};}')

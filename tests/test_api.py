@@ -97,3 +97,22 @@ def test_semantic_diagnostics_reports_local_model_and_index():
   data=client.get('/api/diagnostics',headers=headers).json()
  entry=next(c for c in data['checks'] if c['name']=='Semantic memory')
  assert entry['ok'] and 'cached locally' in entry['detail']
+
+def test_stream_actions_and_replay_are_atomic():
+ import uuid,json
+ from calov.app import store
+ body={'text':'add a task to verify stream deduplication','request_id':uuid.uuid4().hex}
+ first=client.post('/api/conversation/stream',headers=headers,json=body)
+ events=[json.loads(line) for line in first.text.splitlines()]
+ assert first.status_code==200 and [e['type'] for e in events]==['done']
+ second=client.post('/api/conversation/stream',headers=headers,json=body)
+ assert second.text==first.text
+ assert sum(t['title']=='verify stream deduplication' for t in store.snapshot()['tasks'])==1
+ assert client.post('/api/conversation/stream',headers=headers,json={'text':'hello'}).status_code==400
+
+def test_stream_critical_action_has_no_provisional_confirmation():
+ import uuid,json
+ response=client.post('/api/conversation/stream',headers=headers,json={'text':'forget my project notes','request_id':uuid.uuid4().hex})
+ events=[json.loads(line) for line in response.text.splitlines()]
+ assert [e['type'] for e in events]==['done']
+ assert events[0]['result']['action']=='approval_required'

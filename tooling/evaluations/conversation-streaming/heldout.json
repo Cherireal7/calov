@@ -1,0 +1,61 @@
+{
+  "model": "qwen3:4b",
+  "results": [
+    {
+      "input": "Help me choose between editing a wedding reel and revising a logo. The reel is due tonight.",
+      "reply": "You have a tight deadline for the wedding reel (due tonight), so I'd prioritize editing the reel first. The logo revision can wait until after the reel is done. This ensures you meet the urgent deadline while still addressing the logo later.",
+      "action": "chat",
+      "seconds": 6.86,
+      "no_tasks": true
+    },
+    {
+      "input": "Actually, the reel is due in ten days. The logo is due tomorrow.",
+      "reply": "Okay, I see the deadline for the wedding reel is actually ten days from now, and the logo is due tomorrow. That changes things\u2014since the logo has a tighter deadline, I'd recommend revising the logo first to meet that urgent requirement. The reel can be handled after the logo is done.",
+      "action": "clarify",
+      "seconds": 2.32,
+      "no_tasks": true
+    },
+    {
+      "input": "Help me with an onboarding screen",
+      "reply": "To help you build an effective onboarding screen, I need to know what kind of onboarding you're creating\u2014like a mobile app, web app, or SaaS product. Could you clarify the platform and any specific goals you want to achieve with the onboarding flow?",
+      "action": "chat",
+      "seconds": 2.17,
+      "no_tasks": true
+    },
+    {
+      "input": "I mean the password reset screen",
+      "reply": "Ah, I see\u2014so you're looking for a password reset screen specifically. For that, I'd recommend starting with a clear email input field and a 'Send Reset Link' button. This keeps it simple and avoids common pitfalls like password recovery loops. Do you have any constraints, like whether you want to include a password reset link or just a confirmation step?",
+      "action": "clarify",
+      "seconds": 2.8,
+      "no_tasks": true
+    },
+    {
+      "input": "No, the email confirmation message after resetting it",
+      "reply": "Got it\u2014so you want the email confirmation message that users receive after successfully resetting their password. For that, I'd suggest a concise, friendly message like: 'Your password has been reset! Please check your email for a confirmation link to complete the reset.' This avoids confusion and guides users without extra steps. Do you need to include any specific details like a link expiration time or error handling?",
+      "action": "chat",
+      "seconds": 5.22,
+      "no_tasks": true
+    },
+    {
+      "input": "Help me understand an API timeout",
+      "reply": "An API timeout occurs when a request to an API takes longer than the server allows. For example, if your app waits for a response from a payment gateway that takes 5 seconds but the server sets a 3-second timeout, the request gets cut off. This usually happens due to network delays, slow server processing, or high traffic. To fix it, you could increase the timeout value in your code or add retry logic for transient errors.",
+      "action": "chat",
+      "seconds": 3.46,
+      "no_tasks": true
+    },
+    {
+      "input": "I meant a database connection timeout",
+      "reply": "Ah, I see\u2014database connection timeout specifically. That's when your app can't establish a connection to the database within the allowed time. For example, if your app tries to connect to a PostgreSQL server but the network is slow and the timeout is set to 5 seconds, it might fail after 3 seconds. This often happens due to network issues, database server overload, or firewall rules. To handle it, you could increase the timeout value in your database configuration or check network connectivity.",
+      "action": "clarify",
+      "seconds": 3.7,
+      "no_tasks": true
+    },
+    {
+      "input": "Make it shorter",
+      "reply": "Database connection timeout: your app fails to connect to the database within the set time (e.g., 5s timeout, connection takes 3s). Fix: increase timeout or check network.",
+      "action": "chat",
+      "seconds": 1.8,
+      "no_tasks": true
+    }
+  ]
+}

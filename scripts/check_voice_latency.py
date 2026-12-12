@@ -10,7 +10,7 @@ with sync_playwright() as p:
  def transcribe(r):
   requests.append(r.request.post_data_buffer);r.fulfill(json={'text':'hello'})
  page.route('**/api/transcribe',transcribe)
- page.route('**/api/conversation',lambda r:r.fulfill(json={'reply':'Hello.'}))
+ page.route('**/api/conversation{,/stream}',lambda r:r.fulfill(json={'reply':'Hello.'}))
  page.goto('http://127.0.0.1:8765/voice')
  page.evaluate('''() => {const original=window.fetch;window.fetch=(url,options)=>url==='/api/speech'?new Promise((resolve,reject)=>{options.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')));}):original(url,options);}''')
  page.get_by_role('button',name='Talk now or interrupt',exact=True).click()

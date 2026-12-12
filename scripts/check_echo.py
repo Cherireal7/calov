@@ -6,7 +6,7 @@ with sync_playwright() as p:
  page.route('**/api/preferences',lambda r:r.fulfill(json={'wake_enabled':False,'quiet_now':True,'speech_pause_ms':1400}))
  def transcript(r):transcripts.append(1);r.fulfill(json={'text':'Added review the website design.'})
  def turn(r):turns.append(1);r.fulfill(json={'reply':'Okay.'})
- page.route('**/api/transcribe',transcript);page.route('**/api/conversation',turn)
+ page.route('**/api/transcribe',transcript);page.route('**/api/conversation{,/stream}',turn)
  page.route('**/api/speech',lambda r:r.fulfill(status=503,body='unavailable'))
  page.goto('http://127.0.0.1:8765/voice');page.get_by_role('button',name='Enable microphone',exact=True).click();page.wait_for_function('() => enabled && !!stream')
  page.evaluate("() => {lastSpokenText='Added review the website design.';playbackEnded=Date.now();begin();}")

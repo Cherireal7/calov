@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError
 
 from fastapi import FastAPI, HTTPException, Request as WebRequest
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from typing import Literal
@@ -198,6 +198,34 @@ def voice_conversation(command: Command):
         result=conversation.turn(command.text)
         if command.request_id:store.finish_request(command.request_id,result)
         return result
+
+@app.post('/api/conversation/stream')
+def stream_conversation(command:Command):
+    import queue,threading
+    if not command.request_id:raise HTTPException(400,'Streaming requests require a request ID.')
+    fresh,row=store.begin_request(command.request_id,command.text)
+    if not fresh:
+        if row['status']=='complete':
+            result=json.loads(row['result']);result.pop('spoken_prefix',None)
+            return StreamingResponse(iter([json.dumps({'type':'done','result':result})+'\n']),media_type='application/x-ndjson')
+        raise HTTPException(409,'This request may still be running. Check its result before repeating it.')
+    events=queue.Queue()
+    def run():
+        try:
+            with conversation.lock:
+                result=conversation.stream_turn(command.text,lambda text:events.put({'type':'sentence','text':text}))
+                store.finish_request(command.request_id,result)
+            events.put({'type':'done','result':result})
+        except Exception:
+            events.put({'type':'error','message':'The response was interrupted. Check the last result before repeating an action.'})
+        finally:events.put(None)
+    threading.Thread(target=run,daemon=True).start()
+    def body():
+        while True:
+            event=events.get()
+            if event is None:return
+            yield json.dumps(event)+'\n'
+    return StreamingResponse(body(),media_type='application/x-ndjson',headers={'Cache-Control':'no-store'})
 
 @app.get('/api/requests/{ident}')
 def request_status(ident:str):

@@ -36,7 +36,9 @@ class Store:
             CREATE TABLE IF NOT EXISTS aliases(phrase TEXT PRIMARY KEY, expansion TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS facts(name TEXT PRIMARY KEY, value TEXT NOT NULL, updated TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS fact_vectors(name TEXT REFERENCES facts(name) ON DELETE CASCADE,model TEXT NOT NULL,content_hash TEXT NOT NULL,vector TEXT NOT NULL,PRIMARY KEY(name,model));
-            PRAGMA user_version=4;
+            CREATE TABLE IF NOT EXISTS note_documents(path TEXT PRIMARY KEY,content_hash TEXT NOT NULL,mtime_ns INTEGER NOT NULL,size INTEGER NOT NULL,indexed_at TEXT NOT NULL,characters INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS note_chunks(id INTEGER PRIMARY KEY,path TEXT REFERENCES note_documents(path) ON DELETE CASCADE,position INTEGER NOT NULL,content TEXT NOT NULL,model TEXT NOT NULL,vector TEXT);
+            PRAGMA user_version=5;
             ''')
         self.path.chmod(0o600)
         from .semantic_memory import SemanticMemory

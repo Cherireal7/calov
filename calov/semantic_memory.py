@@ -18,8 +18,8 @@ def normalize(vector):
 class SemanticMemory:
     def __init__(self,store):
         self.store=store;self.lock=threading.Lock();self.retry_after=0;self.last_error=None
-    def embed(self,texts):
-        request=Request('http://127.0.0.1:11434/api/embed',data=json.dumps({'model':MODEL,'input':texts,'truncate':False,'keep_alive':0}).encode(),headers={'Content-Type':'application/json'})
+    def embed(self,texts,truncate=False):
+        request=Request('http://127.0.0.1:11434/api/embed',data=json.dumps({'model':MODEL,'input':texts,'truncate':truncate,'keep_alive':0}).encode(),headers={'Content-Type':'application/json'})
         with build_opener(NoRedirect()).open(request,timeout=4) as response:
             raw=response.read(2000001)
         if len(raw)>2000000:raise ValueError('Oversized vector response')

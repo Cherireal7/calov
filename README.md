@@ -291,6 +291,20 @@ Conversational follow-ups now receive relevant saved facts too. Matches are supp
 
 The voice service now combines keyword/fuzzy matching with **local semantic retrieval** over explicitly saved facts. Phrases such as “the wedding client's posting schedule” can retrieve relevant project memories without the project name. Follow-ups and repetition-repair prompts receive the same selected facts as the initial answer.
 
-Ollama `all-minilm:22m` creates embeddings locally; normalized vectors persist in the private SQLite `fact_vectors` table. Updated facts invalidate their vectors, and deleted facts remove them. Only saved facts are indexed—no automatic disk crawling or private-document ingestion. The existing context size, access boundaries and owner approvals remain enforced.
+Ollama `all-minilm:22m` creates embeddings locally; normalized vectors persist in the private SQLite `fact_vectors` table. Updated facts invalidate their vectors, and deleted facts remove them. Saved facts are indexed automatically; project documents require explicit selection as described below. No automatic disk crawling runs. The existing context size, access boundaries and owner approvals remain enforced.
 
 If the model is absent or unavailable, Calov falls back to keyword/fuzzy search. Preferences → Diagnostics reports semantic-model availability and cached vector count. The embedding model unloads after requests to avoid occupying RAM indefinitely. Set `CALOV_SEMANTIC_MEMORY=0` before starting Calov to disable semantic retrieval. See [actual tests and limits](tooling/evaluations/semantic-memory/README.md): 7/8 fresh synthetic retrieval checks passed, including three unrelated-query rejections. This improves memory selection; it does not upgrade or fine-tune the conversational model.
+
+## Selected project notes and earlier spoken replies
+
+Calov can index documents you explicitly select while read-only file access is enabled:
+
+- Read a document, then say **“Index this file.”** You can also say **“Index document”** followed by its path.
+- **“List my project notes”** shows indexed filenames and dates.
+- **“Forget my project notes”** requests desktop owner confirmation, removes indexed excerpts and vectors, clears active context, and redacts cached note-based answers. Original files stay untouched.
+
+The local SQLite index combines keyword matching and local embeddings. It supports up to 20 selected documents, each capped at 12,000 characters and 32 overlapping excerpts. Embedding input may be truncated to the small encoder’s token limit; the original bounded excerpt is retained. Retrieval supplies at most two excerpts with source paths and indexing dates. Changed or removed sources are excluded using modification time and size; re-index after edits. These are snapshots, not proof of current deployment state. No automatic folder crawl runs. Protected paths remain excluded, and disabling file access disables note retrieval. Note-derived conversation stays transient rather than entering saved chat history; the request-result cache is still used for interruption recovery and is redacted when notes are forgotten.
+
+Conversational replies can now stream complete sentences to local speech synthesis before full generation finishes. Task execution and owner approval still return validated results, without provisional action confirmations. Interrupting stops playback and drops queued sentences; the server may finish and cache the answer, so use **Check last result** after an interrupted action rather than resubmitting it. If the model’s JSON field order does not permit early sentence extraction, Calov waits for the complete response. Speech synthesis still takes time and can fall back to macOS speech.
+
+Conversation routing now treats “help me choose/decide/design” as advice, and guidance encourages using corrections and offering useful starting recommendations. This is application guidance, **not new model-weight training**. Live tests still find reasoning mistakes and unnecessary questions; factual and technical advice needs review. See [conversation and streaming checks](tooling/evaluations/conversation-streaming/README.md).

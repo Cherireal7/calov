@@ -1,0 +1,44 @@
+{
+  "scope": "Synthetic text to real Ollama stream and VoiceStudio WAV; no microphone or speaker test.",
+  "results": [
+    {
+      "input": "Help me understand why an API request needs a timeout",
+      "first_sentence": 1.129,
+      "complete_seconds": 2.774,
+      "first_audio": {
+        "seconds": 4.321,
+        "bytes": 343086,
+        "provider": "voicestudio",
+        "fallback": ""
+      },
+      "reply": "An API request needs a timeout to prevent the request from hanging indefinitely if the server takes too long to respond. Without a timeout, the client could be stuck waiting forever, which wastes resources and can cause system instability. For example, if a server is slow or unresponsive, a timeout ensures the client stops waiting and handles the error gracefully instead of blocking the entire application.",
+      "prefix_matches": true
+    },
+    {
+      "input": "Help me with a mobile checkout address form",
+      "first_sentence": 1.363,
+      "complete_seconds": 2.333,
+      "first_audio": {
+        "seconds": 4.053,
+        "bytes": 421530,
+        "provider": "voicestudio",
+        "fallback": ""
+      },
+      "reply": "To help design a mobile checkout address form, I need to know your priority: speed (fewer fields), accuracy (clear labels), or compliance (required fields). For example, if you want speed, a form with street, city, and postal code might work best for most users. What's your main goal?",
+      "prefix_matches": true
+    },
+    {
+      "input": "How should I structure a client design handoff?",
+      "first_sentence": 2.395,
+      "complete_seconds": 3.771,
+      "first_audio": {
+        "seconds": 7.027,
+        "bytes": 681504,
+        "provider": "voicestudio",
+        "fallback": ""
+      },
+      "reply": "For a client design handoff, structure it with clear sections: 1) Design assets (files, links), 2) Specifications (colors, fonts, dimensions), 3) Usage notes (how to implement), 4) Client responsibilities (what they need to do next). Keep it concise\u2014clients often skip details, so prioritize what\u2019s critical for their immediate action. For example, if they\u2019re building a website, specify the exact color codes and font sizes to avoid rework.",
+      "prefix_matches": true
+    }
+  ]
+}
