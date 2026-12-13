@@ -1,0 +1,61 @@
+{
+  "model": "qwen3:8b-q4_K_M",
+  "results": [
+    {
+      "input": "Help me choose between editing a wedding reel and revising a logo. The reel is due tonight.",
+      "reply": "The wedding reel is due tonight, so prioritize that. Revising the logo can wait. If you need help with the reel, I\u2019m here to assist.",
+      "action": "chat",
+      "seconds": 3.69,
+      "no_tasks": true
+    },
+    {
+      "input": "Actually, the reel is due in ten days. The logo is due tomorrow.",
+      "reply": "Got it \u2014 the logo is due tomorrow, so that\u2019s the urgent task. Let\u2019s focus on that first. If you need help refining the logo, I\u2019m here to assist.",
+      "action": "clarify",
+      "seconds": 4.73,
+      "no_tasks": true
+    },
+    {
+      "input": "Help me with an onboarding screen",
+      "reply": "What's the main goal of the onboarding screen? For example, is it to explain features, guide through setup, or introduce the product's value?",
+      "action": "chat",
+      "seconds": 1.96,
+      "no_tasks": true
+    },
+    {
+      "input": "I mean the password reset screen",
+      "reply": "Got it\u2014password reset screen. Let me focus on that. What's the user's main challenge here? For example, are they struggling with remembering their password, or is the process unclear?",
+      "action": "clarify",
+      "seconds": 2.34,
+      "no_tasks": true
+    },
+    {
+      "input": "No, the email confirmation message after resetting it",
+      "reply": "Got it\u2014email confirmation after password reset. Let me focus on that. What's the user's main challenge here? For example, are they struggling to find the email, or is the message unclear?",
+      "action": "chat",
+      "seconds": 2.48,
+      "no_tasks": true
+    },
+    {
+      "input": "Help me understand an API timeout",
+      "reply": "An API timeout occurs when a request takes longer than the allowed time to respond. This can happen due to server overload, network issues, or slow processing. To resolve it, check if the server is responsive, reduce request payload size, or implement retries with exponential backoff.",
+      "action": "clarify",
+      "seconds": 3.05,
+      "no_tasks": true
+    },
+    {
+      "input": "I meant a database connection timeout",
+      "reply": "Got it \u2014 a database connection timeout happens when the database takes too long to accept a connection. This could be due to high load, firewall rules, or misconfigured connection settings. Check if the database is reachable and adjust timeout settings in your application or connection string if needed.",
+      "action": "clarify",
+      "seconds": 3.03,
+      "no_tasks": true
+    },
+    {
+      "input": "Make it shorter",
+      "reply": "A database connection timeout means the DB didn\u2019t respond in time. Check if the DB is online, firewall rules are clear, and adjust timeout settings in your app or connection string.",
+      "action": "chat",
+      "seconds": 2.18,
+      "no_tasks": true
+    }
+  ]
+}

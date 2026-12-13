@@ -1,0 +1,67 @@
+{
+  "scope": "Three sequential warm turns per model, same prompt/code/context, no accounts or microphone. Small sample; not a general intelligence score.",
+  "results": [
+    {
+      "model": "qwen3:4b",
+      "loaded_bytes": 3181631242,
+      "median_seconds": 2.325,
+      "turns": [
+        {
+          "input": "Help me choose between a report due tonight and a portfolio update with no deadline.",
+          "reply": "You have a report due tonight and a portfolio update with no deadline. Which one has higher priority for you? If it's the report, focus on completing it first since it has a hard deadline. If the portfolio update is more important, start that instead.",
+          "action": "chat",
+          "seconds": 2.427,
+          "first_sentence_seconds": 1.507,
+          "no_task_writes": true
+        },
+        {
+          "input": "Actually, the report is due next month. The portfolio is due tomorrow.",
+          "reply": "I see\u2014so the report is due next month, but the portfolio is due tomorrow. That means the portfolio has the immediate deadline. Prioritize finishing the portfolio update first since it's due tomorrow. The report can wait until next month.",
+          "action": "clarify",
+          "seconds": 1.699,
+          "first_sentence_seconds": 0.895,
+          "no_task_writes": true
+        },
+        {
+          "input": "Help me understand why a database connection can time out.",
+          "reply": "A database connection times out when the server stops responding within a set timeout period. This usually happens due to network issues, server overload, or the client waiting too long for a response. For example, if your app is trying to connect to a remote database over a slow network, the connection might time out after 30 seconds. Check your network stability or server status to resolve it.",
+          "action": "chat",
+          "seconds": 2.325,
+          "first_sentence_seconds": 0.809,
+          "no_task_writes": true
+        }
+      ]
+    },
+    {
+      "model": "qwen3:8b-q4_K_M",
+      "loaded_bytes": 5586592726,
+      "median_seconds": 3.474,
+      "turns": [
+        {
+          "input": "Help me choose between a report due tonight and a portfolio update with no deadline.",
+          "reply": "Focus on the report due tonight. It has a clear deadline, while the portfolio update is optional. Completing the report ensures you meet a concrete obligation, reducing last-minute stress.",
+          "action": "chat",
+          "seconds": 3.694,
+          "first_sentence_seconds": 2.957,
+          "no_task_writes": true
+        },
+        {
+          "input": "Actually, the report is due next month. The portfolio is due tomorrow.",
+          "reply": "Got it\u2014the portfolio is due tomorrow, and the report is due next month. Since the portfolio has an imminent deadline, prioritize that to avoid last-minute stress. The report can wait until closer to its due date.",
+          "action": "clarify",
+          "seconds": 2.636,
+          "first_sentence_seconds": 1.389,
+          "no_task_writes": true
+        },
+        {
+          "input": "Help me understand why a database connection can time out.",
+          "reply": "A database connection can time out if the server closes the connection after a period of inactivity, or if the network connection is interrupted. This often happens when the application doesn't send or receive data for too long, triggering the server's idle timeout. To prevent this, ensure the connection is reused or periodically refreshed.",
+          "action": "chat",
+          "seconds": 3.474,
+          "first_sentence_seconds": 1.86,
+          "no_task_writes": true
+        }
+      ]
+    }
+  ]
+}

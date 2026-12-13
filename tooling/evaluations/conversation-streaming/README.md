@@ -28,3 +28,5 @@ CALOV_SEMANTIC_MEMORY=0 .venv/bin/python -m scripts.evaluate_streaming
 ```
 
 The live scripts require local Ollama; streaming audio additionally uses the running VoiceStudio service with macOS fallback. Generated audio is not played. Browser scripts require the Calov server and Chrome. Reports use synthetic conversations and disposable databases. Public results: [dialogue](dialogue.json), [held-out corrections](heldout.json), [stream timings](latency.json).
+
+Update, 14 December: the larger-model download and evaluation are complete. See the [8B review](../qwen8-review/README.md); 4B remains the default after the comparison.

@@ -1,0 +1,45 @@
+{
+  "model": "qwen3:8b-q4_K_M",
+  "scope": "Synthetic text to real Ollama stream and VoiceStudio WAV; no microphone or speaker test.",
+  "results": [
+    {
+      "input": "Help me understand why an API request needs a timeout",
+      "first_sentence": 1.544,
+      "complete_seconds": 2.957,
+      "first_audio": {
+        "seconds": 10.28,
+        "bytes": 330132,
+        "provider": "voicestudio",
+        "fallback": ""
+      },
+      "reply": "An API request needs a timeout to prevent your app from hanging indefinitely if the server doesn't respond. For example, if a server is down, a timeout ensures your app recovers quickly instead of waiting forever. This keeps your app responsive and avoids resource leaks.",
+      "prefix_matches": true
+    },
+    {
+      "input": "Help me with a mobile checkout address form",
+      "first_sentence": 2.035,
+      "complete_seconds": 4.209,
+      "first_audio": {
+        "seconds": 6.307,
+        "bytes": 258114,
+        "provider": "voicestudio",
+        "fallback": ""
+      },
+      "reply": "For a mobile checkout address form, keep fields minimal\u2014street, city, state, ZIP. Use auto-fill where possible. If you need a specific example or want to test it, let me know how you want it structured.",
+      "prefix_matches": true
+    },
+    {
+      "input": "How should I structure a client design handoff?",
+      "first_sentence": 2.419,
+      "complete_seconds": 5.429,
+      "first_audio": {
+        "seconds": 5.989,
+        "bytes": 178746,
+        "provider": "voicestudio",
+        "fallback": ""
+      },
+      "reply": "Structure the handoff with a clear overview, then layer details. Start with a mood board or style guide to set the visual tone. Next, organize components into reusable modules. Finally, include interactive states and animations. This ensures clarity and reduces rework.",
+      "prefix_matches": true
+    }
+  ]
+}
