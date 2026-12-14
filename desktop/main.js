@@ -44,6 +44,11 @@ app.whenReady().then(async()=>{
  window.webContents.on('render-process-gone',async()=>{if(stopping)return;const answer=await dialog.showMessageBox({type:'error',title:'Calov needs to reload',message:'The voice interface stopped unexpectedly.',detail:'Your saved tasks remain intact. Reloading will not repeat a previous command.',buttons:['Reload','Stop Calov'],defaultId:0,cancelId:1});if(answer.response===0&&window&&!window.isDestroyed())await window.loadURL(URL+'/voice');else await stopCalov();});
  window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
  window.webContents.on('will-navigate',(event,url)=>{if(url!==URL+'/voice')event.preventDefault();});
+ ipcMain.handle('audio-source',async(event,kind)=>{
+  if(event.sender!==window.webContents||!['transcribe','narrate'].includes(kind))throw Error('Invalid audio request');
+  const result=await dialog.showOpenDialog(window,{title:kind==='transcribe'?'Choose a recording':'Choose a narration script',properties:['openFile'],filters:[{name:kind==='transcribe'?'Recordings':'Text scripts',extensions:kind==='transcribe'?['wav','mp3','m4a','ogg','flac','mp4','mov','webm']:['txt','md']}]});
+  return result.canceled?null:result.filePaths[0];
+ });
  ipcMain.handle('microphone-permission',async(event)=>{
   if(event.sender!==window.webContents)throw Error('Untrusted sender');
   return process.platform!=='darwin'||await systemPreferences.askForMediaAccess('microphone');

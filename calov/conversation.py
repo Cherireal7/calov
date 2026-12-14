@@ -42,6 +42,8 @@ class Conversation:
         self.planner=Planner(self)
         from .approvals import Approvals
         self.approvals=Approvals(self)
+        from .audio_studio import AudioStudio
+        self.audio_studio=AudioStudio(self.store,self.model,self.files)
         self.history=self.store.recent_context()
         if self.history:self.last_turn=time.monotonic()
 
@@ -466,6 +468,18 @@ Last referenced task: {self.last_task}
                 if not value:return {'action':'clarify','reply':'Read a document first, or say index file followed by its path.'}
                 try:return notes.index(value)
                 except (OSError,ValueError):return {'action':'clarify','reply':'I could not index that source. Enable read-only file access and choose a readable, unprotected document under your home folder.'}
+            if lower in ('transcribe a recording','analyze a recording','choose a recording','narrate a script','choose a narration script'):
+                return {'action':'audio_pick','kind':'narrate' if 'script' in lower else 'transcribe','reply':'Choose the source file. I will process it locally in the background.'}
+            if lower in ('list narrator voices','show narrator voices'):
+                return {'action':'narrators','reply':'Available narrators: '+', '.join(self.audio_studio.profiles())+'. These are English voices.','entries':[name+' — '+v['model']+' / '+v['voice'] for name,v in self.audio_studio.profiles().items()]}
+            if lower in ('check my audio job','check audio job','review audio tasks'):
+                try:return self.audio_studio.preview_tasks(self) if lower=='review audio tasks' else self.audio_studio.status()
+                except ValueError as e:return {'action':'clarify','reply':str(e)}
+            audio_match=re.fullmatch(r'(?:transcribe|analyze) (?:recording|audio) (.+)',clean,re.I)
+            narration_match=re.fullmatch(r'narrate (?:script|file) (.+?)(?: with (calov|business|documentary))?',clean,re.I)
+            if audio_match or narration_match:
+                try:return self.audio_studio.submit('transcribe' if audio_match else 'narrate',(audio_match or narration_match)[1],profile=narration_match[2] or 'business' if narration_match else 'business',language=self.store.preferences().speech_language if audio_match else 'en')
+                except (OSError,ValueError) as e:return {'action':'clarify','reply':str(e)}
             if lower in ('run diagnostics','diagnose yourself','check your status','help me troubleshoot'):
                 return {'action':'diagnostics_requested','reply':'I will check the local service, model and speech engine.'}
             if lower in ('stop listening','mute your microphone','mute the microphone','mute microphone'):

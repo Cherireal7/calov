@@ -1,0 +1,19 @@
+{
+  "model": "facebook/mms-tts-amh",
+  "license": "CC-BY-NC-4.0",
+  "scope": "Personal noncommercial listening trial; separate from VoiceStudio and not a production narrator.",
+  "samples": [
+    {
+      "text": "ሰላም፣ እንዴት ነህ? ዛሬ ምን ልርዳህ?",
+      "file": "amharic-1.wav",
+      "duration": 3.41,
+      "generation_seconds": 1.47
+    },
+    {
+      "text": "ዛሬ ያሉኝን ሥራዎች አሳየኝ። ከዚያ የነገውን ስብሰባ አስታውሰኝ።",
+      "file": "amharic-2.wav",
+      "duration": 5.98,
+      "generation_seconds": 1.4
+    }
+  ]
+}

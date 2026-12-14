@@ -116,3 +116,16 @@ def test_stream_critical_action_has_no_provisional_confirmation():
  events=[json.loads(line) for line in response.text.splitlines()]
  assert [e['type'] for e in events]==['done']
  assert events[0]['result']['action']=='approval_required'
+
+def test_audio_artifacts_require_auth_and_manifest_membership():
+ import json,uuid,time
+ from calov.app import conversation
+ a=conversation.audio_studio;ident=uuid.uuid4().hex[:12];folder=a.root/ident;folder.mkdir();(folder/'transcript.txt').write_text('Synthetic transcript')
+ with a.store.connect() as db:db.execute('INSERT INTO audio_jobs VALUES(?,?,?,?,?,?,?)',(ident,'transcribe','complete','{"source":"test.wav"}',json.dumps({'files':['transcript.txt']}),'',time.time()))
+ url=f'/api/audio/jobs/{ident}/files/transcript.txt'
+ assert client.get(url).status_code==401
+ assert client.get(url,headers=headers).text=='Synthetic transcript'
+ assert client.get(f'/api/audio/jobs/{ident}/files/input.wav',headers=headers).status_code==404
+ assert client.get('/api/audio/jobs/missing',headers=headers).status_code==404
+ assert client.get('/api/audio/narrators',headers=headers).json()['business']['language']=='en'
+ assert client.put('/api/audio/narrators/business',headers=headers,json={'model':'remote','voice':'unknown'}).status_code==422

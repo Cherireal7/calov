@@ -14,7 +14,7 @@ class SpeechFilter:
     self.session=SileroOnnxVad(path).session
   # Share only the inference session, never recurrent audio state between requests.
   return SileroOnnxVad('verified-session',session=self.session)
- def inspect(self,path):
+ def inspect(self,path,trim=True):
   try:vad=self.prepare()
   except (OSError,RuntimeError,ImportError):return {'available':False,'speech':True}
   with wave.open(str(path),'rb') as audio:
@@ -28,6 +28,7 @@ class SpeechFilter:
    if vad(chunk,16000)>=.5:hits.append(offset)
   # Require 96 ms of speech, preserving short acknowledgements.
   if len(hits)<3:return {'available':True,'speech':False}
+  if not trim:return {'available':True,'speech':True,'trimmed_ms':0}
   start=max(0,hits[0]-5600);end=min(len(samples),hits[-1]+512+4000)
   trimmed=(samples[start:end]*32768).clip(-32768,32767).astype('<i2')
   with wave.open(str(path),'wb') as audio:

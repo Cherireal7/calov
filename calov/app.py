@@ -40,6 +40,7 @@ MODEL_DIR = Path(os.environ.get('CALOV_MODELS_DIR', DATA / 'models'))
 DEFAULT_MODEL=json.loads((Path(__file__).resolve().parents[1]/'runtime.json').read_text())['model']
 MODEL = os.environ.get('CALOV_MODEL', DEFAULT_MODEL)
 conversation = Conversation(store, MODEL)
+conversation.audio_studio.recover()
 from .audio_filter import SpeechFilter
 speech_filter=SpeechFilter(DATA)
 
@@ -393,3 +394,51 @@ def confirm_approval(body:ApprovalRequest,request:WebRequest):
 def cancel_approval():
     with conversation.lock:conversation.approvals.pending=None
     return {'action':'approval_cancelled','reply':'Cancelled. Nothing changed.'}
+
+
+class AudioJobRequest(BaseModel):
+    kind: Literal['transcribe','narrate']
+    path: str = Field(min_length=1,max_length=2000)
+    profile: str = 'business'
+    language: Literal['en','am','auto'] = 'en'
+
+@app.post('/api/audio/jobs')
+def queue_audio_job(body:AudioJobRequest):
+    try:return conversation.audio_studio.submit(body.kind,body.path,body.profile,body.language)
+    except (ValueError,OSError) as e:raise HTTPException(400,str(e))
+
+@app.get('/api/audio/jobs/latest')
+def latest_audio_job():
+    try:return conversation.audio_studio.status()
+    except ValueError as e:raise HTTPException(404,str(e))
+
+@app.get('/api/audio/jobs/{ident}')
+def audio_job(ident:str):
+    try:return conversation.audio_studio.status(ident)
+    except ValueError as e:raise HTTPException(404,str(e))
+
+@app.get('/api/audio/jobs/{ident}/files/{name}')
+def audio_job_file(ident:str,name:str):
+    try:
+        job=conversation.audio_studio.get(ident)
+        if job['status']!='complete' or name not in job['result'].get('files',[]):raise ValueError('File unavailable')
+        if not re.fullmatch(r'[a-f0-9]{12}',ident) or '/' in name or '..' in name:raise ValueError('Invalid file')
+        path=conversation.audio_studio.root/ident/name
+        if path.is_symlink() or not path.is_file():raise ValueError('File unavailable')
+        return FileResponse(path,filename=name)
+    except ValueError as e:raise HTTPException(404,str(e))
+
+@app.get('/api/audio/narrators')
+def narrator_library():return conversation.audio_studio.profiles()
+
+class NarratorRequest(BaseModel):
+    model: Literal['kittentts','mlx-audio']
+    voice: str = Field(min_length=1,max_length=100)
+    language: Literal['en'] = 'en'
+    speed: float = Field(default=1,ge=.8,le=1.2)
+    pause_ms: int = Field(default=450,ge=0,le=2000)
+
+@app.put('/api/audio/narrators/{name}')
+def save_narrator(name:str,body:NarratorRequest):
+    try:return conversation.audio_studio.save_profile(name,body.model_dump())
+    except ValueError as e:raise HTTPException(400,str(e))

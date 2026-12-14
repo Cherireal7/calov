@@ -312,3 +312,9 @@ Conversation routing now treats “help me choose/decide/design” as advice, an
 ## Larger-model review
 
 Qwen3 8B Q4_K_M has now been downloaded and evaluated locally. It passed 18 conversation checks and the 11-step synthetic voice pipeline, but open-ended answer quality remained mixed. In a small matched warm comparison, median response time was 3.47 seconds versus 2.33 seconds for 4B, with a loaded footprint of 5.6 GB versus 3.2 GB. **4B remains the default** for responsiveness; 8B is available as an explicit alternative. See the [results, limitations and launch instructions](tooling/evaluations/qwen8-review/README.md). No new model weights were trained or promoted in this review.
+
+## Voice notes, narration and narrator presets
+
+Say **“Transcribe a recording”**, **“Narrate a script”**, **“List narrator voices”**, or **“Check my audio job”**. The desktop file chooser avoids typing paths; Preferences → Audio studio also provides source selection, recording language and saved narrator pacing. VoiceStudio must be running, and Calov's read-only file access must be enabled.
+
+Recordings produce transcripts and proposed action items. Say **“Review audio tasks”** to preview them and **“Do it”** to add the previewed tasks. Narration produces one finished WAV for importing into Tibeb, preserving pauses between script paragraphs. Sources remain unchanged. Private recordings and generated audio remain local. See [limits, tests and the experimental Amharic results](tooling/evaluations/audio-workflows/README.md).

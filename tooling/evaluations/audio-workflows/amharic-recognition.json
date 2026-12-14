@@ -1,0 +1,91 @@
+{
+  "scope": "Two synthetic MMS Amharic samples; not a native-speaker or physical-microphone evaluation.",
+  "voicestudio_small": [
+    {
+      "file": "amharic-1.wav",
+      "transcription": {
+        "task": "transcribe",
+        "language": "am",
+        "duration": 3.408,
+        "text": "שרעם אינטיטנה זרם אינטרדה",
+        "segments": [
+          {
+            "id": 0,
+            "seek": 0,
+            "start": 0.11,
+            "end": 2.11,
+            "text": " שרעם אינטיטנה",
+            "tokens": [],
+            "temperature": 0.0,
+            "avg_logprob": 0.0,
+            "compression_ratio": 0.0,
+            "no_speech_prob": 0.0
+          },
+          {
+            "id": 1,
+            "seek": 0,
+            "start": 2.11,
+            "end": 3.11,
+            "text": " זרם אינטרדה",
+            "tokens": [],
+            "temperature": 0.0,
+            "avg_logprob": 0.0,
+            "compression_ratio": 0.0,
+            "no_speech_prob": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "file": "amharic-2.wav",
+      "transcription": {
+        "task": "transcribe",
+        "language": "am",
+        "duration": 5.984,
+        "text": "זارא יעלו נינס רוא צ'סהיהן קזיהן בגון ספסבא астעושן",
+        "segments": [
+          {
+            "id": 0,
+            "seek": 0,
+            "start": 0.21,
+            "end": 2.93,
+            "text": " זارא יעלו נינס רוא צ'סהיהן",
+            "tokens": [],
+            "temperature": 0.0,
+            "avg_logprob": 0.0,
+            "compression_ratio": 0.0,
+            "no_speech_prob": 0.0
+          },
+          {
+            "id": 1,
+            "seek": 0,
+            "start": 3.29,
+            "end": 5.77,
+            "text": " קזיהן בגון ספסבא астעושן",
+            "tokens": [],
+            "temperature": 0.0,
+            "avg_logprob": 0.0,
+            "compression_ratio": 0.0,
+            "no_speech_prob": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "calov_small": [
+    {
+      "file": "amharic-1.wav",
+      "text": "סרام, אינטיטנה.\n"
+    },
+    {
+      "file": "amharic-2.wav",
+      "text": "זאר-הה-הלו-אינ-ינס-ראו-צ'asa-יין, קזי-הין-הג-אונ-סுב-סבא-אס-ת-אוס-אין.\n"
+    }
+  ],
+  "mlx_turbo": {
+    "status": "blocked",
+    "code": "model_licence_required",
+    "message": "VoiceStudio requires model licence review in Model Catalogue. The gate was not bypassed."
+  },
+  "decision": "Do not promote Amharic recognition or narration to a production default. Human listening and native-speaker input are still required."
+}

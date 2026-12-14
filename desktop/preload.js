@@ -1,5 +1,6 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('calovDesktop',{
+ chooseAudioFile:kind=>ipcRenderer.invoke('audio-source',kind),
  reconnect:()=>ipcRenderer.invoke('reconnect-service'),
  approve:()=>ipcRenderer.invoke('approve-critical'),
  shutdown:()=>ipcRenderer.invoke('shutdown-calov'),

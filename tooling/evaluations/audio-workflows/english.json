@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "narrate",
+    "profile": "calov",
+    "status": "complete",
+    "seconds": 6.68,
+    "error": ""
+  },
+  {
+    "kind": "narrate",
+    "profile": "business",
+    "status": "complete",
+    "seconds": 2.74,
+    "error": ""
+  },
+  {
+    "kind": "narrate",
+    "profile": "documentary",
+    "status": "complete",
+    "seconds": 0.91,
+    "error": ""
+  },
+  {
+    "kind": "transcribe",
+    "status": "complete",
+    "seconds": 3.65,
+    "result": {
+      "files": [
+        "transcript.txt",
+        "transcript.json",
+        "notes.json"
+      ],
+      "message": "Transcript and proposed action items saved. No tasks were created. Say review audio tasks to preview them.",
+      "notes": {
+        "summary": "The group decided to use the purple design and requested a logo review tomorrow. They also need to decide on a photo to use.",
+        "decisions": [
+          "Use the purple design"
+        ],
+        "tasks": [
+          "Review the logo tomorrow"
+        ],
+        "questions": [
+          "Which photo to use"
+        ]
+      }
+    },
+    "error": "",
+    "no_tasks_created": true
+  }
+]
