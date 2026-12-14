@@ -15,6 +15,14 @@ python3 automation/n8n/manage.py test
 python3 automation/n8n/manage.py start
 ```
 
+If npm falls back to compiling native modules and reports `No module named distutils`, use an isolated build Python with setuptools, then rerun installation:
+
+```sh
+python3 -m venv "$HOME/Library/Application Support/Calov/n8n-build-python"
+"$HOME/Library/Application Support/Calov/n8n-build-python/bin/pip" install setuptools
+npm_config_python="$HOME/Library/Application Support/Calov/n8n-build-python/bin/python" npm install --prefix "$HOME/Library/Application Support/Calov/n8n-runtime" n8n@2.50.9 --no-audit --no-fund
+```
+
 Start Calov first. The n8n editor listens only at http://localhost:5678. Complete its local owner setup when prompted. Stop n8n with Ctrl+C in its terminal. It is a separate optional process: Calov's Stop button does not stop this terminal. No login service is installed.
 
 The imported workflow is inactive, and its 08:00 Africa/Addis_Ababa schedule node is disabled. After a successful manual execution, enable that node and publish the workflow in n8n. Both Calov and n8n must be running and the Mac awake; an office server can later run the scheduler continuously. Do not expose either local service directly to the internet.
