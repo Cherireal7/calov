@@ -12,6 +12,11 @@ env = dict(os.environ, N8N_USER_FOLDER=str(DATA / 'n8n-data'),
            N8N_DIAGNOSTICS_ENABLED='false', N8N_PERSONALIZATION_ENABLED='false',
            N8N_VERSION_NOTIFICATIONS_ENABLED='false', N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS='true')
 
+# Keep n8n's Node 24 requirement separate from the user's default Node.
+node24 = Path.home() / '.local/share/fnm/node-versions/v24.22.3/installation/bin'
+if (node24 / 'node').exists():
+    env['PATH'] = str(node24) + os.pathsep + env.get('PATH', '')
+
 def run(*args):
     subprocess.run([str(BIN), *args], env=env, check=True)
 
