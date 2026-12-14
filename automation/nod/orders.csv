@@ -1,0 +1,6 @@
+order_id,status,minutes_waiting
+DEMO-001,delivered,0
+DEMO-002,pending,18
+DEMO-003,pending,42
+DEMO-004,cancelled,0
+DEMO-005,delivered,0

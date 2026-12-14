@@ -544,9 +544,12 @@ Last referenced task: {self.last_task}
             if forget_alias:
                 removed=self.store.delete_alias(forget_alias[1])
                 return {'action':'alias_deleted','reply':'Removed that phrase shortcut.' if removed else 'I have no shortcut with that exact phrase.'}
-            if lower in ('give me my morning briefing','give me my daily briefing','what is my day looking like',"what's my day looking like"):
-                from .briefing import daily
-                return daily(self.store)
+            if lower in ('refresh my connected briefing','refresh my morning briefing'):
+                from .automation import collect
+                return collect(self.store)
+            if lower in ('morning briefing','daily briefing','give me my morning briefing','give me my daily briefing','what is my day looking like',"what's my day looking like"):
+                from .automation import latest
+                return latest(self.store)
             if len(self.planner.clauses(clean))>6:
                 return {'action':'clarify','reply':'Please ask for at most six actions at a time. Nothing was changed.'}
             from .personal_memory import handle as memory_command

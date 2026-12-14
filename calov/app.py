@@ -34,6 +34,10 @@ OWNER_TOKEN_FILE=DATA/'owner-token'
 if not OWNER_TOKEN_FILE.exists():
     OWNER_TOKEN_FILE.write_text(secrets.token_urlsafe(32));OWNER_TOKEN_FILE.chmod(0o600)
 OWNER_TOKEN=OWNER_TOKEN_FILE.read_text().strip()
+AUTOMATION_TOKEN_FILE=DATA/'automation-token'
+if not AUTOMATION_TOKEN_FILE.exists():
+    AUTOMATION_TOKEN_FILE.write_text(secrets.token_urlsafe(32));AUTOMATION_TOKEN_FILE.chmod(0o600)
+AUTOMATION_TOKEN=AUTOMATION_TOKEN_FILE.read_text().strip()
 store = Store(DATA / 'calov.sqlite3', semantic=os.environ.get('CALOV_SEMANTIC_MEMORY','1')=='1')
 WEB = Path(__file__).parent / 'web'
 MODEL_DIR = Path(os.environ.get('CALOV_MODELS_DIR', DATA / 'models'))
@@ -69,7 +73,8 @@ async def guard(request, call_next):
     origin = request.headers.get('origin')
     if origin and origin not in ('http://127.0.0.1:8765', 'http://localhost:8765'):
         return JSONResponse({'detail': 'Foreign origin blocked'}, status_code=403)
-    if request.url.path.startswith('/api/') and not secrets.compare_digest(request.headers.get('x-calov-token', ''), TOKEN):
+    automation_access=(request.url.path=='/api/automation/briefing' and request.method=='GET' and secrets.compare_digest(request.headers.get('x-calov-automation-token',''),AUTOMATION_TOKEN))
+    if request.url.path.startswith('/api/') and not automation_access and not secrets.compare_digest(request.headers.get('x-calov-token', ''), TOKEN):
         return JSONResponse({'detail': 'Local authentication required'}, status_code=401)
     response = await call_next(request)
     response.headers['X-Content-Type-Options'] = 'nosniff'
@@ -442,3 +447,9 @@ class NarratorRequest(BaseModel):
 def save_narrator(name:str,body:NarratorRequest):
     try:return conversation.audio_studio.save_profile(name,body.model_dump())
     except ValueError as e:raise HTTPException(400,str(e))
+
+
+@app.get('/api/automation/briefing')
+def automation_briefing():
+    from .automation import collect
+    return collect(store)

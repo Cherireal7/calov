@@ -110,3 +110,11 @@ def test_quiet_hours_by_voice(conversation):
  assert p.quiet_enabled and p.quiet_start=='22:00' and p.quiet_end=='07:00'
  conversation.turn('turn off quiet hours')
  assert not conversation.store.preferences().quiet_enabled
+
+def test_briefing_voice_aliases_use_cache_without_model(conversation,monkeypatch):
+    from calov import automation
+    monkeypatch.setattr(automation,'latest',lambda store:{'action':'daily_briefing','reply':'Cached briefing.'})
+    monkeypatch.setattr(automation,'collect',lambda store:{'action':'daily_briefing','reply':'Refreshed briefing.'})
+    for phrase in ('morning briefing','daily briefing','give me my morning briefing'):
+        assert conversation.turn(phrase)['reply']=='Cached briefing.'
+    assert conversation.turn('refresh my connected briefing')['reply']=='Refreshed briefing.'

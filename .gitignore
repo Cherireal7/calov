@@ -32,3 +32,6 @@ tooling/results/
 # Local service authentication files, including custom data directories.
 owner-token
 local-token
+
+automation-token
+connected-briefing.json

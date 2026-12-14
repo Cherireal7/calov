@@ -1,0 +1,96 @@
+{
+  "id": "calovMorningBriefing",
+  "name": "Calov \u2014 read-only morning briefing",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Run briefing manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "schedule",
+      "name": "Morning at 08:00 Addis Ababa",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "disabled": true,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "read",
+      "name": "Refresh read-only Calov briefing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8765/api/automation/briefing",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "calov-briefing-readonly",
+          "name": "Calov briefing read-only"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run briefing manually": {
+      "main": [
+        [
+          {
+            "node": "Refresh read-only Calov briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Morning at 08:00 Addis Ababa": {
+      "main": [
+        [
+          {
+            "node": "Refresh read-only Calov briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Addis_Ababa",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "05d0e13d-2c2f-41e6-a00e-9f86dcffd1a0"
+}

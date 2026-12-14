@@ -16,6 +16,14 @@ Calov is a personal AI assistant interface for macOS, built with Electron. It br
 
 The default AI processing runs locally, with no paid cloud-model fallback. Connected services require internet access and their own authorization. Calov does not automatically train or fine-tune Qwen from conversations.
 
+## Optional automation with n8n
+
+Calov can collect a **read-only morning briefing** from local tasks, unread Gmail subjects and today's Google Calendar events. The included [n8n workflow and setup guide](automation/n8n/README.md) refresh a private cache through a narrowly scoped credential. This workflow uses no LLM tokens and cannot send emails, publish posts or modify your calendar.
+
+Say **“refresh my connected briefing”**, then **“morning briefing”**. Google requires your own OAuth sign-in. Missing connections and provider errors are reported explicitly. The supplied 08:00 Addis Ababa schedule is disabled until you test and publish it. n8n runs separately and needs an awake computer; it is not bundled into the Electron app.
+
+A separate [Nod evaluation](automation/nod/README.md) includes synthetic data and pass criteria. Nod is experimental here, not an operational computer-control integration.
+
 ## Development setup
 
 Requires Apple Silicon macOS, Python 3.12, Node.js/npm and Homebrew. This is a development build, not a signed installer.

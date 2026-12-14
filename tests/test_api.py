@@ -129,3 +129,14 @@ def test_audio_artifacts_require_auth_and_manifest_membership():
  assert client.get('/api/audio/jobs/missing',headers=headers).status_code==404
  assert client.get('/api/audio/narrators',headers=headers).json()['business']['language']=='en'
  assert client.put('/api/audio/narrators/business',headers=headers,json={'model':'remote','voice':'unknown'}).status_code==422
+
+def test_scheduler_token_is_restricted_to_read_only_briefing(monkeypatch):
+ from calov.app import AUTOMATION_TOKEN
+ monkeypatch.setattr('calov.automation.collect',lambda s:{'reply':'Synthetic briefing','external_writes':False})
+ narrow={'x-calov-automation-token':AUTOMATION_TOKEN}
+ assert client.get('/api/automation/briefing',headers=narrow).status_code==200
+ assert client.get('/api/state',headers=narrow).status_code==401
+ assert client.post('/api/tasks',headers=narrow,json={'title':'Unwanted'}).status_code==401
+ assert client.post('/api/automation/briefing',headers=narrow).status_code==401
+ assert client.get('/api/automation/briefing').status_code==401
+ assert client.get('/api/automation/briefing',headers={**narrow,'origin':'https://example.com'}).status_code==403
